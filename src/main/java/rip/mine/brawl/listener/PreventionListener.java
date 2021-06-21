@@ -1,0 +1,107 @@
+package rip.mine.brawl.listener;
+
+import org.bukkit.GameMode;
+import org.bukkit.Material;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.weather.WeatherChangeEvent;
+import org.bukkit.event.world.ChunkUnloadEvent;
+import org.bukkit.inventory.ItemStack;
+
+
+/**
+ * Created by DaddyDombo daddydombo@gmail.com on 9/18/2020.
+ */
+public class PreventionListener implements Listener {
+
+    @EventHandler
+    public void onCreatureSpawn(CreatureSpawnEvent event) {
+        if(event.getEntityType() == EntityType.FIREBALL) return;
+        if (event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.CUSTOM) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockIgnite(BlockIgniteEvent event) {
+        if (event.getCause() == BlockIgniteEvent.IgniteCause.LIGHTNING) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockBreak(BlockBreakEvent event) {
+        if (!event.getPlayer().isOp() || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+        if (!event.getPlayer().isOp() || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onBlockBurn(BlockBurnEvent event) {
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
+        if (!(event.getDamager() instanceof Player) || event.getEntity().getType() != EntityType.ITEM_FRAME) {
+            return;
+        }
+
+
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onBlockFade(BlockFadeEvent event) {
+        event.setCancelled(true);
+    }
+
+    /* REGEN SHIT
+    @EventHandler
+    public void onEntityRegainHealth(EntityRegainHealthEvent e) {
+        if (e.getRegainReason() != EntityRegainHealthEvent.RegainReason.MAGIC
+                && e.getRegainReason() != EntityRegainHealthEvent.RegainReason.MAGIC_REGEN
+                && e.getRegainReason() != EntityRegainHealthEvent.RegainReason.REGEN)
+            e.setCancelled(true);
+    }
+     */
+
+    @EventHandler
+    public void craftItem(PrepareItemCraftEvent event) {
+        if(event.getView().getPlayer() instanceof Player) {
+            event.getInventory().setResult(new ItemStack(Material.AIR));
+        }
+    }
+
+    @EventHandler
+    public void onArrowStrike(ProjectileHitEvent event) {
+        if (event.getEntity() instanceof Arrow) {
+            event.getEntity().remove();
+        }
+    }
+
+
+    @EventHandler
+    public void onExplosionPrime(ExplosionPrimeEvent event) {
+        event.setCancelled(true);
+    }
+
+    @EventHandler
+    public void onLeavesDecay(LeavesDecayEvent event) {
+        event.setCancelled(true);
+    }
+
+}

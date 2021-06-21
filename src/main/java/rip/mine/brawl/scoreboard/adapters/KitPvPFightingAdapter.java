@@ -1,0 +1,68 @@
+package rip.mine.brawl.scoreboard.adapters;
+
+import rip.mine.brawl.database.MongoUtils;
+import rip.mine.brawl.kit.timer.Timer;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.timer.utils.PlayerTimer;
+import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.NumberUtil;
+import rip.mine.brawl.util.NumbersFormat;
+import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
+import rip.mine.spartan.util.LinkedList;
+
+import java.text.DecimalFormat;
+import java.util.function.BiConsumer;
+
+/**
+ * Created by DaddyDombo daddydombo@gmail.com on 10/6/2020.
+ */
+public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<String>> {
+
+    @Override
+    public void accept(Player player, LinkedList<String> scores) {
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
+        DecimalFormat dc = NumberUtil.decimalFormat;
+
+        scores.add("&dKills: &e" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
+        scores.add("&dDeaths: &e" + dc.format(kitPvPProfile.getDeaths()));
+        scores.add("&dK/D: &e" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
+
+//        if (player.hasMetadata("frozen")) {
+//            scores.add("LOL1");
+//            scores.add("LOL1");
+//            scores.add("LOL1");
+//            scores.add("LOL1");
+//            scores.add("LOL1");
+//            scores.add("LOL1");
+//        }
+
+        if (kitPvPProfile.getKillStreak() >= 3) {
+            scores.add("&dKillstreak: &e" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
+        }
+
+        if (kitPvPProfile.getBounty() >= 50) {
+            scores.add("&aBounty: &e" + dc.format(kitPvPProfile.getBounty()));
+
+        }
+        if(kitPvPProfile.isTimerOnScoreboard()) {
+            Timer.getActiveTimers(player.getUniqueId()).forEach((ability, timerType) -> {
+                scores.add("&6" + ability + ": &f" + ((int) (timerType.getTime() - System.currentTimeMillis()) / 1000) + "s");
+            });
+        if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
+            scores.add("&3&7&m" + CC.getSB_BAR());
+            if (PlayerTimer.isOnCooldown("pvpTag", player)) {
+                scores.add(CC.translate("&c&lCombat: &f" + PlayerTimer.getCooldownForPlayerInt("pvpTag", player) + "s"));
+            }
+            if (PlayerTimer.isOnCooldown("enderpearl", player)) {
+                scores.add(CC.translate("&dEnderpearl: &f" + PlayerTimer.getCooldownForPlayerInt("enderpearl", player) + "s"));
+            }
+            if (PlayerTimer.isOnCooldown("spawn", player)) {
+                scores.add("");
+                scores.add("&aSpawn: &f" + PlayerTimer.getCooldownForPlayerInt("spawn", player) + "s");
+            }
+        }
+        }
+
+    }
+}

@@ -1,0 +1,52 @@
+package rip.mine.brawl.util;
+
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.spartan.util.ItemBuilder;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * Created by Chris
+ * Date: 22/03/2020
+ * Time: 13:59
+ */
+public class Items {
+
+    public static ItemStack getKitSelector() {
+        return ItemBuilder.of(Material.BOOK).name(CC.translate("&eKit Selector")).build();
+    }
+
+    public static ItemStack getPreviousKit(Player player) {
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
+        return ItemBuilder.of(Material.WATCH).name(CC.translate("&ePrevious Kit &7(" + (kitPvPProfile.getPreviousKit() == null ? "None" : kitPvPProfile.getPreviousKit().getName()) + ")")).build();
+    }
+
+    public static ItemStack getShop() {
+        return ItemBuilder.of(Material.FIREWORK_CHARGE).name("&eCoin Shop").build();
+    }
+
+    public static ItemStack getPrivateVault() {
+        return ItemBuilder.of(Material.ENDER_CHEST).name(CC.translate("&dPrivate Vault")).build();
+    }
+
+    public static ItemStack getEventHost() {
+        return ItemBuilder.of(Material.GOLD_AXE).name(CC.translate("&bHost an Event")).build();
+    }
+
+    public static ItemStack getLeaderboards() {
+        return ItemBuilder.of(Material.NETHER_STAR).name(CC.translate("&bLeaderboards")).build();
+    }
+
+    public static ItemStack getStats(Player player) {
+        return ItemBuilder.of(Material.SKULL_ITEM).data((short) 3).name(CC.translate("&bStatistics")).build();
+    }
+
+    public static ItemStack getEventLeave(Player player) {
+        return ItemBuilder.of(Material.INK_SACK).data((short) 14).name(CC.translate("&cClick to leave")).build();
+    }
+
+    public static ItemStack getMap(Player player) {
+        return ItemBuilder.of(Material.MAP).name(CC.translate("%MAP%")).build();
+    }
+}

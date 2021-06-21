@@ -1,0 +1,7 @@
+name: SoupPvP
+main: rip.mine.brawl.Brawl
+version: ${git.commit.id.abbrev}-${git.branch}
+author: OrbitGames Development Team
+depend:
+  - Spartan
+  - Bridge

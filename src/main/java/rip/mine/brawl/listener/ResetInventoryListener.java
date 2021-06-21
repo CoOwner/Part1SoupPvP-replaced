@@ -1,0 +1,49 @@
+package rip.mine.brawl.listener;
+
+import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.PlayerUtil;
+import org.bukkit.ChatColor;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.Sign;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.SignChangeEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+
+/**
+ * Created by DaddyDombo daddydombo@gmail.com on 9/22/2020.
+ */
+public class ResetInventoryListener implements Listener {
+
+    @EventHandler
+    public void onSignRefill(PlayerInteractEvent e) {
+        if (e.getClickedBlock() == null) {
+            return;
+        }
+        Block block = e.getClickedBlock();
+        BlockState state = block.getState();
+        if (state instanceof Sign) {
+            if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
+                Sign sign = (Sign) state;
+                String lineOne = sign.getLine(1);
+                String lineTwo = sign.getLine(2);
+                if (ChatColor.stripColor(lineOne).equalsIgnoreCase("Reset Inv")) {
+                    if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Click to reset")) {
+                        PlayerUtil.resetItems(e.getPlayer());
+                    }
+                }
+                e.setCancelled(true);
+            }
+        }
+    }
+
+    @EventHandler
+    public void onSignChange(SignChangeEvent e) {
+        if (e.getLine(1).equalsIgnoreCase("[reset]")) {
+            e.setLine(0, CC.translate("&6Reset Inv"));
+            e.setLine(1, CC.translate("Click to reset"));
+        }
+    }
+}

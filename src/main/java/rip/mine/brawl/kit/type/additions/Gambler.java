@@ -138,7 +138,7 @@ public class Gambler extends Kit {
                         }
                     }.runTaskTimerAsynchronously(Brawl.getInstance(), 1L, 1L);
 
-                    player.sendMessage(ChatColor.RED + "You've received a bad potion effect!");
+                    player.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "Unlucky! " + ChatColor.RED + "You've received a bad potion effect!");
                     player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
                 } else {
                     Firework firework = (Firework) player.getWorld().spawnEntity(player.getLocation(), EntityType.FIREWORK);
@@ -146,7 +146,7 @@ public class Gambler extends Kit {
                     meta.addEffect(FireworkEffect.builder().withColor(Color.BLUE).build());
                     meta.setPower(4);
 
-                    player.sendMessage(ChatColor.GREEN + "You've received a nice potion effect!");
+                    player.sendMessage(ChatColor.DARK_GREEN + ChatColor.BOLD.toString() + "Lucky! " +ChatColor.GREEN + "You've received a nice potion effect!");
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1f, 1f);
                 }
 

@@ -147,8 +147,8 @@ public class Barbarian extends Kit {
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
 
-                Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(10), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 10L, TimeUnit.SECONDS, Material.EGG));
+                Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(20), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 20L, TimeUnit.SECONDS, Material.EGG));
 
             }
         }

@@ -20,7 +20,7 @@ public class StatModifyCommands {
     }
 
     @Command(names = "sm setdeaths", permission = "op")
-    public static void setDeaths(Player sender, @Param(name = "kills") int deaths) {
+    public static void setDeaths(Player sender, @Param(name = "deaths") int deaths) {
         KitPvPProfile profile = KitPvPProfile.getByUuid(sender.getUniqueId());
 
         profile.setDeaths(deaths);
@@ -29,7 +29,7 @@ public class StatModifyCommands {
     }
 
     @Command(names = "sm setbounty", permission = "op")
-    public static void setBounty(Player sender, @Param(name = "kills") int setbounty) {
+    public static void setBounty(Player sender, @Param(name = "bounty") int setbounty) {
         KitPvPProfile profile = KitPvPProfile.getByUuid(sender.getUniqueId());
 
         profile.setBounty(setbounty);

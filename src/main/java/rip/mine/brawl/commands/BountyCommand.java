@@ -22,6 +22,8 @@ public class BountyCommand {
     @Command(names = "bounty", permission = "")
     public static void bounty(Player sender) {
         new BountiesMenu().openMenu(sender.getPlayer());
+        sender.sendMessage(ChatColor.GOLD + "If you wish setting a bounty onto a player, use");
+        sender.sendMessage(ChatColor.GRAY + "'/bounty set (player) (amount)'");
     }
 
     @Command(names = "bounty help", permission = "")

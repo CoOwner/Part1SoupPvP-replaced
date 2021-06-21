@@ -9,6 +9,7 @@ import org.apache.commons.lang.time.DurationFormatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -49,7 +50,10 @@ public class DeathListener implements Listener {
         Player player = e.getEntity();
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
         //Clan clan = Clans.instance.getClanHandler().getByPlayer(player.getUniqueId());
+        final EnderPearl pearl = player.getWorld().spawn(player.getLocation(), EnderPearl.class);
         int i = 0;
+
+        pearl.remove(); //untested
 
         player.setExp(0.0F);
         player.setLevel(0);

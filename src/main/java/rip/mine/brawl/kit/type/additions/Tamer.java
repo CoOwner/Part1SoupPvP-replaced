@@ -135,7 +135,7 @@ public class Tamer extends Kit {
 
                 Location standingLoc = player.getEyeLocation();
                 Item droppedItem = player.getWorld().dropItem(standingLoc, ItemBuilder.of(Material.HAY_BLOCK).name("1").build());
-                Vector vector = player.getEyeLocation().getDirection().multiply(2.20).add(new Vector(0, 0.2, 0));
+                Vector vector = player.getEyeLocation().getDirection().multiply(1.20).add(new Vector(0, 0.2, 0));
 
                 droppedItem.setPickupDelay(Integer.MAX_VALUE);
                 droppedItem.setVelocity(vector);

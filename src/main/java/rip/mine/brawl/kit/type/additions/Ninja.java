@@ -77,7 +77,7 @@ public class Ninja extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Throw Stars").build()
+                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Shuriken").build()
         );
     }
 
@@ -165,9 +165,9 @@ public class Ninja extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-            Timer.addTimer(player.getUniqueId(), "Ninja", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Ninja", 10L, TimeUnit.SECONDS, Material.NETHER_STAR));
-            XPBarTimer.runXpBar(player, 10);
+            Timer.addTimer(player.getUniqueId(), "Ninja", TimeUnit.SECONDS.toMillis(25), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Ninja", 25L, TimeUnit.SECONDS, Material.NETHER_STAR));
+            XPBarTimer.runXpBar(player, 25);
         }
 
     }

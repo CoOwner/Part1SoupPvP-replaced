@@ -104,10 +104,10 @@ public class Hulk extends Kit {
                 Player rightClicked = (Player) event.getRightClicked();
 
                 player.setPassenger(rightClicked);
-                player.sendMessage(ChatColor.YELLOW + "You've grabbed " + rightClicked.getName() + "! Shift to knock him far away.");
+                player.sendMessage(ChatColor.YELLOW + "You've grabbed " + rightClicked.getDisplayName() + ChatColor.YELLOW + "! Shift to knock him far away.");
                 player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 1f);
 
-                rightClicked.sendMessage(ChatColor.RED + "You've been grabbed by " + player.getName() + "!");
+                rightClicked.sendMessage(ChatColor.RED + "You've been grabbed by " + player.getDisplayName() + ChatColor.RED + "!");
                 rightClicked.playSound(player.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
 
                 Timer.addTimer(player.getUniqueId(), "Hulk", TimeUnit.SECONDS.toMillis(10), true);

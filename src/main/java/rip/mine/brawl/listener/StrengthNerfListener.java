@@ -19,7 +19,7 @@ public class StrengthNerfListener implements Listener {
             }
 
             if (b)
-                event.setDamage(event.getDamage() / 2.5);
+                event.setDamage(event.getDamage() / 4.5);
         }
     }
 }

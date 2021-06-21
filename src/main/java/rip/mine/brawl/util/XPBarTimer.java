@@ -8,7 +8,6 @@ import org.bukkit.scheduler.BukkitTask;
 import java.util.HashMap;
 import java.util.Map;
 
-
 //CREDIT: NV6
 public class XPBarTimer {
 

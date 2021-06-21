@@ -82,8 +82,8 @@ public class Chemist extends Kit {
         return new Items(
                 ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.FIREWORK_CHARGE).amount(1).name(ChatColor.GOLD + "Smoke Bomb" + ChatColor.GRAY + " (Right Click)").build(),
-                new ItemStack(Material.POTION, 4, (short) 16428),
-                new ItemStack(Material.POTION, 2, (short) 16420)
+                new ItemStack(Material.POTION, 3, (short) 16428),
+                new ItemStack(Material.POTION, 1, (short) 16420)
         );
     }
 
@@ -93,8 +93,8 @@ public class Chemist extends Kit {
         if (player.getKiller() != null) {
             if (this.hasEquipped(player.getKiller())) {
                 Player killer = player.getKiller();
-                killer.getInventory().setItem(2, ItemBuilder.of(Material.POTION).data((short) 16428).amount(4).build());
-                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(2).build());
+                killer.getInventory().setItem(2, ItemBuilder.of(Material.POTION).data((short) 16428).amount(2).build());
+                killer.getInventory().setItem(3, ItemBuilder.of(Material.POTION).data((short) 16420).amount(1).build());
                 killer.updateInventory();
             }
         }

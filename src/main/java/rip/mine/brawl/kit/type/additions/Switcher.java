@@ -15,6 +15,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import rip.mine.brawl.Brawl;
@@ -58,6 +59,7 @@ public class Switcher extends Kit {
 
     @Override
     public void onSelect(Player player) {
+        player.setMetadata("requireLand", new FixedMetadataValue(Brawl.getInstance(), true));
         snowballUses.put(player.getUniqueId(), 3);
     }
 

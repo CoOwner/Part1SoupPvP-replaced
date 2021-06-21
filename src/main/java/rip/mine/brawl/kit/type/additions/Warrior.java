@@ -143,7 +143,7 @@ public class Warrior extends Kit {
             Vector vector = loc.getDirection();
 
             Vector velocity = vector/*.subtract(target.getLocation().toVector())*/
-                    .multiply(3.0)
+                    .multiply(2.0)
                     .setY(2.5);
 
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> target.setVelocity(velocity));

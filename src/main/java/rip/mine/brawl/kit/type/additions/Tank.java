@@ -42,7 +42,6 @@ public class Tank extends Kit {
         return Arrays.asList(
                 "Strength in hand with only armour",
                 "weighing you down.",
-                "",
                 "Gaining 2 extra hearts per kill!");
     }
 
@@ -73,7 +72,7 @@ public class Tank extends Kit {
 
     @Override
     public void onSelect(Player player) {
-        player.setMaxHealth(20 * 4);
+//        player.setMaxHealth(20 * 4);
     }
 
     @Override

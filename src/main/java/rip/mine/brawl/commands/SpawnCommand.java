@@ -25,8 +25,6 @@ public class SpawnCommand {
 
     @Command(names = {"respawn", "spawn"}, permission = "")
     public static void spawn(Player sender) {
-
-
         final EnderPearl pearl = sender.getWorld().spawn(sender.getLocation(), EnderPearl.class);
         final Horse horse = sender.getWorld().spawn(sender.getLocation(), Horse.class);
 

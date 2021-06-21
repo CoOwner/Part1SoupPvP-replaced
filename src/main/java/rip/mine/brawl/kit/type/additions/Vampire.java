@@ -72,7 +72,7 @@ public class Vampire extends Kit {
 
     @Override
     public void onSelect(Player player) {
-
+        player.setMetadata("requireLand", new FixedMetadataValue(Brawl.getInstance(), true));
     }
 
     @Override
@@ -104,6 +104,11 @@ public class Vampire extends Kit {
 
             if (RegionUtil.inSpawn(player)) {
                 player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                return;
+            }
+
+            if (player.hasMetadata("requireLand")) {
+                player.sendMessage(ChatColor.RED + "You must land on the ground once you leave Spawn to use this!");
                 return;
             }
 

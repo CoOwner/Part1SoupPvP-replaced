@@ -70,7 +70,7 @@ public class VortexObject {
                 if (!(s instanceof Damageable)) {
                     continue;
                 }
-                ((Damageable) s).damage(1.0);
+                ((Damageable) s).damage(2.0);
             }
         }
     }

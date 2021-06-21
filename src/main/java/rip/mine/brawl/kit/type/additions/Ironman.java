@@ -27,7 +27,7 @@ public class Ironman extends Kit {
 
     @Override
     public List<String> getDescription() {
-        return Collections.singletonList("Reduce damage by 5-20%");
+        return Collections.singletonList("Reduce damage by 5-10%");
     }
 
     public byte getIconData() {
@@ -72,7 +72,7 @@ public class Ironman extends Kit {
             Player player = (Player) event.getEntity();
 
             if(this.hasEquipped(player)) {
-                event.setDamage((event.getDamage() * (double) ThreadLocalRandom.current().nextInt(5, 20)) / 100.0D); // untested.
+                event.setDamage((event.getDamage() * (double) ThreadLocalRandom.current().nextInt(5, 10)) / 100.0D); // untested.
             }
         }
     }

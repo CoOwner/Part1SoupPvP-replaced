@@ -38,7 +38,7 @@ public class Runner extends Kit {
     @Override
     public List<String> getDescription() {
         return Collections.singletonList(
-                "Right click to boost yourself (Jump into the sky like a kangaroo)");
+                "Right click to boost yourself into the sky like a kangaroo");
     }
 
     @Override

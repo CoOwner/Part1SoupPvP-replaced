@@ -34,10 +34,10 @@ import java.util.stream.Collectors;
 
 public class ShapeShifter extends Kit {
 
-//    {
-//
-//        this.setDisabled(true);
-//    }
+    {
+
+        this.setDisabled(true);
+    }
 
     @Getter private static final List<ShapeShifterPlayer> shapeShifterPlayers = new ArrayList<>();
 

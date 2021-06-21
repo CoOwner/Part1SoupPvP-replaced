@@ -75,8 +75,8 @@ public class Spiderman extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(
-                Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.RED).build(),
+        return Armor.of(
+                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.RED).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
                 ItemBuilder.of(Material.CHAINMAIL_LEGGINGS).build(),
                 ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.RED).build());
@@ -86,7 +86,7 @@ public class Spiderman extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).build(),
-                ItemBuilder.of(Material.WEB).name(ChatColor.RED + "Web" + ChatColor.GRAY + " (Right Click)").build());
+                ItemBuilder.of(Material.QUARTZ).name(ChatColor.RED + "Web" + ChatColor.GRAY + " (Right Click)").build());
     }
 
     @Override

@@ -167,8 +167,8 @@ public class Vampire extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-            Timer.addTimer(player.getUniqueId(), "Vampire", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Vampire", 10L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            Timer.addTimer(player.getUniqueId(), "Vampire", TimeUnit.SECONDS.toMillis(35), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Vampire", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
         }
     }
 

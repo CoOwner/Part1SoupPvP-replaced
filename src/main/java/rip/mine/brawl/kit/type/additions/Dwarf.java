@@ -150,7 +150,7 @@ public class Dwarf extends Kit {
                 Player player = (Player) event.getEntity();
 
                 Vector velocity = player.getLocation().toVector().subtract(damager.getLocation().toVector())
-                        .multiply(3.1)
+                        .multiply(3.0)
                         .setY(2.5);
 
                 Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {

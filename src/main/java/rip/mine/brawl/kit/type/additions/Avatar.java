@@ -62,7 +62,8 @@ public class Avatar extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
     }
 
     @Override
@@ -146,7 +147,7 @@ public class Avatar extends Kit {
         if(event.getEntity() instanceof Player) {
             if(this.hasEquipped((Player) event.getEntity())) {
                 if(event.getCause() == DamageCause.FALL) {
-                    event.setCancelled(true);
+                    event.setDamage(event.getDamage() / 1.3);
                 }
             }
         }

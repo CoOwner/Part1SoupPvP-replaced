@@ -46,11 +46,11 @@ public class Selection {
     }
 
     public static Selection createOrGetSelection(final Player player) {
-        if (player.hasMetadata("_selection")) {
-            return (Selection) player.getMetadata("_selection").get(0).value();
+        if (player.hasMetadata(SELECTION_METADATA_KEY)) {
+            return (Selection) player.getMetadata(SELECTION_METADATA_KEY).get(0).value();
         }
         final Selection selection = new Selection();
-        player.setMetadata("_selection", new FixedMetadataValue(Brawl.getInstance(), selection));
+        player.setMetadata(SELECTION_METADATA_KEY, new FixedMetadataValue(Brawl.getInstance(), selection));
         return selection;
     }
 

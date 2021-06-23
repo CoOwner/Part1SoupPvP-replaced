@@ -196,11 +196,11 @@ public class DeathListener implements Listener {
                             killer.sendMessage(CC.translate("&eYou have received an &6Enderpearl &efor a streak of 10!"));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d10 &eand received &dan enderpearl"));
                             break;
-                        case 15:
-                            // TODO: Give the player the DIP Item ability
-                            killer.sendMessage(CC.translate("&eYou have received the &6Dip Ability Item &efor a streak of 15!"));
-                            Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d15 &eand received &dDip Ability Item"));
-                            break;
+//                        case 15:
+//                             TODO: Give the player the DIP Item ability
+//                            killer.sendMessage(CC.translate("&eYou have received the &6Dip Ability Item &efor a streak of 15!"));
+//                            Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d15 &eand received &dDip Ability Item"));
+//                            break;
                         case 20:
                             killer.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 3600, 0));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d20 &eand received &dInvisibility"));

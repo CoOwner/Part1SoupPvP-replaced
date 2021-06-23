@@ -36,8 +36,8 @@ public class EnderpearlTimer implements Listener {
                     e.setCancelled(true);
                     return;
                 }
-                PlayerTimer.addCooldown("enderpearl", p, 15);
-                LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("enderpearl", 15L, TimeUnit.SECONDS, Material.ENDER_PEARL));
+                PlayerTimer.addCooldown("enderpearl", p, 16);
+                LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("enderpearl", 16L, TimeUnit.SECONDS, Material.ENDER_PEARL));
             }
         }
     }

@@ -32,7 +32,7 @@ public class SettingsMenu extends Menu {
 
     @Override
     public String getTitle(Player player) {
-        return "Settings";
+        return "Preferences";
     }
 
     @Override
@@ -44,7 +44,7 @@ public class SettingsMenu extends Menu {
         buttons.put(0, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6Nametags");
+                return CC.translate("&6&lNametags");
             }
 
             @Override
@@ -72,7 +72,7 @@ public class SettingsMenu extends Menu {
         buttons.put(2, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6Tablist");
+                return CC.translate("&6&lTablist");
             }
 
             @Override
@@ -100,7 +100,7 @@ public class SettingsMenu extends Menu {
         buttons.put(4, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6Scoreboard Visibility");
+                return CC.translate("&6&lScoreboard Visibility");
             }
 
             @Override
@@ -128,7 +128,7 @@ public class SettingsMenu extends Menu {
         buttons.put(6, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6Death Messages");
+                return CC.translate("&6&lDeath Messages");
             }
 
             @Override
@@ -163,7 +163,7 @@ public class SettingsMenu extends Menu {
         buttons.put(8, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6Timer on Scoreboard");
+                return CC.translate("&6&lTimer on Scoreboard");
             }
 
             @Override

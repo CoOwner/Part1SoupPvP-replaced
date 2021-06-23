@@ -19,7 +19,7 @@ public class Items {
 
     public static ItemStack getPreviousKit(Player player) {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
-        return ItemBuilder.of(Material.WATCH).name(CC.translate("&ePrevious Kit &7(" + (kitPvPProfile.getPreviousKit() == null ? "None" : kitPvPProfile.getPreviousKit().getName()) + ")")).build();
+        return ItemBuilder.of(Material.WATCH).name(CC.translate("&`x` Kit &7(" + (kitPvPProfile.getPreviousKit() == null ? "None" : kitPvPProfile.getPreviousKit().getName()) + ")")).build();
     }
 
     public static ItemStack getShop() {

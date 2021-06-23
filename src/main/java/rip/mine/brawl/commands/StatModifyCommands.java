@@ -29,12 +29,12 @@ public class StatModifyCommands {
     }
 
     @Command(names = "sm setbounty", permission = "op")
-    public static void setBounty(Player sender, @Param(name = "bounty") int setbounty) {
+    public static void setBounty(Player sender, @Param(name = "bounty") int bounty) {
         KitPvPProfile profile = KitPvPProfile.getByUuid(sender.getUniqueId());
 
-        profile.setBounty(setbounty);
+        profile.setBounty(bounty);
 
-        sender.sendMessage(ChatColor.GREEN + "You've set your own bounty to: " + setbounty);
+        sender.sendMessage(ChatColor.GREEN + "You've set your own bounty to: " + bounty);
         sender.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "NOTE: " + ChatColor.YELLOW + "It has overridden your past placed bounty.");
     }
 }

@@ -24,7 +24,10 @@ import java.util.concurrent.TimeUnit;
  * Date: 16/05/2020
  * Time: 04:48
  */
-public class KillStreakListener implements Listener {
+
+//TODO: MOVED TO DEATHLISTENER (DID TODO SO IT HAS THE COLOR)
+
+/*public class KillStreakListener implements Listener {
 
     @EventHandler
     public void onDeath(PlayerDeathEvent e) {
@@ -103,4 +106,4 @@ public class KillStreakListener implements Listener {
             }
         }
     }
-}
+}*/

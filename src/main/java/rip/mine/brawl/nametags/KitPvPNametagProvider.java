@@ -25,7 +25,7 @@ public class KitPvPNametagProvider extends NametagProvider {
         NametagInfo nametagInfo = null;
 
         if (viewerProfile.getFocusedUUID() != null && viewerProfile.getFocusedUUID().equals(toRefresh.getUniqueId())) {
-            nametagInfo = createNametag(toRefresh, ChatColor.LIGHT_PURPLE.toString(), "");
+            nametagInfo = createNametag(toRefresh, ChatColor.DARK_RED + ChatColor.BOLD.toString(), "");
         } /*else if (viewerProfile.isClanNameTags()) {
             if (viewerTeam != null) {
                 if (viewerTeam.getMembers().containsKey(toRefresh.getUniqueId())) {

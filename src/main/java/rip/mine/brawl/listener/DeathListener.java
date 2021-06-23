@@ -152,6 +152,7 @@ public class DeathListener implements Listener {
                 if (killer.hasMetadata("PRO_COINS")) {
                     ProfileData.addCoins(killer, coins);
                     ProfileData.addCoins(killer, 35); //cancer but aight
+                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
                 }
 
                 ProfileData.addKills(killer, 1);
@@ -185,11 +186,11 @@ public class DeathListener implements Listener {
                         killer.sendMessage(CC.translate("&a&lNew record! &eYou're on a killstreak of &d" + killerKitPvPProfile.getKillStreak() + "&e!"));
                     }
                     
-                    switch (killerKitPvPProfile.getKillStreak()) {
+                    switch (killerKitPvPProfile.getKillStreak()) { //redo soon
                         case 3:
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.GOLDEN_APPLE).amount(3).build());
                             killer.sendMessage(CC.translate("&eYou have received &6Golden Apples &7(x3) &efor a streak of 3!"));
-                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d3 &eand received &d3 Golden Apples"));
+                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d3 &eand received &63 Golden Apples"));
                             break;
                         case 10:
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.ENDER_PEARL).build());

@@ -54,7 +54,7 @@ public class Archer extends Kit {
         return new Items(
                 ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
                 ItemBuilder.of(Material.BOW).enchant(Enchantment.ARROW_INFINITE, 1).enchant(Enchantment.ARROW_DAMAGE, 3).build(),
-                new ItemStack(Material.ENDER_PEARL, 3),
+                new ItemStack(Material.ENDER_PEARL, 2),
                 new ItemStack(Material.ARROW)
         );
     }

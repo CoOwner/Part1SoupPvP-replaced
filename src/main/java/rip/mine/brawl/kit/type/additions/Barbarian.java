@@ -10,6 +10,7 @@ import org.bukkit.entity.Silverfish;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.scheduler.BukkitRunnable;
 import rip.mine.brawl.Brawl;
@@ -31,6 +32,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
@@ -60,7 +62,8 @@ public class Barbarian extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects () {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2)};
     }
 
     @Override
@@ -75,13 +78,19 @@ public class Barbarian extends Kit {
 
     @Override
     public Items getItems () {
-        return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
-                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)").build());
+        return new Items(ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
+                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.DARK_AQUA + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)").build());
     }
 
     @Override
     public int getId () {
         return 7;
+    }
+
+    @EventHandler
+    public void onItemPickup(PlayerPickupItemEvent e)  {
+        e.setCancelled(true);
+
     }
 
     @EventHandler
@@ -149,7 +158,7 @@ public class Barbarian extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(20), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 20L, TimeUnit.SECONDS, Material.EGG));
-
+                XPBarTimer.runXpBar(player, 20);
             }
         }
     }

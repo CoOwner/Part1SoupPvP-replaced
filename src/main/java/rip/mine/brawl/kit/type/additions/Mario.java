@@ -55,7 +55,7 @@ public class Mario extends Kit {
 
     @Override
     public int getCost() {
-        return 1500;
+        return 3000;
     }
 
     @Override
@@ -66,7 +66,8 @@ public class Mario extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0)};
     }
 
     @Override
@@ -76,6 +77,7 @@ public class Mario extends Kit {
         LeatherArmorMeta meta = (LeatherArmorMeta) helmet.getItemMeta();
         meta.setColor(Color.RED);
         meta.addEnchant(Enchantment.DURABILITY, 30, true);
+        meta.addEnchant(Enchantment.PROTECTION_FIRE, 30, true);
         helmet.setItemMeta(meta);
 
         ItemStack chestplate = new ItemStack(Material.DIAMOND_CHESTPLATE);
@@ -88,8 +90,9 @@ public class Mario extends Kit {
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
-                ItemBuilder.of(Material.FIREBALL).name(ChatColor.GOLD + "Fireball" + ChatColor.GRAY + " (Right Click)").amount(3).build());
+        return new Items(
+                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
+                ItemBuilder.of(Material.FIREBALL).name(ChatColor.RED + "Fireball" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.RED + "Shoot fireballs to cause damage to enemy players").addToLore(ChatColor.GRAY + "or boost yourself.").amount(3).build());
     }
 
     @Override

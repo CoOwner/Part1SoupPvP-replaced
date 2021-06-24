@@ -52,12 +52,13 @@ public class Ninja extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 1)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 1)};
     }
 
     @Override
     public int getCost() {
-        return 6000;
+        return 5000;
     }
 
     @Override
@@ -67,17 +68,18 @@ public class Ninja extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.PURPLE).build());
+        return Armor.of(
+                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLACK).build(),
+                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLACK).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLACK).build(),
+                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLACK).build());
     }
 
     @Override
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Shuriken").build()
+                ItemBuilder.of(Material.NETHER_STAR).name(ChatColor.YELLOW + "Shuriken" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GRAY + "Right-click to throw a shuriken").addToLore(ChatColor.GRAY + "that makes people go blind.").build()
         );
     }
 
@@ -117,13 +119,13 @@ public class Ninja extends Kit {
                 return;
             }
 
-            if(Timer.hasTimer(player, "Ninja")) {
-                player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Ninja"), true) + ChatColor.RED + " before using this again!");
+            if(Timer.hasTimer(player, "Shuriken")) {
+                player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Shuriken"), true) + ChatColor.RED + " before using this again!");
                 return;
             }
 
             Item droppedItem = player.getWorld().dropItem(player.getEyeLocation(), new ItemStack(Material.NETHER_STAR));
-            droppedItem.setMetadata("Ninja", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
+            droppedItem.setMetadata("Shuriken", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
             droppedItem.setVelocity(player.getEyeLocation().getDirection().multiply(2.20).add(new Vector(0, 0.2, 0)));
             droppedItem.setPickupDelay(Integer.MAX_VALUE);
 
@@ -165,8 +167,8 @@ public class Ninja extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-            Timer.addTimer(player.getUniqueId(), "Ninja", TimeUnit.SECONDS.toMillis(25), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Ninja", 25L, TimeUnit.SECONDS, Material.NETHER_STAR));
+            Timer.addTimer(player.getUniqueId(), "Shuriken", TimeUnit.SECONDS.toMillis(25), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shuriken", 25L, TimeUnit.SECONDS, Material.NETHER_STAR));
             XPBarTimer.runXpBar(player, 25);
         }
 

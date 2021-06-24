@@ -6,6 +6,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -66,7 +67,8 @@ public class Chemist extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)};
     }
 
     @Override
@@ -81,7 +83,7 @@ public class Chemist extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.FIREWORK_CHARGE).amount(1).name(ChatColor.GOLD + "Smoke Bomb" + ChatColor.GRAY + " (Right Click)").build(),
+                ItemBuilder.of(Material.FIREWORK_CHARGE).amount(1).name(ChatColor.GOLD + "Smoke Bomb" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Reduces enemy visibility to the enemy").addToLore(ChatColor.GOLD + "players by 50% for 6 seconds").build(),
                 new ItemStack(Material.POTION, 3, (short) 16428),
                 new ItemStack(Material.POTION, 1, (short) 16420)
         );
@@ -140,6 +142,7 @@ public class Chemist extends Kit {
                 thrownPotion.setMetadata("chemist", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
                 Timer.addTimer(player.getUniqueId(), "Smoke Bomb", TimeUnit.SECONDS.toMillis(30), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Smoke Bomb", 30L, TimeUnit.SECONDS, Material.FIREWORK_CHARGE));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }

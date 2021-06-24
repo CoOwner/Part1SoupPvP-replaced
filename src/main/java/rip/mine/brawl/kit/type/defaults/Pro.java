@@ -27,23 +27,32 @@ public class Pro extends Kit {
         return Arrays.asList(
                 "Made only for the best players",
                 "out there, this kit features",
-                "no enchantments.");
+                "no enchantments and no effects.");
     }
 
     @Override
     public Armor getArmor() {
-        return Armor.of(Material.IRON_HELMET, Material.IRON_CHESTPLATE, Material.IRON_LEGGINGS, Material.IRON_BOOTS);
+        return Armor.of(
+                Material.IRON_HELMET,
+                Material.IRON_CHESTPLATE,
+                Material.IRON_LEGGINGS,
+                Material.IRON_BOOTS
+        );
     }
 
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+        };
     }
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DURABILITY, 3).build());
+        return new Items(
+                ItemBuilder.of(
+                        Material.DIAMOND_SWORD).enchant(Enchantment.DURABILITY, 3).build()
+        );
     }
 
     @Override
@@ -53,7 +62,7 @@ public class Pro extends Kit {
 
     @Override
     public void onSelect(Player player) {
-        player.setMetadata("PRO_CREDITS", new FixedMetadataValue(Brawl.getInstance(), true)); // remember to remove if player is dead
+//        player.setMetadata("PRO_CREDITS", new FixedMetadataValue(Brawl.getInstance(), true)); // remember to remove if player is dead & if player switch kits --- NOT USED ANYMORE
     }
 
     @Override

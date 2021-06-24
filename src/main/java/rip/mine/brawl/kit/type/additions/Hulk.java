@@ -23,6 +23,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
@@ -47,28 +48,30 @@ public class Hulk extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.IRON_HELMET).build(),
-                ItemBuilder.of(Material.DIAMOND_CHESTPLATE).build(),
-                ItemBuilder.of(Material.DIAMOND_LEGGINGS).build(),
-                ItemBuilder.of(Material.DIAMOND_BOOTS).build());
+        return Armor.of(
+//                ItemBuilder.of(Material.IRON_HELMET).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build());
     }
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
     }
 
     @Override
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.STICK).name(ChatColor.GREEN + "Hulk Ability").build()
+                ItemBuilder.of(Material.SKULL).name(ChatColor.GREEN + "Superhuman Strength" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GREEN + "Place a player in your head").build()
         );
     }
 
     @Override
     public int getCost() {
-        return 4500;
+        return 3000;
     }
 
     @Override
@@ -110,8 +113,9 @@ public class Hulk extends Kit {
                 rightClicked.sendMessage(ChatColor.RED + "You've been grabbed by " + player.getDisplayName() + ChatColor.RED + "!");
                 rightClicked.playSound(player.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
 
-                Timer.addTimer(player.getUniqueId(), "Hulk", TimeUnit.SECONDS.toMillis(10), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hulk", 10L, TimeUnit.SECONDS, Material.FIREWORK));
+                Timer.addTimer(player.getUniqueId(), "Hulk", TimeUnit.SECONDS.toMillis(15), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hulk", 15L, TimeUnit.SECONDS, Material.FIREWORK));
+                XPBarTimer.runXpBar(player, 15);
             }
         }
     }

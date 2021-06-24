@@ -30,6 +30,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
@@ -67,7 +68,7 @@ public class Vampire extends Kit {
 
     @Override
     public int getCost() {
-        return 1500;
+        return 5500;
     }
 
     @Override
@@ -79,7 +80,7 @@ public class Vampire extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.MONSTER_EGG).data((short) 65).name(ChatColor.GOLD + "Vampire Ability").build()
+                ItemBuilder.of(Material.MONSTER_EGG).data((short) 65).name(ChatColor.DARK_AQUA + "Bat Blast" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.BLUE + "Spawn bats to send the player flying").build()
         );
     }
 
@@ -112,8 +113,8 @@ public class Vampire extends Kit {
                 return;
             }
 
-            if (Timer.hasTimer(player, "Vampire")) {
-                player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Vampire"), true) + ChatColor.RED + " before using this again!");
+            if (Timer.hasTimer(player, "Bat Blast")) {
+                player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Bat Blast"), true) + ChatColor.RED + " before using this again!");
                 return;
             }
 
@@ -167,8 +168,9 @@ public class Vampire extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-            Timer.addTimer(player.getUniqueId(), "Vampire", TimeUnit.SECONDS.toMillis(35), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Vampire", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            Timer.addTimer(player.getUniqueId(), "Bat Blast", TimeUnit.SECONDS.toMillis(35), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            XPBarTimer.runXpBar(player, 35);
         }
     }
 

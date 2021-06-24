@@ -7,6 +7,7 @@ import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.objects.VortexObject;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -55,7 +56,9 @@ public class Vortex extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)
+        };
     }
 
     @Override
@@ -109,8 +112,9 @@ public class Vortex extends Kit {
                     final Item item = player.getWorld().dropItem(player.getLocation().clone().add(0.0, 1.0, 0.0), new ItemStack(Material.OBSIDIAN));
                     item.setPickupDelay(Integer.MAX_VALUE);
                     item.setVelocity(player.getEyeLocation().getDirection().multiply(1.2));
-                    Timer.addTimer(player.getUniqueId(), "Blackhole", TimeUnit.SECONDS.toMillis(30), true);
-                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Blackhole", 30L, TimeUnit.SECONDS, Material.OBSIDIAN));
+                    Timer.addTimer(player.getUniqueId(), "Blackhole", TimeUnit.SECONDS.toMillis(35), true);
+                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Blackhole", 35L, TimeUnit.SECONDS, Material.OBSIDIAN));
+                    XPBarTimer.runXpBar(player, 35);
                     Bukkit.getServer().getScheduler().scheduleSyncDelayedTask(Brawl.getInstance(), () -> {
                         new VortexObject(player, item.getLocation().add(0.0, 2.0, 0.0), item);
                         item.remove();

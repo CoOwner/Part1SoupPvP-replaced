@@ -31,6 +31,7 @@ import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.*;
@@ -56,17 +57,16 @@ public class Tamer extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.CHAINMAIL_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
-                ItemBuilder.of(Material.CHAINMAIL_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
-                ItemBuilder.of(Material.CHAINMAIL_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
-                ItemBuilder.of(Material.CHAINMAIL_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build());
+        return Armor.of(ItemBuilder.of(Material.GOLD_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
+                ItemBuilder.of(Material.GOLD_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
+                ItemBuilder.of(Material.IRON_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build(),
+                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).build());
     }
 
     @Override
     public PotionEffect[] getPotionEffects() {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0),
-                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)
         };
     }
 
@@ -83,8 +83,8 @@ public class Tamer extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.MONSTER_EGG).data((short) 100).name(ChatColor.GOLD + "Tamer's Horse").build()
+                ItemBuilder.of(Material.GOLD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.MONSTER_EGG).data((short) 100).name(ChatColor.GOLD + "Tamer's Horse" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Spawn a horse and switch to hay shooter").build()
         );
     }
 
@@ -112,7 +112,7 @@ public class Tamer extends Kit {
             if(item.getType() == Material.MONSTER_EGG && event.getAction() == Action.RIGHT_CLICK_BLOCK) {
                 event.setCancelled(true);
 
-                player.setItemInHand(ItemBuilder.of(Material.INK_SACK).data((short) 11).name(ChatColor.GOLD + "Hay Shooter").build());
+                player.setItemInHand(ItemBuilder.of(Material.INK_SACK).data((short) 11).name(ChatColor.GOLD + "Hay Shooter").addToLore(ChatColor.YELLOW + "Shoot at target to send them flying vertically").build());
 
                 Horse horse = (Horse) player.getLocation().getWorld().spawnEntity(player.getLocation(), EntityType.HORSE);
 
@@ -129,7 +129,7 @@ public class Tamer extends Kit {
                 this.horseMap.put(player.getUniqueId(), horse);
             } else if(item.getType() == Material.INK_SACK) {
                 if (Timer.hasTimer(player, "Tamer")) {
-                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Tamer"), true) + ChatColor.RED + " before using this again!");
+                    player.sendMessage(ChatColor.RED + "You must wXPBarTimer.runXpBar(player, 30);ait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Tamer"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
 
@@ -204,8 +204,9 @@ public class Tamer extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
-                Timer.addTimer(player.getUniqueId(), "Tamer", TimeUnit.SECONDS.toMillis(10), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Tamer", 10L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+                Timer.addTimer(player.getUniqueId(), "Tamer", TimeUnit.SECONDS.toMillis(30), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Tamer", 30L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }

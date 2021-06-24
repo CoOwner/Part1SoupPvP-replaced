@@ -63,7 +63,8 @@ public class Barbarian extends Kit {
     @Override
     public PotionEffect[] getPotionEffects () {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2)};
+                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2)
+        };
     }
 
     @Override
@@ -79,7 +80,7 @@ public class Barbarian extends Kit {
     @Override
     public Items getItems () {
         return new Items(ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
-                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.DARK_AQUA + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)").build());
+                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.DARK_AQUA + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GRAY + "Releases the leash").build());
     }
 
     @Override
@@ -108,6 +109,8 @@ public class Barbarian extends Kit {
                     player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Silverfish Swarm"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
+
+                player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 20 * 6, 1), true);
 
                 Player closest = null;
                 double lastDistance = 0;

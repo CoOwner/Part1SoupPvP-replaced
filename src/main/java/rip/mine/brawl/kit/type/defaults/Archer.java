@@ -52,7 +52,7 @@ public class Archer extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
+                ItemBuilder.of(Material.WOOD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
                 ItemBuilder.of(Material.BOW).enchant(Enchantment.ARROW_INFINITE, 1).enchant(Enchantment.ARROW_DAMAGE, 3).build(),
                 new ItemStack(Material.ENDER_PEARL, 2),
                 new ItemStack(Material.ARROW)
@@ -66,7 +66,8 @@ public class Archer extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)};
     }
 
     @Override
@@ -76,7 +77,6 @@ public class Archer extends Kit {
 
     @Override
     public void onSelect(Player player) {
-
     }
 
     @Override

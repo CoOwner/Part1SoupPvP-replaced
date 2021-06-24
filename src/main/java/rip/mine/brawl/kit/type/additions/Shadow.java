@@ -38,6 +38,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.*;
@@ -75,7 +76,7 @@ public class Shadow extends Kit {
 
     @Override
     public Material getIcon () {
-        return Material.STONE_SWORD;
+        return Material.SULPHUR;
     }
 
     @Override
@@ -97,7 +98,7 @@ public class Shadow extends Kit {
     @Override
     public PotionEffect[] getPotionEffects () {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)
         };
     }
 
@@ -114,8 +115,10 @@ public class Shadow extends Kit {
     @Override
     public Items getItems () {
         return new Items(
-                ItemBuilder.of(Material.STONE_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.SULPHUR).name(ChatColor.GOLD + "Shadow Ability").build()
+                ItemBuilder.of(Material.DIAMOND_BOOTS).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.SULPHUR).name(ChatColor.GOLD + "Shadow Endermen" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Spawn a circle of endermens").build(),
+                new ItemStack(Material.POTION, 3, (short) 16428)
+
         );
     }
 
@@ -196,8 +199,9 @@ public class Shadow extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
-            Timer.addTimer(player.getUniqueId(), "Shadow", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shadow", 10L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            Timer.addTimer(player.getUniqueId(), "Shadow", TimeUnit.SECONDS.toMillis(60), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shadow", 60L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            XPBarTimer.runXpBar(player, 60);
         }
     }
 

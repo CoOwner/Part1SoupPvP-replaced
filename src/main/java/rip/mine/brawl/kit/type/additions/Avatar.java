@@ -87,8 +87,9 @@ public class Avatar extends Kit {
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).build(),
-                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Water Gun" + ChatColor.GRAY + " (Right Click)").build());
+        return new Items(
+                ItemBuilder.of(Material.DIAMOND_SWORD).build(),
+                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Water Gun" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Shoot jets of water to the enemy player").build());
     }
 
     @Override
@@ -239,9 +240,9 @@ public class Avatar extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
-	        	Timer.addTimer(player.getUniqueId(), "Water Gun", TimeUnit.SECONDS.toMillis(25), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Water Gun", 25L, TimeUnit.SECONDS, Material.WATER));
-                XPBarTimer.runXpBar(player, 25);
+	        	Timer.addTimer(player.getUniqueId(), "Water Gun", TimeUnit.SECONDS.toMillis(30), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Water Gun", 30L, TimeUnit.SECONDS, Material.WATER));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }

@@ -21,6 +21,7 @@ import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.brawl.util.trail.ParticleEffect;
 import rip.mine.spartan.util.ItemBuilder;
 
@@ -53,22 +54,24 @@ public class Gambler extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.IRON_HELMET).build(),
-                ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
-                ItemBuilder.of(Material.GOLD_LEGGINGS).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.IRON_BOOTS).build());
+        return Armor.of(ItemBuilder.of(
+                Material.IRON_HELMET).build(),
+                ItemBuilder.of(Material.CHAINMAIL_CHESTPLATE).build(),
+                ItemBuilder.of(Material.DIAMOND_LEGGINGS).build(),
+                ItemBuilder.of(Material.CHAINMAIL_BOOTS).build());
     }
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
     }
 
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.BLAZE_ROD).name(ChatColor.GOLD + "Gambler's Ability").build()
+                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.BLAZE_ROD).name(ChatColor.GOLD + "Gambler's Ability" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Take risky action in the hope of a desired result.").build()
         );
     }
 
@@ -154,6 +157,7 @@ public class Gambler extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Gambler", TimeUnit.SECONDS.toMillis(10), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Gambler", 10L, TimeUnit.SECONDS, Material.FIREWORK));
+                XPBarTimer.runXpBar(player, 10);
             }
         }
     }

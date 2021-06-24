@@ -28,6 +28,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.*;
@@ -81,7 +82,7 @@ public class Warrior extends Kit {
     public Items getItems () {
         return new Items(
                 ItemBuilder.of(Material.WOOD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
-                ItemBuilder.of(Material.GLOWSTONE_DUST).name(ChatColor.GOLD + "Warrior Ability").build()
+                ItemBuilder.of(Material.GLOWSTONE_DUST).name(ChatColor.GOLD + "Warrior Ability" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "The lord of the skies smites down to send").addToLore(ChatColor.GRAY + "last attacked player flying").build()
         );
     }
 
@@ -131,9 +132,17 @@ public class Warrior extends Kit {
                 return;
             }
 
-//            LightningStrike lightning = target.getWorld().strikeLightning(target.getLocation());
+            //start
+
+            LightningStrike lightning = target.getWorld().strikeLightning(target.getLocation());
+
+
             target.getWorld().strikeLightning(target.getLocation());
-//            lightning.setFireTicks(0); //moved to simplelistener.
+
+
+            lightning.setFireTicks(0);
+
+            //end
             target.damage(2, player);
             target.addPotionEffect(new PotionEffect(PotionEffectType.CONFUSION, 20 * 2, 3));
 
@@ -150,6 +159,7 @@ public class Warrior extends Kit {
 
             Timer.addTimer(player.getUniqueId(), "Warrior", TimeUnit.SECONDS.toMillis(35), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Warrior", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            XPBarTimer.runXpBar(player, 35);
 
         }
     }

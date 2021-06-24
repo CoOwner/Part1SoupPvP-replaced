@@ -27,6 +27,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
@@ -50,10 +51,10 @@ public class Wither extends Kit {
 
     @Override
     public Armor getArmor () {
-        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 3).build(),
-                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 3).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 3).build(),
-                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 3).build());
+        return Armor.of(ItemBuilder.of(Material.IRON_HELMET).build(),
+                ItemBuilder.of(Material.CHAINMAIL_CHESTPLATE).build(),
+                ItemBuilder.of(Material.IRON_LEGGINGS).build(),
+                ItemBuilder.of(Material.DIAMOND_BOOTS).build());
     }
 
     @Override
@@ -74,7 +75,7 @@ public class Wither extends Kit {
     @Override
     public Items getItems () {
         return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
-                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Spawn Withers" + ChatColor.GRAY + " (Right Click)").build());
+                ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Spawn Withers" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Right-click to spawn wither skeletons").addToLore(ChatColor.GOLD + "that attacks other players.").build());
     }
 
     @Override
@@ -131,7 +132,7 @@ public class Wither extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Wither", TimeUnit.SECONDS.toMillis(35), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Wither", 35L, TimeUnit.SECONDS, Material.EGG));
-
+                XPBarTimer.runXpBar(player, 35);
             }
         }
     }

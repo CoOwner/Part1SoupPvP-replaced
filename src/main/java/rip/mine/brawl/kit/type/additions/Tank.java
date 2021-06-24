@@ -55,7 +55,9 @@ public class Tank extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 0)
+        };
     }
 
     @Override
@@ -72,7 +74,7 @@ public class Tank extends Kit {
 
     @Override
     public void onSelect(Player player) {
-//        player.setMaxHealth(20 * 4);
+//        player.setMaxHealth(20 * 4); // was for testing purposes
     }
 
     @Override

@@ -21,6 +21,7 @@ import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Collections;
@@ -38,12 +39,14 @@ public class Runner extends Kit {
     @Override
     public List<String> getDescription() {
         return Collections.singletonList(
-                "Right click to boost yourself into the sky like a kangaroo");
+                "Sample text (message dreamzy to change this)"
+        ); //todo: change this
     }
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).color(Color.BLACK).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).build(),
+        return Armor.of(
+                ItemBuilder.of(Material.LEATHER_HELMET).color(Color.BLACK).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.LEATHER_CHESTPLATE).color(Color.BLACK).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.LEATHER_LEGGINGS).color(Color.BLACK).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.LEATHER_BOOTS).color(Color.BLACK).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).build());
@@ -58,7 +61,7 @@ public class Runner extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
-                ItemBuilder.of(Material.SULPHUR).name(ChatColor.GOLD + "Runner Ability").build()
+                ItemBuilder.of(Material.SULPHUR).name(ChatColor.WHITE + "Dip Ability" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GREEN + "Ability that lets you dash in any direction").build()
         );
     }
 
@@ -130,6 +133,7 @@ public class Runner extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Runner", TimeUnit.SECONDS.toMillis(15), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Runner", 15L, TimeUnit.SECONDS, Material.FIREWORK));
+                XPBarTimer.runXpBar(player, 15);
             }
         }
     }

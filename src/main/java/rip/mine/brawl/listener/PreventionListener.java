@@ -49,10 +49,10 @@ public class PreventionListener implements Listener {
         }
     }
 
-    @EventHandler
-    public void onBlockBurn(BlockBurnEvent event) {
-        event.setCancelled(true);
-    }
+//    @EventHandler
+//    public void onBlockBurn(BlockBurnEvent event) {
+//        event.setCancelled(true);
+//    }
 
     @EventHandler
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {

@@ -21,6 +21,7 @@ import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Collections;
@@ -53,14 +54,14 @@ public class Kangaroo extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)};
+        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
     }
 
     @Override
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.FIREWORK).name(ChatColor.GOLD + "Kangaroo").build()
+                ItemBuilder.of(Material.FIREWORK).name(ChatColor.GOLD + "Booster" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Powered by stretchy tendons rather than muscles that demand oxygen.").build()
         );
     }
 
@@ -125,6 +126,7 @@ public class Kangaroo extends Kit {
                 this.jumpingUsers.add(player.getUniqueId());
                 Timer.addTimer(player.getUniqueId(), "Kangaroo", TimeUnit.SECONDS.toMillis(10), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Kangaroo", 10L, TimeUnit.SECONDS, Material.FIREWORK));
+                XPBarTimer.runXpBar(player, 10);
             }
         }
     }

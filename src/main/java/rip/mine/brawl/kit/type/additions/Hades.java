@@ -8,6 +8,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -57,7 +58,9 @@ public class Hades extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)
+        };
     }
 
     @Override
@@ -72,6 +75,7 @@ public class Hades extends Kit {
         LeatherArmorMeta meta = (LeatherArmorMeta) helmet.getItemMeta();
         meta.setColor(Color.ORANGE);
         meta.addEnchant(Enchantment.PROTECTION_PROJECTILE, 30, true);
+        meta.addEnchant(Enchantment.PROTECTION_FIRE, 30, true);
         helmet.setItemMeta(meta);
 
         ItemStack chestplate = new ItemStack(Material.DIAMOND_CHESTPLATE);
@@ -112,6 +116,7 @@ public class Hades extends Kit {
                         this.playHadesEffect(player);
                         Timer.addTimer(player.getUniqueId(), "Hades", TimeUnit.SECONDS.toMillis(40), true);
                         LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hades", 40L, TimeUnit.SECONDS, Material.BLAZE_POWDER));
+                        XPBarTimer.runXpBar(player, 40);
                     } else {
                         player.sendMessage(ChatColor.RED + "You cannot use hades here!");
                     }

@@ -31,6 +31,7 @@ import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
 import rip.mine.brawl.util.EntityTypes;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.Arrays;
@@ -58,20 +59,21 @@ public class Grappler extends Kit {
 
     @Override
     public Armor getArmor () {
-        return Armor.of(ItemBuilder.of(Material.IRON_HELMET).build(),
+        return Armor.of(ItemBuilder.of(Material.CHAINMAIL_HELMET).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
-                ItemBuilder.of(Material.CHAINMAIL_LEGGINGS).build(),
-                ItemBuilder.of(Material.IRON_BOOTS).build());
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).build(),
+                ItemBuilder.of(Material.DIAMOND_BOOTS).build());
     }
 
     @Override
     public PotionEffect[] getPotionEffects () {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)};
     }
 
     @Override
     public int getCost () {
-        return 1500;
+        return 3500;
     }
 
     @Override
@@ -82,8 +84,8 @@ public class Grappler extends Kit {
     @Override
     public Items getItems () {
         return new Items(
-                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.FISHING_ROD).name(ChatColor.GOLD + "Grappler").build()
+                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.FISHING_ROD).name(ChatColor.GOLD + "Grappler" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Scout away or to enemies.").build()
         );
     }
 
@@ -113,8 +115,9 @@ public class Grappler extends Kit {
 
             hook.remove();
 
-            Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(10), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 10L, TimeUnit.SECONDS, Material.FISHING_ROD));
+            Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(15), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 15L, TimeUnit.SECONDS, Material.FISHING_ROD));
+            XPBarTimer.runXpBar(player, 15);
 
             grap.put(player.getUniqueId(), System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(5L));
         }

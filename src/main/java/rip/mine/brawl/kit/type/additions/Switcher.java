@@ -25,6 +25,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.*;
@@ -65,7 +66,8 @@ public class Switcher extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build(),
+        return Armor.of(
+                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
                 ItemBuilder.of(Material.IRON_LEGGINGS).build(),
                 ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build());
@@ -74,7 +76,7 @@ public class Switcher extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
-                ItemBuilder.of(Material.SNOW_BALL).name(ChatColor.GOLD + "Snowball" + ChatColor.GRAY + " (Right Click)").amount(3).build());
+                ItemBuilder.of(Material.SNOW_BALL).name(ChatColor.GOLD + "Snowball" + ChatColor.GRAY + " (Right Click)").amount(3).enchant(Enchantment.DURABILITY, 0).build());
     }
 
     @EventHandler
@@ -110,7 +112,7 @@ public class Switcher extends Kit {
 
                 int remainingUses = snowballUses.get(player.getUniqueId()) - 1;
 
-                player.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "YAHOOO! " + ChatColor.YELLOW + "You have shot your snowball, you have " + remainingUses + " use" + (remainingUses == 1 ? "" : "s") + " left.");
+                player.sendMessage(ChatColor.WHITE.toString() + ChatColor.BOLD + "POOF! " + ChatColor.YELLOW + "You have shot your snowball, you have " + remainingUses + " use" + (remainingUses == 1 ? "" : "s") + " left.");
                 snowballUses.replace(player.getUniqueId(), remainingUses);
 
                 item.setAmount(Math.max(1, remainingUses));
@@ -140,6 +142,7 @@ public class Switcher extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Switcher", TimeUnit.SECONDS.toMillis(5), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Switcher", 5L, TimeUnit.SECONDS, Material.SNOW_BALL));
+                XPBarTimer.runXpBar(player, 5);
             }
         }
     }

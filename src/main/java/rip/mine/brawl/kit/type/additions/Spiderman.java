@@ -86,7 +86,7 @@ public class Spiderman extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).build(),
-                ItemBuilder.of(Material.QUARTZ).name(ChatColor.RED + "Web" + ChatColor.GRAY + " (Right Click)").build());
+                ItemBuilder.of(Material.QUARTZ).name(ChatColor.RED + "Web Shooter" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.WHITE + "Shoot thin strands of a special \"web fluid\" to trap").addToLore(ChatColor.WHITE + "on sight").build());
     }
 
     @Override
@@ -233,9 +233,9 @@ public class Spiderman extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
-	        	Timer.addTimer(player.getUniqueId(), "Spiderman", TimeUnit.SECONDS.toMillis(25), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman", 25L, TimeUnit.SECONDS, Material.WATER));
-                XPBarTimer.runXpBar(player, 25);
+	        	Timer.addTimer(player.getUniqueId(), "Spiderman", TimeUnit.SECONDS.toMillis(30), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman", 30L, TimeUnit.SECONDS, Material.WATER));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }

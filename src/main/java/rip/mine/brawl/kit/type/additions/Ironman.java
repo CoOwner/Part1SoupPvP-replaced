@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class Ironman extends Kit {
+/*public class Ironman extends Kit { //maybe removing this dog kit
 
     @Override
     public Material getIcon() {
@@ -36,7 +36,7 @@ public class Ironman extends Kit {
 
     @Override
     public int getCost() {
-        return 4500;
+        return 1500;
     }
 
     @Override
@@ -51,7 +51,8 @@ public class Ironman extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.CHAINMAIL_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).build(),
+        return Armor.of(
+                ItemBuilder.of(Material.CHAINMAIL_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).build(),
                 ItemBuilder.of(Material.CHAINMAIL_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).build(),
                 ItemBuilder.of(Material.CHAINMAIL_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).build());
@@ -89,5 +90,5 @@ public class Ironman extends Kit {
     }
 
 
-}
+}*/
 

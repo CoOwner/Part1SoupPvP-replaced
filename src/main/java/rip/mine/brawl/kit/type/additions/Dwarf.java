@@ -11,6 +11,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -51,7 +52,9 @@ public class Dwarf extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)
+        };
     }
 
     @Override
@@ -162,6 +165,7 @@ public class Dwarf extends Kit {
 
                     Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(10), true);
                     LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 10L, TimeUnit.SECONDS, Material.GOLD_AXE));
+                    XPBarTimer.runXpBar(player, 10);
 
                     chargeup.put(player.getUniqueId(), 0F); // reset
                 }, 3L);
@@ -171,7 +175,7 @@ public class Dwarf extends Kit {
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.GOLD_AXE).name(ChatColor.GOLD + "Dwarf's Axe").enchant(Enchantment.DAMAGE_ALL, 3).enchant(Enchantment.DURABILITY, 10).build());
+        return new Items(ItemBuilder.of(Material.GOLD_AXE).name(ChatColor.GOLD + "Dwarf's Axe").enchant(Enchantment.DAMAGE_ALL, 3).enchant(Enchantment.DURABILITY, 10).addToLore(ChatColor.YELLOW + "Launch players").build());
     }
 
     @Override

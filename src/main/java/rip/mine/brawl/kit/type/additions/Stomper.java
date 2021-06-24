@@ -15,6 +15,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -54,7 +55,9 @@ public class Stomper extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[] {
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)
+        };
     }
 
     @Override
@@ -91,8 +94,8 @@ public class Stomper extends Kit {
                     return;
                 }
 
-                if (Timer.hasTimer(player, "Stomper Right Click")) {
-                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Stomper Right Click"), true) + ChatColor.RED + " before using this again!");
+                if (Timer.hasTimer(player, "Stomper Charge")) {
+                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Stomper Charge"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
 
@@ -102,8 +105,9 @@ public class Stomper extends Kit {
                 //event.getPlayer().setVelocity(event.getPlayer().getLocation().getDirection().multiply(1.7));
                 event.getPlayer().setVelocity(new Vector(0, 3.0, 0));
 
-                Timer.addTimer(player.getUniqueId(), "Stomper Right Click", TimeUnit.SECONDS.toMillis(25), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Stomper Right Click", 25L, TimeUnit.SECONDS, Material.ANVIL));
+                Timer.addTimer(player.getUniqueId(), "Stomper Charge", TimeUnit.SECONDS.toMillis(25), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Stomper Charge", 25L, TimeUnit.SECONDS, Material.ANVIL));
+                XPBarTimer.runXpBar(player, 25);
             }
         }
     }
@@ -154,6 +158,10 @@ public class Stomper extends Kit {
     public void onSneak(PlayerToggleSneakEvent event) {
         Player player = event.getPlayer();
 
+        if (player.getLocation().getBlockY() >= 120) {
+            player.sendMessage(ChatColor.RED + "Stomper is blocked at this y level.");
+        }
+
         if (event.isSneaking() && this.hasEquipped(player)) {
             if (RegionUtil.inSpawn(player)) return; // Prevents players getting a cooldown in Spawn monkaS
 
@@ -170,7 +178,8 @@ public class Stomper extends Kit {
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.IRON_SWORD).build(),
+        return new Items(
+                ItemBuilder.of(Material.IRON_SWORD).build(),
                 ItemBuilder.of(Material.ANVIL).name(ChatColor.GOLD + "Stomper Charge" + ChatColor.GRAY + " (Right Click)").build());
     }
 

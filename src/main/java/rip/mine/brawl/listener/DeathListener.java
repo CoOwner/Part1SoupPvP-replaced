@@ -148,8 +148,10 @@ public class DeathListener implements Listener {
 
                 int coins = getRandom(5, 10);
 
+                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); // moved here.
 
-                if (killer.hasMetadata("PRO_COINS")) {
+
+                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
                     ProfileData.addCoins(killer, coins);
                     ProfileData.addCoins(killer, 35); //cancer but aight
                     killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
@@ -160,12 +162,9 @@ public class DeathListener implements Listener {
 
                 killer.sendMessage(CC.translate("&7You have received &a+" + coins + " &7coins from killing &6" + player.getDisplayName() + "&7."));
 
-                if (player.hasMetadata("PRO_COINS")) {
-                    player.removeMetadata("PRO_COINS", Brawl.getInstance());
-                }
 
                 /* Handle Elo */
-                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId());
+//                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); - moved up
                 killerKitPvPProfile.changeKitStats(KitStats::addKill);
 
                 if (kitPvPProfile.getKillStreak() >= 5)

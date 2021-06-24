@@ -5,6 +5,7 @@ import com.lunarclient.bukkitapi.object.LCCooldown;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -49,12 +50,14 @@ public class Fisherman extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 2)};
     }
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.GOLD_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build(),
+        return Armor.of(
+                ItemBuilder.of(Material.GOLD_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
                 ItemBuilder.of(Material.IRON_LEGGINGS).build(),
                 ItemBuilder.of(Material.GOLD_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).build());
@@ -80,14 +83,16 @@ public class Fisherman extends Kit {
                 event.getCaught().teleport(player);
                 Timer.addTimer(player.getUniqueId(), "Fisherman", TimeUnit.SECONDS.toMillis(15), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Fisherman", 15L, TimeUnit.SECONDS, Material.FISHING_ROD));
+                XPBarTimer.runXpBar(player, 15);
             }
         }
     }
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
-                ItemBuilder.of(Material.FISHING_ROD).enchant(Enchantment.DURABILITY, 5).name(ChatColor.GOLD + "Fishing Rod").addToLore("Right Click players to pull them towards you.", ChatColor.GRAY.toString()).build());
+        return new Items(
+                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
+                ItemBuilder.of(Material.FISHING_ROD).enchant(Enchantment.DURABILITY, 5).name(ChatColor.BLUE + "Fishing Rod" + ChatColor.GRAY + " (Right Click)").addToLore("Right Click players to pull them towards you.", ChatColor.GRAY.toString()).build());
     }
 
     @Override

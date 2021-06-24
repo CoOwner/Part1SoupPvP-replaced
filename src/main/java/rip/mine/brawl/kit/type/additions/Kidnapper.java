@@ -22,6 +22,7 @@ import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.ArrayList;
@@ -60,22 +61,24 @@ public class Kidnapper extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0)
+        };
     }
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.PURPLE).build(),
-                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.PURPLE).build());
+        return Armor.of(ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.WHITE).build(),
+                    ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.WHITE).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.WHITE).build(),
+                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 10).color(Color.WHITE).build());
     }
 
     @Override
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.PACKED_ICE).name(ChatColor.LIGHT_PURPLE + "Fluffy handcuffs").build()
+                ItemBuilder.of(Material.TRIPWIRE_HOOK).name(ChatColor.LIGHT_PURPLE + "Fluffy handcuffs" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.LIGHT_PURPLE + "Restraint devices designed to secure a box to").addToLore(ChatColor.LIGHT_PURPLE + "lock enemy in proximity to each other").build()
         );
     }
 
@@ -135,7 +138,8 @@ public class Kidnapper extends Kit {
                         materials.forEach((loc, data) -> loc.getBlock().setTypeIdAndData(data.getItemTypeId(), data.getData(), false)), 20L * 5);
 
                 Timer.addTimer(player.getUniqueId(), "IceSpawner", TimeUnit.SECONDS.toMillis(30), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("IceSpawner", 30L, TimeUnit.SECONDS, Material.OBSIDIAN));
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("IceSpawner", 30L, TimeUnit.SECONDS, Material.ICE));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }

@@ -2,10 +2,12 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import org.bukkit.potion.PotionEffectType;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -38,6 +40,11 @@ public class ShapeShifter extends Kit {
 
         this.setDisabled(true);
     }
+
+    private final Material[] blocks = {
+            Material.COBBLESTONE, Material.DIRT, Material.OBSIDIAN,
+            Material.WOOD
+    };
 
     @Getter private static final List<ShapeShifterPlayer> shapeShifterPlayers = new ArrayList<>();
 
@@ -99,6 +106,7 @@ public class ShapeShifter extends Kit {
 
                 Timer.addTimer(player.getUniqueId(), "Shape Shift", TimeUnit.SECONDS.toMillis(30), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shape Shift", 30L, TimeUnit.SECONDS, Material.STICK));
+                XPBarTimer.runXpBar(player, 30);
             }
         }
     }
@@ -115,7 +123,7 @@ public class ShapeShifter extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.IRON_SWORD).build(),
-                ItemBuilder.of(Material.STICK).name(ChatColor.GOLD + "Shape Shift" + ChatColor.GRAY + " (Right Click)").build());
+                ItemBuilder.of(Material.STICK).name(ChatColor.GOLD + "Shape Shift" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GREEN + "Disguise as a random block").build());
     }
 
     @Override

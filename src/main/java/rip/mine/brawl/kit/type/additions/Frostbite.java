@@ -6,6 +6,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -66,7 +67,9 @@ public class Frostbite extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects() {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+        return new PotionEffect[]{
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 1)
+        };
     }
 
     @Override
@@ -88,7 +91,8 @@ public class Frostbite extends Kit {
 
     @Override
     public Items getItems() {
-        return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
+        return new Items(
+                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
                 ItemBuilder.of(Material.PACKED_ICE).enchant(Enchantment.DURABILITY, 5).name(ChatColor.AQUA + "Snow Storm" + ChatColor.GRAY + " (Right Click)").addToLore("Right Click to cause a snow storm and cause frostbite to the players around you!", ChatColor.GRAY.toString()).build());
     }
 
@@ -148,6 +152,7 @@ public class Frostbite extends Kit {
 
                     Timer.addTimer(player.getUniqueId(), "Frostbite", TimeUnit.SECONDS.toMillis(40), true);
                     LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Frostbite", 40L, TimeUnit.SECONDS, Material.PACKED_ICE));
+                    XPBarTimer.runXpBar(player, 40);
                     for (final Entity nearby : player.getNearbyEntities(3.0, 3.0, 3.0)) {
                         if (nearby instanceof Player) {
                             final Player near = (Player) nearby;

@@ -97,7 +97,7 @@ public class Frostbite extends Kit {
     }
 
     @EventHandler
-    public void onInteract(PlayerInteractEvent e) {
+    public void onPlayerInteract(PlayerInteractEvent e) {
         Action action = e.getAction();
         Player player = e.getPlayer();
         if (action.equals(Action.RIGHT_CLICK_AIR) || action.equals(Action.RIGHT_CLICK_BLOCK)) {
@@ -145,7 +145,7 @@ public class Frostbite extends Kit {
                                 }
                             }
                         }
-                    }.runTaskTimer(Brawl.getInstance(), 0L, 1L);
+                    }.runTaskTimer(Brawl.getInstance(), 0L, 5L);
 
                     // I'd like to say, please next time check your bracket positions, you placed it outside of the item check logic
                     // which caused people to spam right click in the air and kill without a cooldown or using the item. monkaS - C0an

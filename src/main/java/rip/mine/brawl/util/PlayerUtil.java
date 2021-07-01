@@ -62,6 +62,7 @@ public class PlayerUtil {
         }
 
         inv.setItem(3, Items.getEventHost());
+        inv.setItem(4, Items.getMap(p));
         inv.setItem(5, Items.getShop());
 
         inv.setItem(7, Items.getLeaderboards());

@@ -81,7 +81,7 @@ public class Stomper extends Kit {
         ItemStack item = event.getItem();
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.ANVIL && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Stomper Charge" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.ANVIL && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Stomper Charge" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
@@ -158,12 +158,14 @@ public class Stomper extends Kit {
     public void onSneak(PlayerToggleSneakEvent event) {
         Player player = event.getPlayer();
 
-        if (player.getLocation().getBlockY() >= 120) {
-            player.sendMessage(ChatColor.RED + "Stomper is blocked at this y level.");
-        }
-
         if (event.isSneaking() && this.hasEquipped(player)) {
-            if (RegionUtil.inSpawn(player)) return; // Prevents players getting a cooldown in Spawn monkaS
+            if (RegionUtil.inSpawn(player))
+                return; // Prevents players getting a cooldown in Spawn monkaS
+
+            if (player.getLocation().getBlockY() >= 120) {
+                player.sendMessage(ChatColor.RED + "Stomper is blocked at this y level.");
+                return;
+            }
 
             if (!this.usedStomper.contains(player.getUniqueId())) {
                 return;

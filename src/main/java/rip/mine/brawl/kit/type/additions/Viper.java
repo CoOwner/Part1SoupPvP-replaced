@@ -21,7 +21,7 @@ public class Viper extends Kit {
 
     @Override
     public Material getIcon() {
-        return Material.RAW_FISH;
+        return Material.POTION;
     }
 
     @Override
@@ -30,7 +30,7 @@ public class Viper extends Kit {
     }
 
     public byte getIconData() {
-        return (byte) 16428;
+        return (byte) 8196;
     }
 
     @Override

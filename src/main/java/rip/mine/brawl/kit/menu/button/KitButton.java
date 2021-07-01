@@ -24,25 +24,27 @@ public class KitButton extends Button {
 
     private final Kit kit;
     private final String ownKitMsg;
+    private final boolean executeClick;
 
     public KitButton(Kit kit) {
-        this(kit, null);
+        this(kit, null, true);
     }
 
-    public KitButton(Kit kit, String ownKitMsg) {
+    public KitButton(Kit kit, String ownKitMsg, boolean executeClick) {
         this.kit = kit;
         this.ownKitMsg = ownKitMsg;
+        this.executeClick = executeClick;
     }
 
     @Override
     public String getName(Player player) {
-        return ChatColor.GOLD + kit.getName();
+        return (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN : ChatColor.RED) + kit.getName();
     }
 
     @Override
     public List<String> getDescription(Player player) {
         List<String> lore = new ArrayList<>();
-        lore.add(CC.translate("&7&m----------------------------------"));
+        lore.add(CC.translate(CC.getSB_BAR()));
 
         /*
         if (!player.hasPermission("kit." + kit.getName())) {
@@ -74,7 +76,6 @@ public class KitButton extends Button {
         lore.add(ChatColor.GRAY + "Kills: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getKills, kit));
         lore.add(ChatColor.GRAY + "Deaths: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getDeaths, kit));
         lore.add(ChatColor.GRAY + "Uses: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getUses, kit));
-        lore.add("");
 
         /*
         if (kit.isDisabled()) {
@@ -85,8 +86,9 @@ public class KitButton extends Button {
             lore.add(ChatColor.YELLOW + "for debug purposes.");
         }*/
 
+        lore.add("");
         lore.add(ChatColor.GRAY + "» " + (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN + (this.ownKitMsg != null ? this.ownKitMsg : "Click to use this kit") : ChatColor.RED + "You do not own this kit") + ChatColor.GRAY + " «");
-        lore.add(CC.translate("&7&m----------------------------------"));
+        lore.add(CC.translate(CC.getSB_BAR()));
         return lore;
     }
 
@@ -102,11 +104,14 @@ public class KitButton extends Button {
 
     @Override
     public void clicked(Player player, int i, ClickType clickType) {
+        if(!this.executeClick) {
+            return;
+        }
 
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
 
         Profile profile = BukkitAPI.getProfile(player.getPlayer());
-        Rank r = BukkitAPI.getPlayerRank(player.getPlayer()); // maybe make it so top 3 players has access to free kits?
+        Rank r = BukkitAPI.getPlayerRank(player.getPlayer());
 
         if (player.hasPermission("kit." + kit.getName())) {
             kit.applyKit(player);

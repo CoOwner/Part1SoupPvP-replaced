@@ -20,6 +20,7 @@ import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.kit.timer.Timer;
+import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.util.DurationFormatter;
 import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.brawl.util.trail.ParticleEffect;
@@ -105,7 +106,11 @@ public class Gambler extends Kit {
 
             if(item != null && item.getType() == Material.BLAZE_ROD) {
                 event.setCancelled(true);
-
+                boolean inSpawn = RegionUtil.inSpawn(player);
+                if (inSpawn) {
+                    player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                    return;
+                }
                 if(Timer.hasTimer(player, "Gambler")) {
                     player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Gambler"), true) + ChatColor.RED + " before using this again!");
                     return;
@@ -141,7 +146,7 @@ public class Gambler extends Kit {
                         }
                     }.runTaskTimerAsynchronously(Brawl.getInstance(), 1L, 1L);
 
-                    player.sendMessage(ChatColor.RED + ChatColor.BOLD.toString() + "Unlucky! " + ChatColor.RED + "You've received a bad potion effect!");
+                    player.sendMessage(ChatColor.DARK_RED + ChatColor.BOLD.toString() + "Unlucky! " + ChatColor.RED + "You've received a bad potion effect!");
                     player.playSound(player.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
                 } else {
                     Firework firework = (Firework) player.getWorld().spawnEntity(player.getLocation(), EntityType.FIREWORK);

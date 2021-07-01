@@ -35,7 +35,11 @@ public class Hulk extends Kit {
 
     @Override
     public Material getIcon() {
-        return Material.CACTUS;
+        return Material.SKULL_ITEM;
+    }
+
+    public byte getIconData() {
+        return (byte) 2;
     }
 
     @Override
@@ -49,10 +53,10 @@ public class Hulk extends Kit {
     @Override
     public Armor getArmor() {
         return Armor.of(
-//                ItemBuilder.of(Material.IRON_HELMET).build(),
+                ItemBuilder.of(Material.IRON_HELMET).build(),
+                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build(),
                 ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build());
+                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 1).enchant(Enchantment.DURABILITY, 3).color(Color.GREEN).build());
     }
 
     @Override
@@ -65,7 +69,7 @@ public class Hulk extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.SKULL).name(ChatColor.GREEN + "Superhuman Strength" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GREEN + "Place a player in your head").build()
+                ItemBuilder.of(Material.STICK).name(ChatColor.GREEN + "Superhuman Strength" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GREEN + "Place a player in your head").build()
         );
     }
 
@@ -93,7 +97,7 @@ public class Hulk extends Kit {
         if(event.getRightClicked() instanceof Player) {
             Player player = event.getPlayer();
 
-            if(player.getItemInHand() != null && player.getItemInHand().getType() == Material.STICK) {
+            if(player.getItemInHand() != null && player.getItemInHand().getType() == Material.STICK && this.hasEquipped(player)) {
                 if (RegionUtil.inSpawn(player)) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
                     return;
@@ -131,12 +135,12 @@ public class Hulk extends Kit {
                 if(passenger instanceof Player) {
                     Player passengerPlayer = (Player) passenger;
 
-                    player.sendMessage(ChatColor.GREEN + "You've knocked " + passengerPlayer.getName() + " far away!");
+                    player.sendMessage(ChatColor.GREEN + "You've knocked " + passengerPlayer.getDisplayName() + ChatColor.RED + " far away!");
                     player.playSound(player.getLocation(), Sound.SUCCESSFUL_HIT, 1f, 1f);
                     player.setPassenger(null);
                     player.eject();
 
-                    passengerPlayer.sendMessage(ChatColor.RED + "You've been thrown away by " + player.getName() + "!");
+                    passengerPlayer.sendMessage(ChatColor.RED + "You've been thrown away by " + player.getDisplayName() + ChatColor.RED + "!");
                     passengerPlayer.playSound(player.getLocation(), Sound.VILLAGER_HIT, 1f, 1f);
                     passengerPlayer.eject();
 

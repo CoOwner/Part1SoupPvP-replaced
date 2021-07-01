@@ -39,7 +39,7 @@ public class Runner extends Kit {
     @Override
     public List<String> getDescription() {
         return Collections.singletonList(
-                "Sample text (message dreamzy to change this)"
+                "Gives you speed V for 3 seconds to dash everywhere"
         ); //todo: change this
     }
 

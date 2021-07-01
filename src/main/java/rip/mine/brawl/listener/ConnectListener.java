@@ -5,17 +5,18 @@ import com.lunarclient.bukkitapi.object.LCNotification;
 import com.lunarclient.bukkitapi.object.LCWaypoint;
 import com.lunarclient.bukkitapi.object.MinimapStatus;
 import com.lunarclient.bukkitapi.object.TitleType;
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.ProfileData;
-import rip.mine.brawl.timer.utils.PlayerTimer;
-import rip.mine.brawl.util.CC;
-import rip.mine.brawl.util.PlayerUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.ProfileData;
+import rip.mine.brawl.timer.utils.PlayerTimer;
+import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.PlayerUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.piston.Piston;
 
 import java.time.Duration;
@@ -41,7 +42,7 @@ public class ConnectListener implements Listener {
         LunarClientAPI.getInstance().setCompetitiveGame(p, true);
         LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
         LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));
-        LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
+            LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
         if (kitPvPProfile.getBounty() >= 50) {
             p.sendMessage(CC.translate("&c&lCAUTION: &eYou have a bounty of " + kitPvPProfile.getBounty()));
         }
@@ -53,6 +54,8 @@ public class ConnectListener implements Listener {
         e.setQuitMessage(null);
         Player p = e.getPlayer();
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(p.getUniqueId());
+
+        XPBarTimer.remove(p);
         boolean kill = false;
 
         if (kill) {

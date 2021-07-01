@@ -38,9 +38,15 @@ public class ElevatorSignListener implements Listener {
                     if (zdif < 3.0D && xdif < 3.0D) {
                         if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Up")) {
                             e.getPlayer().teleport(this.teleportSpotUp(block.getLocation(), block.getLocation().getBlockY(), 254));
+                            System.out.println("================================================================");
+                            System.out.println("Bitch (UP) movement");
+                            System.out.println("================================================================");
                         }
                         if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Down")) {
                             e.getPlayer().teleport(this.teleportSpotDown(block.getLocation(), block.getLocation().getBlockY(), 1));
+                            System.out.println("================================================================");
+                            System.out.println("Bitch (DOWN) movement");
+                            System.out.println("================================================================");
                         }
                     } else {
                         e.getPlayer().sendMessage(ChatColor.RED + "You must be standing next to the sign!");

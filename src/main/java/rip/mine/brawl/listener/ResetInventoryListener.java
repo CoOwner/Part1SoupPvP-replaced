@@ -1,7 +1,5 @@
 package rip.mine.brawl.listener;
 
-import rip.mine.brawl.util.CC;
-import rip.mine.brawl.util.PlayerUtil;
 import org.bukkit.ChatColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
@@ -11,6 +9,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.PlayerUtil;
 
 /**
  * Created by DaddyDombo daddydombo@gmail.com on 9/22/2020.

@@ -38,7 +38,7 @@ public class Switcher extends Kit {
 
     @Override
     public Material getIcon() {
-        return Material.BEACON;
+        return Material.SNOW_BALL;
     }
 
     @Override
@@ -85,7 +85,7 @@ public class Switcher extends Kit {
         ItemStack item = event.getItem();
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.SNOW_BALL) {
+            if (item != null && item.getType() == Material.SNOW_BALL && this.hasEquipped(player)) {
                 event.setCancelled(true);
                 player.updateInventory();
 

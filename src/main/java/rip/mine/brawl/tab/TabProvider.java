@@ -26,7 +26,7 @@ public class TabProvider implements LayoutProvider {
         DecimalFormat dc = NumberUtil.decimalFormat;
         /* Sorted Players (Based on Rank Display Order) */
         List<Player> sortedPlayers = Bukkit.getOnlinePlayers().stream()
-                .filter(p -> !p.hasMetadata("invisible") && !p.hasMetadata("modmode"))
+                .filter(p -> !p.hasMetadata("invisible"))
                 .collect(Collectors.toList());
 
 //        sortedPlayers.sort(playerComparator);
@@ -79,7 +79,9 @@ public class TabProvider implements LayoutProvider {
                     break;
                 }
 
-                layout.set(x, y, players.getDisplayName());
+                KitPvPProfile kitPvPProfile = KitPvPProfile.getByPlayer(players);
+
+                layout.set(x, y, players.getDisplayName() + kitPvPProfile.getLeaderboardPrefix(" ", ""));
                 x++;
             }
 
@@ -97,7 +99,10 @@ public class TabProvider implements LayoutProvider {
                     x = 0;
                     y = y + 1;
                 }
-                layout.set(x, y, players.getDisplayName());
+
+                KitPvPProfile kitPvPProfile = KitPvPProfile.getByPlayer(players);
+
+                layout.set(x, y, players.getDisplayName() + kitPvPProfile.getLeaderboardPrefix(" ", ""));
                 x++;
             }
         }

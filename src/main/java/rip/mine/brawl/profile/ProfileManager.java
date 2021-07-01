@@ -88,9 +88,4 @@ public class ProfileManager implements Listener {
         KitPvPProfile.getProfilesMap().put(event.getUniqueId(), kitPvPProfile);
         kitPvPProfile.setCurrentKit(null);
     }
-
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        Bukkit.getScheduler().runTaskAsynchronously(Brawl.getInstance(), () -> getProfile(event.getPlayer().getUniqueId()).save());
-    }
 }

@@ -161,7 +161,7 @@ public class Avatar extends Kit {
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
             if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta()
-                    && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Water Gun" + ChatColor.GRAY + " (Right Click)")) {
+                    && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Water Gun" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
@@ -201,7 +201,7 @@ public class Avatar extends Kit {
                                 cancel();
 
                                 Player found = (Player) entity;
-                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 120, 4));
+                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 100, 4));
 
                                 Location location = found.getLocation();
                                 ArrayList<BlockState> blockList = new ArrayList<>();

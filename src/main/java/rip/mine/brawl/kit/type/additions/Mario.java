@@ -111,7 +111,7 @@ public class Mario extends Kit {
         ItemStack item = event.getItem();
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.FIREBALL && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Fireball" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.FIREBALL && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.RED + "Fireball" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");

@@ -36,10 +36,6 @@ public class Palioxis extends Kit {
                 "per kill.");
     }
 
-    public byte getIconData() {
-        return (byte) 16428;
-    }
-
     @Override
     public int getCost() {
         return 2500;

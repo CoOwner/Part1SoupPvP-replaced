@@ -9,7 +9,6 @@ import org.apache.commons.lang.time.DurationFormatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
-import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -50,10 +49,7 @@ public class DeathListener implements Listener {
         Player player = e.getEntity();
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
         //Clan clan = Clans.instance.getClanHandler().getByPlayer(player.getUniqueId());
-        final EnderPearl pearl = player.getWorld().spawn(player.getLocation(), EnderPearl.class);
         int i = 0;
-
-        pearl.remove(); //untested
 
         player.setExp(0.0F);
         player.setLevel(0);
@@ -126,6 +122,7 @@ public class DeathListener implements Listener {
                             System.out.println("Skipped kill! player:" + player.getName()
                                     + ", killer:" + killer.getName()
                                     + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
+                            ProfileData.addDeaths(player, 1); //I hope i didn't break it LOL
                             return;
                         }
 
@@ -147,11 +144,16 @@ public class DeathListener implements Listener {
                 }*/
 
                 int coins = getRandom(5, 10);
+                int pro_coins = getRandom(35, 50);
 
                 KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); // moved here.
 
 
-                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
+                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
+                    ProfileData.addCoins(killer, coins);
+                    ProfileData.addCoins(killer, pro_coins);
+                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+                } else if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
                     ProfileData.addCoins(killer, coins);
                     ProfileData.addCoins(killer, 35); //cancer but aight
                     killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
@@ -224,11 +226,12 @@ public class DeathListener implements Listener {
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.TNT).name(CC.translate("&6&lNuke &7(Right click)")).build());
                             killer.sendMessage(CC.translate("&eYou have received &6&lNUKE &efor a streak of 50!"));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d50 &eand received &d"));
-                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&r: &c&oNow I am become Death, the stroyer of worlds."));
+                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&r: &c&oNow I am become Death, the destroyer of worlds."));
                             break;
                     }
                 }
-                
+
+                //todo: Have a conversation with a bunch of people about "PRO KIT" receiving double the elo (and maybe stealing double the elo from the dead player?)
                 int winnerElo = killerKitPvPProfile.getElo();
 
                 killerKitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(killerKitPvPProfile.getElo(), kitPvPProfile.getElo(), 1.0));

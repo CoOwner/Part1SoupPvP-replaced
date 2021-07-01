@@ -1,12 +1,12 @@
 package rip.mine.brawl.listener;
 
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.achievement.AchievementType;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.achievement.AchievementType;
 
 public class ProfileAchievementListeners implements Listener {
 

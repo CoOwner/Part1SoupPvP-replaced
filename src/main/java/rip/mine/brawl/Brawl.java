@@ -213,6 +213,7 @@ public class Brawl extends JavaPlugin {
         pm.registerEvents(new RepairSignListener(), this);
         pm.registerEvents(new KitListener(), this);
         pm.registerEvents(new GameListener(), this);
+        pm.registerEvents(new VoidGlitchFixListener(), this);
     }
 
     private void optimize() {

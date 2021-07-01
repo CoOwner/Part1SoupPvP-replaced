@@ -22,7 +22,7 @@ import java.util.UUID;
 @Setter
 public class NPCHandler {
 
-    private UUID firstKills;
+    private UUID firstKills, secondKills, thirdKills;
     private UUID firstStreak;
     private UUID firstElo;
 
@@ -34,7 +34,7 @@ public class NPCHandler {
         for(LeaderboardType type : LeaderboardType.LEADERBOARD_TYPES) {
             Brawl.getInstance().getMongoDatabase().getCollection("profiles")
                     .find()
-                    .limit(1)
+                    .limit(3)
                     .sort(new BasicDBObject(type.getObjectName(), -1))
                     .into(new ArrayList<>())
                     .forEach(document -> this.updateLeaderboards(type, UUID.fromString(document.getString("uuid"))));
@@ -53,7 +53,21 @@ public class NPCHandler {
         }
 
         switch (type) {
-            case KILLS: this.firstKills = uuid;
+            case KILLS: {
+                if(this.firstKills == null) {
+                    this.firstKills = uuid;
+                    return;
+                }
+
+                if(this.secondKills == null) {
+                    this.secondKills = uuid;
+                    return;
+                }
+
+                if(this.thirdKills == null) {
+                    this.thirdKills = uuid;
+                }
+            }
             case HIGHEST_KILLSTREAK: this.firstStreak = uuid;
             case ELO: this.firstElo = uuid;
         }

@@ -5,6 +5,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.commands.GameCommand;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.menu.KitSelectMenu;
+import rip.mine.brawl.kit.randomizer.KitRandomizerMenu;
 import rip.mine.brawl.leaderboards.menu.LeaderboardCategories;
 import rip.mine.brawl.shop.menu.InitialShopMenu;
 import rip.mine.brawl.profile.KitPvPProfile;
@@ -41,7 +42,8 @@ public class SpawnListener implements Listener {
 
         if (item != null) {
             if (item.equals(Items.getKitSelector())) {
-                new KitSelectMenu().openMenu(p);
+                new KitRandomizerMenu(p).openMenu(p);
+                //new KitSelectMenu().openMenu(p);
             } else if (item.equals(Items.getStats(p))) {
                 new StatsMenu(KitPvPProfile.getByUuid(p.getUniqueId())).openMenu(p);
             } else if (item.equals(Items.getLeaderboards())) {

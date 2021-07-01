@@ -45,10 +45,6 @@ public class Kidnapper extends Kit {
                 "and get strength two for 5 seconds.");
     }
 
-    public byte getIconData() {
-        return (byte) 16428;
-    }
-
     @Override
     public int getCost() {
         return 4500;
@@ -100,7 +96,7 @@ public class Kidnapper extends Kit {
         if((action.equals(Action.RIGHT_CLICK_AIR) || action.equals(Action.RIGHT_CLICK_BLOCK)) && this.hasEquipped(player)) {
             ItemStack item = event.getItem();
 
-            if(item != null && item.getType() == Material.PACKED_ICE) {
+            if(item != null && item.getType() == Material.TRIPWIRE_HOOK) {
                 if(RegionUtil.inSpawn(player)) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
                     return;

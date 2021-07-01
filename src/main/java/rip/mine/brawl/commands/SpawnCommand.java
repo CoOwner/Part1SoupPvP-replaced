@@ -3,8 +3,6 @@ package rip.mine.brawl.commands;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.Material;
-import org.bukkit.entity.EnderPearl;
-import org.bukkit.entity.Horse;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.spartan.command.Command;
 import rip.mine.brawl.timer.utils.PlayerTimer;
@@ -13,7 +11,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 
-import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -25,18 +22,12 @@ public class SpawnCommand {
 
     @Command(names = {"respawn", "spawn"}, permission = "")
     public static void spawn(Player sender) {
-        final EnderPearl pearl = sender.getWorld().spawn(sender.getLocation(), EnderPearl.class);
-        final Horse horse = sender.getWorld().spawn(sender.getLocation(), Horse.class);
 
         if (sender.getGameMode() == GameMode.CREATIVE && sender.hasPermission("spawn.admin")) {
             sender.sendMessage(CC.translate("&eWarped to &dspawn&e."));
             sender.sendMessage(CC.translate("&eClear your kit by using &d/clearkit&e."));
             sender.teleport(Bukkit.getWorld("world").getSpawnLocation());
-
-            pearl.remove(); //untested
-            horse.remove(); //untested
-
-
+            Timer.timerPlayersMap.remove(sender.getUniqueId());
         } else {
 
             if (PlayerTimer.isOnCooldown("pvpTag", sender)) {

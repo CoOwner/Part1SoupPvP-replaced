@@ -41,7 +41,11 @@ public class Vampire extends Kit {
 
     @Override
     public Material getIcon() {
-        return Material.STONE_SWORD;
+        return Material.MONSTER_EGG;
+    }
+
+    public byte getIconData() {
+        return (byte) 65;
     }
 
     @Override

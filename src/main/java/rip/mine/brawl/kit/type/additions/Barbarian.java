@@ -89,17 +89,11 @@ public class Barbarian extends Kit {
     }
 
     @EventHandler
-    public void onItemPickup(PlayerPickupItemEvent e)  {
-        e.setCancelled(true);
-
-    }
-
-    @EventHandler
     public void onPlayerInteract (PlayerInteractEvent event) {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.DARK_AQUA + "Silverfish Swarm" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
@@ -159,9 +153,9 @@ public class Barbarian extends Kit {
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
 
-                Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(20), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 20L, TimeUnit.SECONDS, Material.EGG));
-                XPBarTimer.runXpBar(player, 20);
+                Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(35), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 35L, TimeUnit.SECONDS, Material.EGG));
+                XPBarTimer.runXpBar(player, 35);
             }
         }
     }

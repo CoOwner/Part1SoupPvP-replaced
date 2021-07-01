@@ -32,5 +32,9 @@ public class XPBarTimer {
         }
     }
 
+    public static void remove(Player player) {
+        player.setLevel(-1);
+    }
+
 }
 

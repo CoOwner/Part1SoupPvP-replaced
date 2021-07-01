@@ -20,7 +20,7 @@ import java.util.UUID;
  */
 public class StatsCommand {
 
-    @Command(names = "stats", permission = "")
+    @Command(names = {"stats", "statistics"}, permission = "")
     public static void stats(Player sender, @Param(name = "target", defaultValue = "self") UUID target, @Flag(value = "g") boolean GUI) {
         KitPvPProfile targetProfile = KitPvPProfile.getByUuid(target);
 

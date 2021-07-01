@@ -76,9 +76,9 @@ public class Spiderman extends Kit {
     @Override
     public Armor getArmor() {
         return Armor.of(
-                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.RED).build(),
+                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 9).color(Color.RED).build(),
                 ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
-                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 3).color(Color.BLUE).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 9).color(Color.BLUE).build(),
                 ItemBuilder.of(Material.IRON_BOOTS).build());
     }
 
@@ -86,7 +86,7 @@ public class Spiderman extends Kit {
     @Override
     public Items getItems() {
         return new Items(ItemBuilder.of(Material.DIAMOND_SWORD).build(),
-                ItemBuilder.of(Material.QUARTZ).name(ChatColor.RED + "Web Shooter" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.WHITE + "Shoot thin strands of a special \"web fluid\" to trap").addToLore(ChatColor.WHITE + "on sight").build());
+                ItemBuilder.of(Material.WEB).name(ChatColor.RED + "Web Shooter" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.WHITE + "Shoot thin strands of a special \"web fluid\" to trap").addToLore(ChatColor.WHITE + "on sight").build());
     }
 
     @Override
@@ -157,8 +157,8 @@ public class Spiderman extends Kit {
         ItemStack item = event.getItem();
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta()
-                    && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Web Gun" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.WEB && item.hasItemMeta()
+                    && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.RED + "Web Shooter" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
@@ -194,7 +194,7 @@ public class Spiderman extends Kit {
                                 cancel();
 
                                 Player found = (Player) entity;
-                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 120, 4));
+//                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 120, 4));
 
                                 Location location = found.getLocation();
                                 ArrayList<BlockState> blockList = new ArrayList<>();

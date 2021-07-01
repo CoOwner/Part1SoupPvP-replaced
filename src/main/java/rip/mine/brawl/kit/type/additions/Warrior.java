@@ -41,7 +41,7 @@ public class Warrior extends Kit {
 
     @Override
     public Material getIcon () {
-        return Material.STONE_SWORD;
+        return Material.BLAZE_ROD;
     }
 
     @Override
@@ -102,7 +102,7 @@ public class Warrior extends Kit {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
 
-        if((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null && item.getType() == Material.GLOWSTONE_DUST) {
+        if((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null && item.getType() == Material.GLOWSTONE_DUST && this.hasEquipped(player)) {
             if(RegionUtil.inSpawn(player)) {
                 player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
                 return;

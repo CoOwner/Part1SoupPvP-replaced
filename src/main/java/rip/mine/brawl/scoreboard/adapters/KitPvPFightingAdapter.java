@@ -24,9 +24,9 @@ public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<Stri
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
         DecimalFormat dc = NumberUtil.decimalFormat;
 
-        scores.add("&dKills: &e" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
-        scores.add("&dDeaths: &e" + dc.format(kitPvPProfile.getDeaths()));
-        scores.add("&dK/D: &e" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
+        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
+        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + dc.format(kitPvPProfile.getDeaths()));
+        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
 
 //        if (player.hasMetadata("frozen")) {
 //            scores.add("LOL1");
@@ -38,11 +38,11 @@ public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<Stri
 //        }
 
         if (kitPvPProfile.getKillStreak() >= 3) {
-            scores.add("&dKillstreak: &e" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
+            scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
         }
 
         if (kitPvPProfile.getBounty() >= 50) {
-            scores.add("&aBounty: &e" + dc.format(kitPvPProfile.getBounty()));
+            scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
 
         }
         if(kitPvPProfile.isTimerOnScoreboard()) {
@@ -52,14 +52,13 @@ public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<Stri
         if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
             scores.add("&3&7&m" + CC.getSB_BAR());
             if (PlayerTimer.isOnCooldown("pvpTag", player)) {
-                scores.add(CC.translate("&c&lCombat: &f" + PlayerTimer.getCooldownForPlayerInt("pvpTag", player) + "s"));
+                scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + CC.translate("&c&lCombat: &f" + PlayerTimer.getCooldownForPlayerInt("pvpTag", player) + "s"));
             }
             if (PlayerTimer.isOnCooldown("enderpearl", player)) {
-                scores.add(CC.translate("&dEnderpearl: &f" + PlayerTimer.getCooldownForPlayerInt("enderpearl", player) + "s"));
+                scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + CC.translate("&dEnderpearl: &f" + PlayerTimer.getCooldownForPlayerInt("enderpearl", player) + "s"));
             }
             if (PlayerTimer.isOnCooldown("spawn", player)) {
-                scores.add("");
-                scores.add("&aSpawn: &f" + PlayerTimer.getCooldownForPlayerInt("spawn", player) + "s");
+                scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&aSpawn: &f" + PlayerTimer.getCooldownForPlayerInt("spawn", player) + "s");
             }
         }
         }

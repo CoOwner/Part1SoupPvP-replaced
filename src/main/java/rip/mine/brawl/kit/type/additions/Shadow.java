@@ -104,7 +104,7 @@ public class Shadow extends Kit {
 
     @Override
     public int getCost () {
-        return 1500;
+        return 3500;
     }
 
     @Override
@@ -115,7 +115,7 @@ public class Shadow extends Kit {
     @Override
     public Items getItems () {
         return new Items(
-                ItemBuilder.of(Material.DIAMOND_BOOTS).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.SULPHUR).name(ChatColor.GOLD + "Shadow Endermen" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Spawn a circle of endermens").build(),
                 new ItemStack(Material.POTION, 3, (short) 16428)
 

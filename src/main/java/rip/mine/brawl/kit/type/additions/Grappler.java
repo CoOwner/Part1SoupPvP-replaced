@@ -99,6 +99,11 @@ public class Grappler extends Kit {
         Player player = event.getPlayer();
 
         if(this.hasEquipped(player) && event.getState() != PlayerFishEvent.State.FISHING) {
+            boolean inSpawn = RegionUtil.inSpawn(player);
+            if (inSpawn) {
+                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                return;
+            }
             if(Timer.hasTimer(player, "Grappler")) {
                 player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Grappler"), true) + ChatColor.RED + " before using this again!");
                 return;

@@ -113,9 +113,9 @@ public class Ninja extends Kit {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
 
-        if((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null && item.getType() == Material.NETHER_STAR) {
+        if((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null && item.getType() == Material.NETHER_STAR && this.hasEquipped(player)) {
             if (RegionUtil.inSpawn(player)) {
-                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!"); //this.hasEquipped(player), will add that once im done testing out some shit. (If you right click leaderboard it says the message to the left)
                 return;
             }
 

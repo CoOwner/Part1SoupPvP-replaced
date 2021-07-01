@@ -35,12 +35,16 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-//WIP
+//REPLACE THE WITHER SKULLS
 public class Wither extends Kit {
 
     @Override
     public Material getIcon () {
-        return Material.STONE_SWORD;
+        return Material.SKULL_ITEM;
+    }
+
+    public byte getIconData() {
+        return (byte) 1;
     }
 
     @Override
@@ -59,7 +63,7 @@ public class Wither extends Kit {
 
     @Override
     public PotionEffect[] getPotionEffects () {
-        return new PotionEffect[]{new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2)};
+        return null;
     }
 
     @Override
@@ -88,7 +92,7 @@ public class Wither extends Kit {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Spawn Withers" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.INK_SACK && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Spawn Withers" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 boolean inSpawn = RegionUtil.inSpawn(player);
                 if (inSpawn) {
                     player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");

@@ -74,7 +74,6 @@ public class BountyCommand {
 
         if (targetProfile.getBounty() < 1) {
             sender.sendMessage(ChatColor.RED + "That player does not have a bounty!");
-            return;
         }
 
 //        Profile targetStarkProfile = Bridge.getInstance().getProfileHandler().getProfile(targetUUID).orElse(null);

@@ -39,12 +39,20 @@ import java.util.concurrent.TimeUnit;
 
 public class Tamer extends Kit {
 
+    {
+        this.setDisabled(true);
+    }
+
     private final Map<UUID, Entity> horseMap = Maps.newHashMap();
 
     @Override
     public Material getIcon() {
-        return Material.STONE_SWORD;
+        return Material.DIAMOND_BARDING;
     }
+
+//    public byte getIconData() {
+//        return (byte) NUMBER_HERE;
+//    }
 
     @Override
     public List<String> getDescription() {

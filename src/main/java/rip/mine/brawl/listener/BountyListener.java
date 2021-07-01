@@ -1,13 +1,13 @@
 package rip.mine.brawl.listener;
 
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.util.CC;
 import rip.mine.spartan.util.UUIDUtils;
 
 /**

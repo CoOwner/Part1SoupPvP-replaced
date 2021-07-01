@@ -41,7 +41,7 @@ public class Tank extends Kit {
     public List<String> getDescription() {
         return Arrays.asList(
                 "Strength in hand with only armour",
-                "weighing you down.",
+                "weighing you down",
                 "Gaining 2 extra hearts per kill!");
     }
 

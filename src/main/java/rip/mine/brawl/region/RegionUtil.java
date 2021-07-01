@@ -19,13 +19,6 @@ public class RegionUtil {
             check = true;
         }
 
-        final Horse horse = player.getWorld().spawn(player.getLocation(), Horse.class);
-        horse.remove(); //untested
-
-
-        final EnderPearl pearl = player.getWorld().spawn(player.getLocation(), EnderPearl.class);
-        pearl.remove(); //untested
-
         return check;
     }
 

@@ -108,7 +108,7 @@ public class Chemist extends Kit {
         ItemStack item = event.getItem();
 
         if (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-            if (item != null && item.getType() == Material.FIREWORK_CHARGE && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Smoke Bomb" + ChatColor.GRAY + " (Right Click)")) {
+            if (item != null && item.getType() == Material.FIREWORK_CHARGE && item.hasItemMeta() && item.getItemMeta().hasDisplayName() && item.getItemMeta().getDisplayName().contains(ChatColor.GOLD + "Smoke Bomb" + ChatColor.GRAY + " (Right Click)") && this.hasEquipped(player)) {
                 event.setUseInteractedBlock(Event.Result.DENY);
                 event.setUseItemInHand(Event.Result.DENY);
                 event.setCancelled(true);

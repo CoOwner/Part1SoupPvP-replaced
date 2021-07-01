@@ -24,14 +24,15 @@ public class Snail extends Kit {
         return Material.INK_SACK;
     }
 
+//    public byte getIconData() {
+//        return (byte) NUMBER_HERE;
+//    }
+
     @Override
     public List<String> getDescription() {
         return Collections.singletonList("Every hit to a player has a chance to give your enemy slowness for 5 seconds.");
     }
 
-    public byte getIconData() {
-        return (byte) 16428;
-    }
 
     @Override
     public int getCost() {

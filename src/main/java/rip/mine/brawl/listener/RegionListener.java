@@ -1,5 +1,6 @@
 package rip.mine.brawl.listener;
 
+import org.bukkit.metadata.FixedMetadataValue;
 import rip.mine.brawl.util.CC;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
@@ -47,6 +48,7 @@ public class RegionListener implements Listener {
                 }
 
                 player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.GREEN + "The Safezone");
+                player.setMetadata("JumpDamage", new FixedMetadataValue(Brawl.getInstance(), null));
                 kitPvPProfile.setPlayerState(PlayerState.SPAWN);
             } else if (RegionUtil.inSpawn(e.getFrom()) && !RegionUtil.inSpawn(e.getTo())) {
                 player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.DARK_RED + "The Warzone");

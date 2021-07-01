@@ -60,7 +60,7 @@ public class KitCommand {
 
         if (kit == null) {
             sender.sendMessage(ChatColor.RED + "No kit by this name.");
-           return;
+            return;
         }
 
         if (!sender.hasPermission("op")) {
@@ -93,15 +93,6 @@ public class KitCommand {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(sender.getUniqueId());
         UUID uuid = sender.getUniqueId();
 
-        final EnderPearl pearl = sender.getWorld().spawn(sender.getLocation(), EnderPearl.class); //just in case & untested
-        final Horse horse = sender.getWorld().spawn(sender.getLocation(), Horse.class); //just in case & untested
-
-
-        // You shouldn't have a cooldown for any of your kits once you clearkit. - Dreamzy & code yoinked from c0an ;P.
-        Timer.timerPlayersMap.remove(sender.getUniqueId());
-
-        pearl.remove(); //untested
-        horse.remove(); //untested
 
         if (kitPvPProfile.getCurrentKit() == null) {
             sender.sendMessage(ChatColor.RED + "You do not have a kit equipped!");
@@ -112,6 +103,8 @@ public class KitCommand {
             sender.sendMessage(ChatColor.RED + "You must have spawn protection to clear your kit.");
             return;
         }
+
+
 
         PlayerUtil.reset(sender);
         sender.getActivePotionEffects().clear();

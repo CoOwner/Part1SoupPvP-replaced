@@ -22,6 +22,10 @@ public abstract class Kit implements Listener, Comparable {
 
     private boolean disabled = false;
 
+    public void onDisable() {
+
+    }
+
     public void setup() {
 
     }

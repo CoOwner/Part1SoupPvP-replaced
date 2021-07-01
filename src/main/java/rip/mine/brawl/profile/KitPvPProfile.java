@@ -9,11 +9,15 @@ import com.mongodb.client.model.UpdateOptions;
 import lombok.Getter;
 import lombok.Setter;
 import org.bson.Document;
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.leaderboards.LeaderboardManager;
+import rip.mine.brawl.leaderboards.npc.NPCHandler;
 import rip.mine.brawl.profile.achievement.Achievement;
 import rip.mine.brawl.profile.achievement.AchievementType;
+import rip.mine.brawl.util.CC;
 
 import java.util.*;
 import java.util.function.BiFunction;
@@ -92,6 +96,10 @@ public class KitPvPProfile {
     }
 
     public void save() {
+        this.save(true);
+    }
+
+    public void save(boolean async) {
         Document document = new Document();
         document.put("uuid", uuid.toString());
 
@@ -144,7 +152,11 @@ public class KitPvPProfile {
 
         document.put("kitStats", array.toString());
 
-        collection.replaceOne(eq("uuid", this.uuid.toString()), document, new UpdateOptions().upsert(true));
+        if(async) {
+            Bukkit.getScheduler().runTaskAsynchronously(Brawl.getInstance(), () -> collection.replaceOne(eq("uuid", this.uuid.toString()), document, new UpdateOptions().upsert(true)));
+        } else {
+            collection.replaceOne(eq("uuid", this.uuid.toString()), document, new UpdateOptions().upsert(true));
+        }
     }
 
     public void addAchievement(Achievement achievement) {
@@ -301,6 +313,24 @@ public class KitPvPProfile {
         }
 
         return kitPvPProfile;
+    }
+
+    public String getLeaderboardPrefix(String prefix, String suffix) {
+        NPCHandler npc = Brawl.getInstance().getNpcHandler();
+
+        if(npc.getFirstKills() != null && npc.getFirstKills().equals(this.uuid)) {
+            return CC.translate(prefix + "&7[&6#1&7]" + suffix);
+        }
+
+        if(npc.getSecondKills() != null && npc.getSecondKills().equals(this.uuid)) {
+            return CC.translate(prefix + "&7[&e#2&7]" + suffix);
+        }
+
+        if(npc.getThirdKills() != null && npc.getThirdKills().equals(this.uuid)) {
+            return CC.translate(prefix + "&7[&c#3&7]" + suffix);
+        }
+
+        return "";
     }
 
     public static Map<UUID, KitPvPProfile> getProfilesMap() {

@@ -197,7 +197,6 @@ public class Brawl extends JavaPlugin {
         PluginManager pm = this.getServer().getPluginManager();
         pm.registerEvents(new ConnectListener(), this);
         pm.registerEvents(new SpawnListener(), this);
-        pm.registerEvents(new DeathListener2(), this);
         //pm.registerEvents(new KillStreakListener(), this);
         pm.registerEvents(new BountyListener(), this);
         pm.registerEvents(new StrengthNerfListener(), this);

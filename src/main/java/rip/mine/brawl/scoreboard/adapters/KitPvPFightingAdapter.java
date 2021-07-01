@@ -24,6 +24,7 @@ public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<Stri
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
         DecimalFormat dc = NumberUtil.decimalFormat;
 
+        scores.add(ChatColor.GREEN + ChatColor.BOLD.toString() + "Player Stats");
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + dc.format(kitPvPProfile.getDeaths()));
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));

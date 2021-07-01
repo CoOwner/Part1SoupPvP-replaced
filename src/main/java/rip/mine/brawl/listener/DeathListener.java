@@ -22,7 +22,6 @@ import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.KitStats;
 import rip.mine.brawl.profile.PlayerState;
-import rip.mine.brawl.profile.ProfileData;
 import rip.mine.brawl.timer.utils.PlayerTimer;
 import rip.mine.brawl.util.CC;
 import rip.mine.brawl.util.NumbersFormat;
@@ -101,7 +100,7 @@ public class DeathListener implements Listener {
 
                     System.out.println("Skipped kill! player:" + player.getName()
                             + ", killer:" + killer.getName()
-                            + ", same ip:" + player.getAddress().getAddress().getHostName().hashCode()); //added hascode 4 the memes just in case
+                            + ", same ip:" + player.getAddress().getAddress().getHostName());
                     return;
                 }
 
@@ -122,7 +121,6 @@ public class DeathListener implements Listener {
                             System.out.println("Skipped kill! player:" + player.getName()
                                     + ", killer:" + killer.getName()
                                     + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
-                            ProfileData.addDeaths(player, 1); //I hope i didn't break it LOL
                             return;
                         }
 
@@ -144,29 +142,24 @@ public class DeathListener implements Listener {
                 }*/
 
                 int coins = getRandom(5, 10);
-                int pro_coins = getRandom(35, 50);
 
-                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); // moved here.
+                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId());
 
-
-                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
-                    ProfileData.addCoins(killer, coins);
-                    ProfileData.addCoins(killer, pro_coins);
-                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
-                } else if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
-                    ProfileData.addCoins(killer, coins);
-                    ProfileData.addCoins(killer, 35); //cancer but aight
-                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+                if (killer.hasMetadata("PRO_COINS")) {
+                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
+                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 35);
                 }
 
-                ProfileData.addKills(killer, 1);
-                ProfileData.addDeaths(player, 1);
+                killerKitPvPProfile.setKills(killerKitPvPProfile.getKills() + 1);
+                kitPvPProfile.setDeaths(kitPvPProfile.getDeaths() + 1);
 
                 killer.sendMessage(CC.translate("&7You have received &a+" + coins + " &7coins from killing &6" + player.getDisplayName() + "&7."));
 
+                if (player.hasMetadata("PRO_COINS")) {
+                    player.removeMetadata("PRO_COINS", Brawl.getInstance());
+                }
 
                 /* Handle Elo */
-//                KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); - moved up
                 killerKitPvPProfile.changeKitStats(KitStats::addKill);
 
                 if (kitPvPProfile.getKillStreak() >= 5)
@@ -187,22 +180,22 @@ public class DeathListener implements Listener {
                         killer.sendMessage(CC.translate("&a&lNew record! &eYou're on a killstreak of &d" + killerKitPvPProfile.getKillStreak() + "&e!"));
                     }
                     
-                    switch (killerKitPvPProfile.getKillStreak()) { //redo soon
+                    switch (killerKitPvPProfile.getKillStreak()) {
                         case 3:
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.GOLDEN_APPLE).amount(3).build());
                             killer.sendMessage(CC.translate("&eYou have received &6Golden Apples &7(x3) &efor a streak of 3!"));
-                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d3 &eand received &63 Golden Apples"));
+                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d3 &eand received &d3 Golden Apples"));
                             break;
                         case 10:
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.ENDER_PEARL).build());
                             killer.sendMessage(CC.translate("&eYou have received an &6Enderpearl &efor a streak of 10!"));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d10 &eand received &dan enderpearl"));
                             break;
-//                        case 15:
-//                             TODO: Give the player the DIP Item ability
-//                            killer.sendMessage(CC.translate("&eYou have received the &6Dip Ability Item &efor a streak of 15!"));
-//                            Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d15 &eand received &dDip Ability Item"));
-//                            break;
+                        case 15:
+                            // TODO: Give the player the DIP Item ability
+                            killer.sendMessage(CC.translate("&eYou have received the &6Dip Ability Item &efor a streak of 15!"));
+                            Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d15 &eand received &dDip Ability Item"));
+                            break;
                         case 20:
                             killer.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, 3600, 0));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "&ehas gotten a killstreak of &d20 &eand received &dInvisibility"));
@@ -226,16 +219,14 @@ public class DeathListener implements Listener {
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.TNT).name(CC.translate("&6&lNuke &7(Right click)")).build());
                             killer.sendMessage(CC.translate("&eYou have received &6&lNUKE &efor a streak of 50!"));
                             Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d50 &eand received &d"));
-                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&r: &c&oNow I am become Death, the destroyer of worlds."));
+                            Bukkit.broadcastMessage(CC.translate(PREFIX + "&r: &c&oNow I am become Death, the stroyer of worlds."));
                             break;
                     }
                 }
-
-                //todo: Have a conversation with a bunch of people about "PRO KIT" receiving double the elo (and maybe stealing double the elo from the dead player?)
+                
                 int winnerElo = killerKitPvPProfile.getElo();
 
                 killerKitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(killerKitPvPProfile.getElo(), kitPvPProfile.getElo(), 1.0));
-                killerKitPvPProfile.save();
 
                 //KILLER MESSAGE
                 killer.sendMessage(CC.translate("&a+&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &arep " + "&7(Killed " + player.getDisplayName() + "&7)"));
@@ -247,8 +238,12 @@ public class DeathListener implements Listener {
                 //KILLED MESSAGE
                 player.sendMessage(CC.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + killerKitPvPProfile.getCurrentKit().getName() + "&c kit."));
                 kitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(kitPvPProfile.getElo(), killerKitPvPProfile.getElo(), 0.0));
-                kitPvPProfile.save();
                 player.sendMessage(CC.translate("&c-&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &crep " + "&7(Died to " + player.getDisplayName() + "&7)"));
+
+                Bukkit.getScheduler().runTaskAsynchronously(Brawl.getInstance(), () -> {
+                    killerKitPvPProfile.save();
+                    kitPvPProfile.save();
+                });
             }
         }
     }

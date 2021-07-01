@@ -39,7 +39,6 @@ import org.bukkit.entity.Hanging;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
-import rip.mine.bridge.shared.profile.Profile;
 import rip.mine.spartan.command.FrozenCommandHandler;
 import rip.mine.spartan.scoreboard.FrozenScoreboardHandler;
 import rip.mine.spartan.tab.FrozenTabHandler;
@@ -198,7 +197,7 @@ public class Brawl extends JavaPlugin {
         PluginManager pm = this.getServer().getPluginManager();
         pm.registerEvents(new ConnectListener(), this);
         pm.registerEvents(new SpawnListener(), this);
-        pm.registerEvents(new DeathListener(), this);
+        pm.registerEvents(new DeathListener2(), this);
         //pm.registerEvents(new KillStreakListener(), this);
         pm.registerEvents(new BountyListener(), this);
         pm.registerEvents(new StrengthNerfListener(), this);

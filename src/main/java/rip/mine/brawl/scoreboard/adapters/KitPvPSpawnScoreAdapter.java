@@ -49,7 +49,7 @@ public class KitPvPSpawnScoreAdapter implements BiConsumer<Player, LinkedList<St
 
         //scores.add(" " + CC.getUNICODE_ARROW_RIGHT() + " &cRank&7: &f" + kitPvPProfile.getGlobalRanking().displayerName);
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&2Reputation&7: &f" + dc.format(kitPvPProfile.getElo()));
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6Coins&7: &f" + dc.format(kitPvPProfile.getCoins()));
+        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6Credits&7: &f" + dc.format(kitPvPProfile.getCoins()));
         scores.add("");
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
         scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + dc.format(kitPvPProfile.getDeaths()));

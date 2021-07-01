@@ -1,6 +1,11 @@
 package rip.mine.brawl.entity;
 
+
+
+
+
 import net.minecraft.server.v1_7_R4.*;
+import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_7_R4.CraftWorld;
 
 import java.lang.reflect.Field;
@@ -8,7 +13,7 @@ import java.util.List;
 
 public class SilverfishSwarmEntity extends EntitySilverfish
 {
-    public SilverfishSwarmEntity(org.bukkit.World world)
+    public SilverfishSwarmEntity(World world)
     {
         super(((CraftWorld)world).getHandle());
         List goalB = (List)getPrivateField("b", PathfinderGoalSelector.class, goalSelector); goalB.clear();

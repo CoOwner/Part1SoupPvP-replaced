@@ -1,5 +1,6 @@
 package rip.mine.brawl.listener;
 
+import mkremins.fanciful.FancyMessage;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.game.Game;
 import rip.mine.brawl.game.GameHandler;
@@ -85,8 +86,10 @@ public class GameListener implements Listener {
     public void gamePlayerLeave(GamePreStartEvent event) {
         Game game = event.getGame();
         Player player = event.getPlayer();
+        FancyMessage message = new FancyMessage("").then("").color(ChatColor.GRAY);
         if (player != null) {
-            Bukkit.broadcastMessage(String.valueOf(GameHandler.getPrefix()) + ChatColor.WHITE + player.getDisplayName() + ChatColor.YELLOW + " is hosting the " + ChatColor.LIGHT_PURPLE + game.getName() + ChatColor.YELLOW + " event, type /join to play.");
+            Bukkit.broadcastMessage(
+                    String.valueOf(GameHandler.getPrefix()) + player.getDisplayName() + ChatColor.YELLOW + " is hosting the " + ChatColor.BLUE + game.getName() + ChatColor.YELLOW + " event for a prize of " + ChatColor.GREEN + "null" + ChatColor.YELLOW + " credits. Click " + message.then("here").color(ChatColor.AQUA).suggest("/join").formattedTooltip(new FancyMessage("Click to join the " + game.getName() + "event!").color(ChatColor.YELLOW)));
         }
     }
 }

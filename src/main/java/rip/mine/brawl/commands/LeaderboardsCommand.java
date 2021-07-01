@@ -6,7 +6,7 @@ import org.bukkit.entity.Player;
 
 public class LeaderboardsCommand {
 
-    @Command(names = {"leaderboard", "leaderboards", "lb",  "lbs", "statstop"}, permission = "")
+    @Command(names = {"leaderboard", "leaderboards", "lb",  "lbs", "statstop", "top10"}, permission = "")
     public static void lb(Player player) {
         new LeaderboardCategories().openMenu(player);
     }

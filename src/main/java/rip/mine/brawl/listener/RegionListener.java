@@ -41,9 +41,9 @@ public class RegionListener implements Listener {
 
         if (e.getTo() != e.getFrom()) {
             if (RegionUtil.inSpawn(e.getTo()) && !RegionUtil.inSpawn(e.getFrom())) {
-                if (PlayerTimer.isOnCooldown("pvptag", player)) {
+                if (PlayerTimer.isOnCooldown("pvpTag", player)) {
                     player.teleport(e.getFrom());
-                    player.sendMessage(CC.translate("&cYou cannot enter spawn while PvP Tagged!"));
+                    player.sendMessage(CC.translate("&cYou cannot enter spawn while pvp-tagged."));
                     return;
                 }
 

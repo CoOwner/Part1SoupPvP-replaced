@@ -63,6 +63,8 @@ public class Dwarf extends Kit {
             @Override
             public void run() {
                 for(Player player : Bukkit.getOnlinePlayers()) {
+
+                    boolean inSpawn = RegionUtil.inSpawn(player);
                     if(hasEquipped(player) && !Timer.hasTimer(player, "Charge Up")) {
                         if(!player.isSneaking()) {
                             chargeup.put(player.getUniqueId(), Math.max(0.0F, chargeup.getOrDefault(player.getUniqueId(), 0F) - 0.1F)); // don't go under 0
@@ -146,11 +148,18 @@ public class Dwarf extends Kit {
         if(event.getEntity() instanceof Player && event.getDamager() instanceof Player) {
             Player damager = (Player) event.getDamager();
 
+            boolean inSpawn = RegionUtil.inSpawn(damager);
+
             if(this.hasEquipped(damager)
                     && damager.getItemInHand() != null
                     && damager.getItemInHand().getType() == Material.GOLD_AXE
                     && this.chargeup.getOrDefault(damager.getUniqueId(), 0F) >= 1.0F) {
                 Player player = (Player) event.getEntity();
+
+                if (inSpawn) {
+                    damager.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                    return;
+                }
 
                 Vector velocity = player.getLocation().toVector().subtract(damager.getLocation().toVector())
                         .multiply(2.5)

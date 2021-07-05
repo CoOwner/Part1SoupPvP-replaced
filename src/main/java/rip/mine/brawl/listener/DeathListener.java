@@ -101,7 +101,7 @@ public class DeathListener implements Listener {
 
                     System.out.println("Skipped kill! player:" + player.getName()
                             + ", killer:" + killer.getName()
-                            + ", same ip:" + player.getAddress().getAddress().getHostName().hashCode()); //added hascode 4 the memes just in case
+                            + ", same ip:" + player.getAddress().getAddress().getHostName());
                     return;
                 }
 
@@ -122,7 +122,6 @@ public class DeathListener implements Listener {
                             System.out.println("Skipped kill! player:" + player.getName()
                                     + ", killer:" + killer.getName()
                                     + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
-                            ProfileData.addDeaths(player, 1); //I hope i didn't break it LOL
                             return;
                         }
 
@@ -140,8 +139,9 @@ public class DeathListener implements Listener {
                 /*
                 if(clan != null && clan.getMembers().containsKey(killer.getUniqueId())) {
                     killer.sendMessage(C.c("&cYou cannot gain stats from killing a person in your clan."));
-                    return;
+                    ret
                 }*/
+
 
                 int coins = getRandom(5, 10);
                 int pro_coins = getRandom(35, 50);

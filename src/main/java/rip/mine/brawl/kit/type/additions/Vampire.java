@@ -117,7 +117,7 @@ public class Vampire extends Kit {
                 return;
             }
 
-            if (Timer.hasTimer(player, "Bat Blast")) {
+                if (Timer.hasTimer(player, "Bat Blast")) {
                 player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Bat Blast"), true) + ChatColor.RED + " before using this again!");
                 return;
             }
@@ -130,8 +130,8 @@ public class Vampire extends Kit {
 
             new BukkitRunnable() {
 
-                final long stayTime = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(3L);
-                final long boostTime = System.currentTimeMillis() + 500L;
+                final long stayTime = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(2L);
+                final long boostTime = System.currentTimeMillis() + 300L;
 
                 final Location location = player.getEyeLocation().clone();
 

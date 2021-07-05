@@ -41,7 +41,7 @@ public class ResetInventoryListener implements Listener {
 
     @EventHandler
     public void onSignChange(SignChangeEvent e) {
-        if (e.getLine(1).equalsIgnoreCase("[reset]")) {
+        if (e.getLine(1).equalsIgnoreCase("[Reset]")) {
             e.setLine(0, CC.translate("&6Reset Inv"));
             e.setLine(1, CC.translate("Click to reset"));
         }

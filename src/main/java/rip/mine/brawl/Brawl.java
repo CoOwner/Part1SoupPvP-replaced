@@ -19,6 +19,7 @@ import rip.mine.brawl.leaderboards.LeaderboardManager;
 import rip.mine.brawl.leaderboards.npc.NPCHandler;
 import rip.mine.brawl.leaderboards.npc.NPCListeners;
 import rip.mine.brawl.listener.*;
+import rip.mine.brawl.nametags.KitPvPNametagProvider;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.ProfileManager;
 import rip.mine.brawl.rating.Elo;
@@ -40,6 +41,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import rip.mine.spartan.command.FrozenCommandHandler;
+import rip.mine.spartan.nametag.FrozenNametagHandler;
 import rip.mine.spartan.scoreboard.FrozenScoreboardHandler;
 import rip.mine.spartan.tab.FrozenTabHandler;
 
@@ -102,7 +104,7 @@ public class Brawl extends JavaPlugin {
         //Clans.instance.setMetaFetcher(new KitPvPMetaFetcher());
         FrozenCommandHandler.registerAll(this);
         FrozenScoreboardHandler.setConfiguration(KitPvPScoreboardConfiguration.create());
-//        FrozenNametagHandler.registerProvider(new KitPvPNametagProvider());
+        FrozenNametagHandler.registerProvider(new KitPvPNametagProvider());
         FrozenTabHandler.setLayoutProvider(new TabProvider());
         FrozenCommandHandler.registerParameterType(Game.class, new GameParameter());
         FrozenCommandHandler.registerParameterType(Warp.class, new WarpParameterType());
@@ -240,11 +242,6 @@ public class Brawl extends JavaPlugin {
 
                 alertIndex.incrementAndGet();
 
-            } else if (alertIndex.get() == 12) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Freezing your minecraft in and out of events is ").then("bannable").color(ChatColor.RED).color(ChatColor.BOLD).then(".").color(ChatColor.GRAY);
-
-                alertIndex.incrementAndGet();
-
 
             } else if (alertIndex.get() == 24) {
                 message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Our forums are now up, type").color(ChatColor.YELLOW).then(" /register ").color(ChatColor.DARK_AQUA).then("to join!").color(ChatColor.YELLOW);
@@ -252,7 +249,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
 
-//            } else if (alertIndex.get() == 20) {
+//            } else if (alertIndex.get() == 25) {
 //                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("You can use the items in your hotbar to duel people in /1v1!").color(ChatColor.YELLOW);
 //
 //                alertIndex.incrementAndGet();
@@ -335,12 +332,12 @@ public class Brawl extends JavaPlugin {
 
     private void registerListeners() {
         PluginManager pm = this.getServer().getPluginManager();
-        pm.registerEvents(new ConnectListener(), this);
         pm.registerEvents(new SpawnListener(), this);
-        //pm.registerEvents(new KillStreakListener(), this);
+        //pm.registerEvents(new KillStreakListener(), this); // NO MORE CAUSE MOVED TO DEATHLISTENER!
         pm.registerEvents(new BountyListener(), this);
         pm.registerEvents(new StrengthNerfListener(), this);
         pm.registerEvents(new PreventionListener(), this);
+        pm.registerEvents(new DeathListener(), this);
         pm.registerEvents(new RegionListener(), this);
         pm.registerEvents(new GlobalListeners(), this);
         pm.registerEvents(new NPCListeners(this), this);
@@ -352,6 +349,7 @@ public class Brawl extends JavaPlugin {
         pm.registerEvents(new KitListener(), this);
         pm.registerEvents(new GameListener(), this);
         pm.registerEvents(new VoidGlitchFixListener(), this);
+        pm.registerEvents(new ConnectListener(), this);
     }
 
     private void optimize() {

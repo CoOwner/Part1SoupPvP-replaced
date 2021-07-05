@@ -137,7 +137,7 @@ public class Tamer extends Kit {
                 this.horseMap.put(player.getUniqueId(), horse);
             } else if(item.getType() == Material.INK_SACK) {
                 if (Timer.hasTimer(player, "Tamer")) {
-                    player.sendMessage(ChatColor.RED + "You must wXPBarTimer.runXpBar(player, 30);ait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Tamer"), true) + ChatColor.RED + " before using this again!");
+                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Tamer"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
 

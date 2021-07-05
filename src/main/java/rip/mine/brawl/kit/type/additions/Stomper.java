@@ -108,6 +108,7 @@ public class Stomper extends Kit {
                 Timer.addTimer(player.getUniqueId(), "Stomper Charge", TimeUnit.SECONDS.toMillis(25), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Stomper Charge", 25L, TimeUnit.SECONDS, Material.ANVIL));
                 XPBarTimer.runXpBar(player, 25);
+                player.getLocation().getWorld().playSound(player.getLocation(), Sound.WITHER_SHOOT, 1F, 1F);
             }
         }
     }

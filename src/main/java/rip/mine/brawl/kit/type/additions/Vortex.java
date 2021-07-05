@@ -104,16 +104,16 @@ public class Vortex extends Kit {
                         return;
                     }
 
-                    if (Timer.hasTimer(player, "Blackhole")) {
-                        player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Blackhole"), true) + ChatColor.RED + " before using this again!");
+                    if (Timer.hasTimer(player, "Singularity")) {
+                        player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Singularity"), true) + ChatColor.RED + " before using this again!");
                         return;
                     }
 
                     final Item item = player.getWorld().dropItem(player.getLocation().clone().add(0.0, 1.0, 0.0), new ItemStack(Material.OBSIDIAN));
                     item.setPickupDelay(Integer.MAX_VALUE);
                     item.setVelocity(player.getEyeLocation().getDirection().multiply(1.2));
-                    Timer.addTimer(player.getUniqueId(), "Blackhole", TimeUnit.SECONDS.toMillis(35), true);
-                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Blackhole", 35L, TimeUnit.SECONDS, Material.OBSIDIAN));
+                    Timer.addTimer(player.getUniqueId(), "Singularity", TimeUnit.SECONDS.toMillis(35), true);
+                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Singularity", 35L, TimeUnit.SECONDS, Material.OBSIDIAN));
                     XPBarTimer.runXpBar(player, 35);
                     Bukkit.getServer().getScheduler().scheduleSyncDelayedTask(Brawl.getInstance(), () -> {
                         new VortexObject(player, item.getLocation().add(0.0, 2.0, 0.0), item);

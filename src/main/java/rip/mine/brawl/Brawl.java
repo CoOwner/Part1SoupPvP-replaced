@@ -187,12 +187,12 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 12) {
-                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" buy.mine.rip").color(ChatColor.GREEN).color(ChatColor.UNDERLINE);
+                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" buy.mine.rip").color(ChatColor.GREEN);
 
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 13) {
-                message.then("WARNING! ").color(ChatColor.RED).color(ChatColor.BOLD).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).color(ChatColor.BOLD).color(ChatColor.UNDERLINE).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
+                message.then("WARNING! ").color(ChatColor.RED).color(ChatColor.BOLD).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).color(ChatColor.BOLD).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
 
                 alertIndex.incrementAndGet();
 

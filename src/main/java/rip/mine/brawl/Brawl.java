@@ -192,7 +192,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 13) {
-                message.then("WARNING! ").color(ChatColor.RED).color(ChatColor.BOLD).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).color(ChatColor.BOLD).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
+                message.then("WARNING! ").color(ChatColor.RED).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
 
                 alertIndex.incrementAndGet();
 
@@ -207,7 +207,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 16) {
-                message.then("NEW WARPS! ").color(ChatColor.GREEN).color(ChatColor.BOLD).then("FPS, 1v1,").color(ChatColor.AQUA).then(" Come test!").color(ChatColor.GRAY);
+                message.then("NEW WARPS! ").color(ChatColor.GREEN).then("FPS, 1v1,").color(ChatColor.AQUA).then(" Come test!").color(ChatColor.GRAY);
 
                 alertIndex.incrementAndGet();
 
@@ -238,7 +238,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 22) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Freezing your minecraft in or out of events is ").then("bannable").color(ChatColor.RED).color(ChatColor.BOLD).then(".").color(ChatColor.GRAY);
+                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Freezing your minecraft in or out of events is ").then("bannable").color(ChatColor.RED).then(".").color(ChatColor.GRAY);
 
                 alertIndex.incrementAndGet();
 

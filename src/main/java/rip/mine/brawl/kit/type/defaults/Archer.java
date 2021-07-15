@@ -2,6 +2,7 @@ package rip.mine.brawl.kit.type.defaults;
 
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.region.RegionUtil;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -77,6 +78,7 @@ public class Archer extends Kit {
 
     @Override
     public void onSelect(Player player) {
+        player.setMetadata("requireLand", new FixedMetadataValue(Brawl.getInstance(), true));
     }
 
     @Override
@@ -89,6 +91,20 @@ public class Archer extends Kit {
         if (event.getEntity() instanceof Arrow && event.getEntity().getShooter() instanceof Player) {
             Arrow arrow = (Arrow) event.getEntity();
             Player shooter = (Player) event.getEntity().getShooter();
+            boolean inSpawn = RegionUtil.inSpawn(shooter);
+
+            if(inSpawn) {
+                shooter.sendMessage(ChatColor.RED + "You need to leave Spawn to do this!");
+                event.setCancelled(true);
+                return;
+            }
+
+            if (shooter.hasMetadata("requireLand")) {
+                shooter.sendMessage(ChatColor.RED + "You must land on the ground once you leave Spawn to use this!");
+                event.setCancelled(true);
+                return;
+            }
+
             arrow.setMetadata("launcher_location", new FixedMetadataValue(Brawl.getInstance(), shooter.getLocation()));
 
         }

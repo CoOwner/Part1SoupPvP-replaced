@@ -81,7 +81,7 @@ public class Warrior extends Kit {
     @Override
     public Items getItems () {
         return new Items(
-                ItemBuilder.of(Material.WOOD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
+                ItemBuilder.of(Material.WOOD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
                 ItemBuilder.of(Material.GLOWSTONE_DUST).name(ChatColor.GOLD + "Warrior Ability" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "The lord of the skies smites down to send").addToLore(ChatColor.GRAY + "last attacked player flying").build()
         );
     }

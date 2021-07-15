@@ -1,5 +1,7 @@
 package rip.mine.brawl.kit;
 
+import org.bukkit.metadata.FixedMetadataValue;
+import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.profile.KitPvPProfile;
@@ -37,8 +39,10 @@ public abstract class Kit implements Listener, Comparable {
     }
 
     public final void applyKit(Player player) {
+
         player.getInventory().clear();
         player.getInventory().setArmorContents(null);
+
 
         for (PotionEffect potion : player.getActivePotionEffects()) {
             player.removePotionEffect(potion.getType());
@@ -79,6 +83,13 @@ public abstract class Kit implements Listener, Comparable {
         player.getInventory().setHeldItemSlot(0);
 
         KitPvPProfile pd = KitPvPProfile.getByPlayer(player);
+
+        if (player.hasMetadata("CopyCat") && !pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
+            player.removeMetadata("CopyCat", Brawl.getInstance());
+            player.sendMessage("COPYCAT METADATA REMOVED!");
+            player.sendMessage("COPYCAT METADATA REMOVED!"); // UNTESTED!
+            player.sendMessage("COPYCAT METADATA REMOVED!");
+        }
 
         pd.setCurrentKit(this);
         pd.setPreviousKit(this);

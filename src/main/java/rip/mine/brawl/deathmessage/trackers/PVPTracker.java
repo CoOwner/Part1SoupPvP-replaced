@@ -35,8 +35,10 @@ public class PVPTracker implements Listener {
     public static class PVPDamage extends PlayerDamage {
 
         private String itemString;
-        private final List<String> slainMessageList = Arrays.asList("destroyed", "demolished", "sent to the hub", "laid out", "wrecked" , "taken out live"); // finish this (make it proper)
+        private final List<String> slainMessageList = Arrays.asList("destroyed", "demolished", "laid out", "wrecked"); // finish this (make it proper)
         //"diagnosed with coronavirus" removed
+//        "sent to the hub", removed
+        //"taken out live"
 
         public PVPDamage(String damaged, double damage, String damager, ItemStack itemStack) {
             super(damaged, damage, damager);

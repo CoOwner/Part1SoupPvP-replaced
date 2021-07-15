@@ -236,13 +236,14 @@ public class DeathListener implements Listener {
                 killer.sendMessage(CC.translate("&a+&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &arep " + "&7(Killed " + player.getDisplayName() + "&7)"));
 
                 if (kitPvPProfile.isDeathMessages()) {
-                    Bukkit.broadcastMessage(ChatColor.GREEN + killer.getName() + ChatColor.BLUE + "(" + ChatColor.WHITE + (killerKitPvPProfile.getElo()) + ChatColor.BLUE + ") " + ChatColor.YELLOW + "gained " + ChatColor.WHITE + (killerKitPvPProfile.getElo() - winnerElo) + ChatColor.YELLOW + " reputation from killing " + ChatColor.RED + player.getName() + ChatColor.BLUE + "(" + ChatColor.WHITE + (kitPvPProfile.getElo()) + ChatColor.BLUE + ")");
+                    Bukkit.broadcastMessage(
+                            ChatColor.GREEN + killer.getName() + ChatColor.BLUE + "(" + ChatColor.WHITE + (killerKitPvPProfile.getElo()) + ChatColor.BLUE + ") " + ChatColor.YELLOW + "gained " + ChatColor.WHITE + (killerKitPvPProfile.getElo() - winnerElo) + ChatColor.YELLOW + " reputation from killing " + ChatColor.RED + player.getName() + ChatColor.BLUE + "(" + ChatColor.WHITE + (kitPvPProfile.getElo()) + ChatColor.BLUE + ")");
                 }
 
                 //KILLED MESSAGE
                 player.sendMessage(CC.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + killerKitPvPProfile.getCurrentKit().getName() + "&c kit."));
                 kitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(kitPvPProfile.getElo(), killerKitPvPProfile.getElo(), 0.0));
-                player.sendMessage(CC.translate("&c-&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &crep " + "&7(Died to " + player.getDisplayName() + "&7)"));
+                player.sendMessage(CC.translate("&c-&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &crep " + "&7(Died to " + killer.getDisplayName() + "&7)"));
 
                 Bukkit.getScheduler().runTaskAsynchronously(Brawl.getInstance(), () -> {
                     killerKitPvPProfile.save();

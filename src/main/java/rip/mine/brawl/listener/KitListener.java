@@ -144,6 +144,13 @@ public class KitListener implements Listener {
     @EventHandler
     public void onItemPickup(PlayerPickupItemEvent e) {
         Material type = e.getItem().getItemStack().getType();
+        KitPvPProfile pd = KitPvPProfile.getByPlayer(e.getPlayer());
+
+        if (pd.getCurrentKit().getName().equalsIgnoreCase("Barbarian")) {
+            if (type != Material.MUSHROOM_SOUP) {
+                e.setCancelled(true);
+            }
+        }
 
         if (type == Material.MUSHROOM_SOUP
                 || type.name().endsWith("_HELMET")

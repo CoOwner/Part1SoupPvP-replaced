@@ -5,7 +5,11 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import net.minecraft.server.v1_7_R4.AttributeInstance;
+import net.minecraft.server.v1_7_R4.EntityLiving;
+import net.minecraft.server.v1_7_R4.GenericAttributes;
 import org.bukkit.*;
+import org.bukkit.craftbukkit.v1_7_R4.entity.CraftEntity;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -92,7 +96,7 @@ public class Tamer extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.GOLD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
-                ItemBuilder.of(Material.MONSTER_EGG).data((short) 100).name(ChatColor.GOLD + "Tamer's Horse" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Spawn a horse and switch to hay shooter").build()
+                ItemBuilder.of(Material.MONSTER_EGG).data((short) 100).name(ChatColor.GOLD + "Spawn Horse" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.YELLOW + "Spawn a horse and switch to hay shooter").build()
         );
     }
 
@@ -133,6 +137,23 @@ public class Tamer extends Kit {
                 horse.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 0));
 
                 horse.setMetadata("tamer", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId().toString()));
+
+                horse.setAdult();
+                horse.setAgeLock(true);
+                horse.setOwner(player);
+                horse.setVariant(Horse.Variant.HORSE);
+                horse.setColor(Horse.Color.WHITE);
+                horse.setStyle(Horse.Style.NONE);
+                AttributeInstance speed = ((EntityLiving) ((CraftEntity) horse).getHandle()).getAttributeInstance(GenericAttributes.c);
+                speed.setValue(0.75D);
+                horse.setJumpStrength(1.0D);
+                horse.getInventory().setSaddle(new ItemStack(Material.SADDLE));
+                horse.setMaxHealth(30.0D);
+                horse.setHealth(30.0D);
+                horse.setCustomName(ChatColor.GOLD + player.getName() + ChatColor.YELLOW + "'s horse");
+                horse.setCustomNameVisible(true);
+                horse.setPassenger(player);
+                player.sendMessage(ChatColor.YELLOW + "You have spawned your horse.");
 
                 this.horseMap.put(player.getUniqueId(), horse);
             } else if(item.getType() == Material.INK_SACK) {

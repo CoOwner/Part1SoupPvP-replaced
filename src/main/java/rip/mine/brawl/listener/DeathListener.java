@@ -230,7 +230,6 @@ public class DeathListener implements Listener {
                 int winnerElo = killerKitPvPProfile.getElo();
 
                 killerKitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(killerKitPvPProfile.getElo(), kitPvPProfile.getElo(), 1.0));
-                killerKitPvPProfile.save();
 
                 //KILLER MESSAGE
                 killer.sendMessage(CC.translate("&a+&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &arep " + "&7(Killed " + player.getDisplayName() + "&7)"));
@@ -267,6 +266,4 @@ public class DeathListener implements Listener {
         private int count = 1;
         private long lastDeath = System.currentTimeMillis() + TIME;
     }
-
-
 }

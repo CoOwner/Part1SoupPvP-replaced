@@ -192,7 +192,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
 
             } else if (alertIndex.get() == 13) {
-                message.then("WARNING! ").color(ChatColor.RED).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
+                message.then("WARNING!").color(ChatColor.RED).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
 
                 alertIndex.incrementAndGet();
 

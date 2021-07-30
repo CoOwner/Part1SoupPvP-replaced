@@ -1,6 +1,7 @@
 package rip.mine.brawl.tab;
 
 import com.google.common.collect.Lists;
+import org.bukkit.ChatColor;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.util.NumberUtil;
 import org.bukkit.Bukkit;
@@ -35,10 +36,10 @@ public class TabProvider implements LayoutProvider {
             /* Tab Entries */
 
             /* Header Line */
-            layout.set(0, 0, "&e&lMINE.RIP");
-//            layout.set(1, 0, "&7Online: " + (Bukkit.getOnlinePlayers().size()));
-            layout.set(1, 0, "&6&l      BRAWL");
-            layout.set(2, 0, "&e&lMINE.RIP");
+            layout.set(0, 0, ChatColor.GOLD.toString() + ChatColor.BOLD + "MINERIP");
+            layout.set(1, 0, ChatColor.GOLD.toString() + ChatColor.BOLD + "SEASON ONE");
+            layout.set(2, 0, ChatColor.GOLD.toString() + ChatColor.BOLD + "BRAWL");
+            layout.set(3, 0, ChatColor.GOLD.toString() + ChatColor.BOLD + "MINERIP"); //THIS MAYBE WILL CAUSE ISSUE
 
 
             /* Left Column */
@@ -65,6 +66,7 @@ public class TabProvider implements LayoutProvider {
                     i++;
                 }
             }*/
+
 
             int x = 0;
             int y = 10;
@@ -105,6 +107,13 @@ public class TabProvider implements LayoutProvider {
                 layout.set(x, y, players.getDisplayName() + kitPvPProfile.getLeaderboardPrefix(" ", ""));
                 x++;
             }
+        }
+        if(layout.is18()) {
+            layout.set(3, 7, ChatColor.DARK_RED.toString() + ChatColor.BOLD + "Warning!");
+            layout.set(3, 8, ChatColor.WHITE + "Connect with");
+            layout.set(3, 9, ChatColor.WHITE + "1.7 for the");
+            layout.set(3, 10, ChatColor.WHITE + "optimal playing");
+            layout.set(3, 11, ChatColor.WHITE + "performance.");
         }
         return layout;
     }

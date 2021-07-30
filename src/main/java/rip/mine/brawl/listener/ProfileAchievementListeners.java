@@ -1,6 +1,8 @@
 package rip.mine.brawl.listener;
 
 import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.RewardType;
+import rip.mine.brawl.profile.achievement.Achievement;
 import rip.mine.brawl.profile.achievement.AchievementType;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -25,12 +27,12 @@ public class ProfileAchievementListeners implements Listener {
         player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD + "ACHIEVEMENT COMPLETE!");
         player.sendMessage(ChatColor.GRAY + type.getDescription());
         player.sendMessage("");
-//        player.sendMessage(ChatColor.GOLD.toString() + ChatColor.BOLD.toString() + "REWARD " + ChatColor.WHITE + type.getRewardAmount() + " " + type.getReward().getName());
+        player.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "REWARD " + ChatColor.WHITE + type.getRewardAmount() + " " + type.getReward().getName());
         player.sendMessage(" ");
-//        profile.addAchievement(new ProfileAchievement(type));
-//        if(type.getReward() == RewardType.MONEY) {
-//            profile.setBalance(profile.getBalance() + type.getRewardAmount());
-//        }
+        profile.addAchievement(new Achievement(type));
+        if(type.getReward() == RewardType.MONEY) {
+            profile.setCoins(profile.getCoins() + type.getRewardAmount());
+        }
     }
 }
 

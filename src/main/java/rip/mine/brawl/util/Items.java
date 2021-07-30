@@ -14,12 +14,12 @@ import org.bukkit.inventory.ItemStack;
 public class Items {
 
     public static ItemStack getKitSelector() {
-        return ItemBuilder.of(Material.BOOK).name(CC.translate("&eKit Selector")).build();
+        return ItemBuilder.of(Material.COMPASS).name(CC.translate("&eKit Selector")).build();
     }
 
     public static ItemStack getPreviousKit(Player player) {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
-        return ItemBuilder.of(Material.WATCH).name(CC.translate("&ePrevious Kit &7(" + (kitPvPProfile.getPreviousKit() == null ? "None" : kitPvPProfile.getPreviousKit().getName()) + ")")).build();
+        return ItemBuilder.of(Material.BOOK).name(CC.translate("&ePrevious Kit &7(" + (kitPvPProfile.getPreviousKit() == null ? "None" : kitPvPProfile.getPreviousKit().getName()) + ")")).build();
     }
 
     public static ItemStack getShop() {
@@ -31,7 +31,7 @@ public class Items {
     }
 
     public static ItemStack getEventHost() {
-        return ItemBuilder.of(Material.GOLD_AXE).name(CC.translate("&bHost an Event")).build();
+        return ItemBuilder.of(Material.NETHER_STAR).name(CC.translate("&bEvent Manager &7(Right Click)")).build();
     }
 
     public static ItemStack getLeaderboards() {

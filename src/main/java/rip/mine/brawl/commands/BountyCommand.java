@@ -19,14 +19,14 @@ import java.util.UUID;
  */
 public class BountyCommand {
 
-    @Command(names = "bounty", permission = "")
+    @Command(names = {"bountyhunter", "bh", "bounty"}, permission = "")
     public static void bounty(Player sender) {
         new BountiesMenu().openMenu(sender.getPlayer());
         sender.sendMessage(ChatColor.GOLD + "If you wish setting a bounty onto a player, use");
         sender.sendMessage(ChatColor.GRAY + "'/bounty set (player) (amount)'");
     }
 
-    @Command(names = "bounty help", permission = "")
+    @Command(names = {"bounty help", "bh help" ,"bountyhunter help"}, permission = "")
     public static void bountyHelp(Player sender) {
         sender.sendMessage(" ");
         sender.sendMessage(CC.translate("&6&lBounty &7- &fHelp & Info"));
@@ -38,7 +38,7 @@ public class BountyCommand {
         sender.sendMessage(" ");
     }
 
-    @Command(names = "bounty set", permission = "")
+    @Command(names = {"bountyhunter set", "bh set", "bounty set"}, permission = "")
     public static void bountySet(Player sender, @Param(name = "target") String name, @Param(name = "amount") int amount) {
         UUID targetUUID = UUIDUtils.uuid(name);
 //        Profile targetStarkProfile = Falcon.getInstance().getProfileHandler().getProfile(targetUUID).orElse(null);

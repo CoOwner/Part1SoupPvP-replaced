@@ -17,6 +17,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -40,6 +41,9 @@ public abstract class Kit implements Listener, Comparable {
 
     public final void applyKit(Player player) {
 
+        UUID uuid = player.getUniqueId();
+
+
         player.getInventory().clear();
         player.getInventory().setArmorContents(null);
 
@@ -49,6 +53,12 @@ public abstract class Kit implements Listener, Comparable {
         }
 
         onSelect(player);
+
+        KitPvPProfile pd = KitPvPProfile.getByUuid(uuid);
+
+        if (player.hasMetadata("CopyCat") && !pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
+            player.removeMetadata("CopyCat", Brawl.getInstance());
+        }
 
         player.sendMessage(CC.getMENU_BAR());
         player.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Kit Applied");
@@ -81,15 +91,6 @@ public abstract class Kit implements Listener, Comparable {
         }
 
         player.getInventory().setHeldItemSlot(0);
-
-        KitPvPProfile pd = KitPvPProfile.getByPlayer(player);
-
-        if (player.hasMetadata("CopyCat") && !pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
-            player.removeMetadata("CopyCat", Brawl.getInstance());
-            player.sendMessage("COPYCAT METADATA REMOVED!");
-            player.sendMessage("COPYCAT METADATA REMOVED!"); // UNTESTED!
-            player.sendMessage("COPYCAT METADATA REMOVED!");
-        }
 
         pd.setCurrentKit(this);
         pd.setPreviousKit(this);

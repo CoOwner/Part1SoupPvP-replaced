@@ -42,6 +42,15 @@ public class KitCommand {
     public static void shop(Player sender, @Param(name = "kit", defaultValue = "GUI SHHHH") String kitName) { //todo: check message about
         // WARNING: PLAYERS CAN BYPASS KIT
         Kit kit = Brawl.getInstance().getKitHandler().getKitByName(kitName);
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(sender.getUniqueId());
+
+        if (!sender.hasPermission("kit." + kit.getName())) {
+            sender.sendMessage(ChatColor.RED + "You don't own this kit!");
+            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "You can purchase kits at our store");
+            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "Or rent it at the shop.");
+            return;
+        }
+        
         if (!RegionUtil.inSpawn(sender)) {
             sender.sendMessage(ChatColor.RED + "You must have spawn protection to switch your kit.");
             return;
@@ -88,7 +97,7 @@ public class KitCommand {
         sender.sendMessage(ChatColor.YELLOW + "The kit " + ChatColor.GOLD + kit.getName() + ChatColor.YELLOW + " toggled now equals " + ChatColor.GOLD + kit.isDisabled() + ChatColor.YELLOW + ".");
     }
 
-    @Command(names = {"clearkit", "nokit", "removekit", "ck", "rk"}, permission = "")
+    @Command(names = {"clearkit", "nokit", "removekit", "resetkit", "ck", "rk"}, permission = "")
     public static void clearkit(Player sender) {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(sender.getUniqueId());
         UUID uuid = sender.getUniqueId();

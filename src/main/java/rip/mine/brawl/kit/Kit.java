@@ -57,7 +57,14 @@ public abstract class Kit implements Listener, Comparable {
         KitPvPProfile pd = KitPvPProfile.getByUuid(uuid);
 
         if (player.hasMetadata("CopyCat") && !pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
+            player.sendMessage("Kit: " + pd.getCurrentKit().getName());
+            if (pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
+                player.sendMessage("Copycat kit: " + (pd.getCurrentKit().getName().equalsIgnoreCase("Copycat") ? "Yes" : "No"));
+            } else if (player.hasMetadata("CopyCat")) {
+                player.sendMessage("Copycat metadata: " + (player.hasMetadata("CopyCat") ? "Yes" : "No"));
+            }
             player.removeMetadata("CopyCat", Brawl.getInstance());
+            player.sendMessage("Copycat metadata removed " + (player.hasMetadata("CopyCat") ? "Yes" : "No"));
         }
 
         player.sendMessage(CC.getMENU_BAR());

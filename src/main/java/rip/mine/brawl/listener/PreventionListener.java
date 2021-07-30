@@ -1,16 +1,15 @@
 package rip.mine.brawl.listener;
 
+import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
-import org.bukkit.entity.Arrow;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
+import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.vehicle.VehicleExitEvent;
 import org.bukkit.inventory.ItemStack;
 
 
@@ -18,6 +17,18 @@ import org.bukkit.inventory.ItemStack;
  * Created by DaddyDombo daddydombo@gmail.com on 9/18/2020.
  */
 public class PreventionListener implements Listener {
+
+    @EventHandler
+    public void onVehicleExitEvent(VehicleExitEvent event) {
+        if (event.getVehicle() instanceof Horse) {
+            Horse horse = (Horse) event.getVehicle();
+            if (horse.getPassenger() instanceof Player) {
+                Player player = (Player) horse.getPassenger();
+                player.sendMessage(ChatColor.RED + "Your horse has been removed as you have left it.");
+                horse.remove();
+            }
+        }
+    }
 
     @EventHandler
     public void onCreatureSpawn(CreatureSpawnEvent event) {

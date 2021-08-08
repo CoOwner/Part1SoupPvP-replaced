@@ -342,6 +342,7 @@ public class Brawl extends JavaPlugin {
         pm.registerEvents(new GlobalListeners(), this);
         pm.registerEvents(new NPCListeners(this), this);
         pm.registerEvents(new RefillSignListener(), this);
+//        pm.registerEvents(new SecurityListener(), this);
         pm.registerEvents(new ElevatorSignListener(), this);
         pm.registerEvents(new LaunchPadListener(), this);
         pm.registerEvents(new ResetInventoryListener(), this);

@@ -1,7 +1,5 @@
 package rip.mine.brawl.kit;
 
-import org.bukkit.metadata.FixedMetadataValue;
-import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.profile.KitPvPProfile;
@@ -17,17 +15,12 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 
 import java.util.List;
-import java.util.UUID;
 
 @Getter
 @Setter
 public abstract class Kit implements Listener, Comparable {
 
     private boolean disabled = false;
-
-    public void onDisable() {
-
-    }
 
     public void setup() {
 
@@ -40,32 +33,14 @@ public abstract class Kit implements Listener, Comparable {
     }
 
     public final void applyKit(Player player) {
-
-        UUID uuid = player.getUniqueId();
-
-
         player.getInventory().clear();
         player.getInventory().setArmorContents(null);
-
 
         for (PotionEffect potion : player.getActivePotionEffects()) {
             player.removePotionEffect(potion.getType());
         }
 
         onSelect(player);
-
-        KitPvPProfile pd = KitPvPProfile.getByUuid(uuid);
-
-        if (player.hasMetadata("CopyCat") && !pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
-            player.sendMessage("Kit: " + pd.getCurrentKit().getName());
-            if (pd.getCurrentKit().getName().equalsIgnoreCase("Copycat")) {
-                player.sendMessage("Copycat kit: " + (pd.getCurrentKit().getName().equalsIgnoreCase("Copycat") ? "Yes" : "No"));
-            } else if (player.hasMetadata("CopyCat")) {
-                player.sendMessage("Copycat metadata: " + (player.hasMetadata("CopyCat") ? "Yes" : "No"));
-            }
-            player.removeMetadata("CopyCat", Brawl.getInstance());
-            player.sendMessage("Copycat metadata removed " + (player.hasMetadata("CopyCat") ? "Yes" : "No"));
-        }
 
         player.sendMessage(CC.getMENU_BAR());
         player.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Kit Applied");
@@ -98,6 +73,8 @@ public abstract class Kit implements Listener, Comparable {
         }
 
         player.getInventory().setHeldItemSlot(0);
+
+        KitPvPProfile pd = KitPvPProfile.getByPlayer(player);
 
         pd.setCurrentKit(this);
         pd.setPreviousKit(this);

@@ -40,17 +40,9 @@ public class KitCommand {
 
     @Command(names = {"kit", "kits"}, permission = "")
     public static void shop(Player sender, @Param(name = "kit", defaultValue = "GUI SHHHH") String kitName) { //todo: check message about
-        // WARNING: PLAYERS CAN BYPASS KIT
         Kit kit = Brawl.getInstance().getKitHandler().getKitByName(kitName);
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(sender.getUniqueId());
 
-        if (!sender.hasPermission("kit." + kit.getName())) {
-            sender.sendMessage(ChatColor.RED + "You don't own this kit!");
-            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "You can purchase kits at our store");
-            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "Or rent it at the shop.");
-            return;
-        }
-        
         if (!RegionUtil.inSpawn(sender)) {
             sender.sendMessage(ChatColor.RED + "You must have spawn protection to switch your kit.");
             return;
@@ -69,6 +61,13 @@ public class KitCommand {
 
         if (kit == null) {
             sender.sendMessage(ChatColor.RED + "No kit by this name.");
+            return;
+        }
+
+        if (!sender.hasPermission("kit." + kit.getName())) {
+            sender.sendMessage(ChatColor.RED + "You do not have permission for this kit.");
+            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "You can purchase kits at our store");
+            sender.sendMessage(ChatColor.GRAY + ChatColor.ITALIC.toString() + "Or rent it at the shop."); //todo: GET BETTER MESSAGE
             return;
         }
 

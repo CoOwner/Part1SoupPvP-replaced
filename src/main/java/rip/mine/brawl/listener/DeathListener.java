@@ -159,6 +159,11 @@ public class DeathListener implements Listener {
                     killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
                 }
 
+                if (player.hasPermission("kitpvp.worth")) {
+                    killerKitPvPProfile.setCoins((int) (killerKitPvPProfile.getCoins() + getWorth(player)));
+                }
+
+                ProfileData.addCoins(killer, coins);
                 ProfileData.addKills(killer, 1);
                 ProfileData.addDeaths(player, 1);
 
@@ -250,6 +255,15 @@ public class DeathListener implements Listener {
                 });
             }
         }
+    }
+
+    public double getWorth(Player player) {
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
+        double base = (Spartan.RANDOM.nextDouble() * 10D) + 30;
+
+            base += kitPvPProfile.getCurrentKit() != null && !kitPvPProfile.getCurrentKit().isFree() ? 15 : 0;
+            base += kitPvPProfile.getKillStreak();
+            return base;
     }
 
     public static int getRandom(int lower, int upper) {

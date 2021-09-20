@@ -1,9 +1,5 @@
 package rip.mine.brawl.entity;
 
-
-
-
-
 import net.minecraft.server.v1_7_R4.*;
 import org.bukkit.World;
 import org.bukkit.craftbukkit.v1_7_R4.CraftWorld;

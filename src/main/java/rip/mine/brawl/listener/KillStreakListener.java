@@ -83,7 +83,7 @@ package rip.mine.brawl.listener;
                         break;
                 }
                 playerKitPvPProfile.save();
-                killerKitPvPProfile.save();
+                        killerKitPvPProfile.save();
             }
         }
     }

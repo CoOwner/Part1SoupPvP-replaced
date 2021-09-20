@@ -68,7 +68,7 @@ public class KitRandomizerMenu extends Menu {
                         ChatColor.GRAY + "choose a random kit that you have",
                         ChatColor.GRAY + "access to.",
                         "",
-                        ChatColor.GRAY + "» " + ChatColor.GOLD + "Click to use a random kit" + ChatColor.GRAY + " «",
+                        ChatColor.GRAY + "» " + ChatColor.YELLOW + "Click to use a random kit" + ChatColor.GRAY + " «",
                         CC.translate(CC.getSB_BAR())
                 );
             }

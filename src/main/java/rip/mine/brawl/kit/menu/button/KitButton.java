@@ -44,7 +44,7 @@ public class KitButton extends Button {
     @Override
     public List<String> getDescription(Player player) {
         List<String> lore = new ArrayList<>();
-        lore.add(CC.translate(CC.getSB_BAR()));
+        lore.add(CC.translate(CC.getSB_BARLONG()));
 
         /*
         if (!player.hasPermission("kit." + kit.getName())) {
@@ -73,22 +73,22 @@ public class KitButton extends Button {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
 
         lore.add("");
-        lore.add(ChatColor.GRAY + "Kills: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getKills, kit));
-        lore.add(ChatColor.GRAY + "Deaths: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getDeaths, kit));
-        lore.add(ChatColor.GRAY + "Uses: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getUses, kit));
+        lore.add(ChatColor.GRAY + " » " + "Kills: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getKills, kit));
+        lore.add(ChatColor.GRAY + " » " + "Deaths: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getDeaths, kit));
+        lore.add(ChatColor.GRAY + " » " + "Uses: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getUses, kit));
 
-        /*
+
         if (kit.isDisabled()) {
             lore.add("");
             lore.add(ChatColor.DARK_RED + ChatColor.BOLD.toString() + "NOTE:");
             lore.add(ChatColor.YELLOW + "This kit is disabled, but since you have");
             lore.add(ChatColor.YELLOW + "permission to bypass it will still appear");
             lore.add(ChatColor.YELLOW + "for debug purposes.");
-        }*/
+        }
 
         lore.add("");
-        lore.add(ChatColor.GRAY + "» " + (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN + (this.ownKitMsg != null ? this.ownKitMsg : "Click to use this kit") : ChatColor.RED + "You do not own this kit") + ChatColor.GRAY + " «");
-        lore.add(CC.translate(CC.getSB_BAR()));
+        lore.add(ChatColor.GRAY + "» " + (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN + (this.ownKitMsg != null ? this.ownKitMsg : "Click to select this kit") : ChatColor.RED + "You do not own this kit!") + ChatColor.GRAY + " «");
+        lore.add(CC.translate(CC.getSB_BARLONG()));
         return lore;
     }
 

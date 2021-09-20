@@ -13,6 +13,10 @@ public class CC {
         return "&7&m----------------";
     }
 
+    public static String getSB_BARLONG() {
+        return "&7&m------------------------";
+    }
+
     public static String getUNICODE_ARROW_RIGHT() {
         return " ▶ ";
     }

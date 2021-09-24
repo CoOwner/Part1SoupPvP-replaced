@@ -1,12 +1,11 @@
 package rip.mine.brawl.nametags;
 
-import rip.mine.brawl.profile.KitPvPProfile;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.rank.Rank;
 import rip.mine.spartan.nametag.NametagInfo;
 import rip.mine.spartan.nametag.NametagProvider;
-import rip.mine.bridge.bukkit.BukkitAPI;
-import rip.mine.bridge.shared.profile.Profile;
 
 /**
  * Created by DaddyDombo daddydombo@gmail.com on 9/20/2020.
@@ -19,9 +18,9 @@ public class KitPvPNametagProvider extends NametagProvider {
 
     @Override
     public NametagInfo fetchNametag(Player toRefresh, Player refreshFor) {
-        Profile profile = BukkitAPI.getProfile(toRefresh.getPlayer());
+        Rank r = PlayerData.getByUuid(toRefresh.getUniqueId()).getDisplayRank();
 
-        return createNametag(toRefresh, profile.getCurrentGrant().getRank().getColor(), "");
+        return createNametag(toRefresh, r.getColor(), "");
 
         //Clan viewerTeam = Clans.instance.getClanHandler().getByPlayer(refreshFor.getUniqueId());
         /*

@@ -1,10 +1,10 @@
 package rip.mine.brawl.scoreboard;
 
+import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.util.CC;
-import org.bukkit.ChatColor;
-import org.bukkit.entity.Player;
 import rip.mine.spartan.scoreboard.ScoreGetter;
 import rip.mine.spartan.util.LinkedList;
 
@@ -18,19 +18,19 @@ public class KitPvPMultiPlexingScoreGetter implements ScoreGetter {
     private final BiConsumer<Player, LinkedList<String>> lobbyScoreGetter;
     private final BiConsumer<Player, LinkedList<String>> fightingScoreGetter;
     private final BiConsumer<Player, LinkedList<String>> eventScoreGetter;
-    private final BiConsumer<Player, LinkedList<String>> ModModeScoreGetter;
+    //private final BiConsumer<Player, LinkedList<String>> ModModeScoreGetter;
 
 
     KitPvPMultiPlexingScoreGetter(
             BiConsumer<Player, LinkedList<String>> lobbyScoreGetter,
             BiConsumer<Player, LinkedList<String>> fightingScoreGetter,
-            BiConsumer<Player, LinkedList<String>> eventScoreGetter,
-            BiConsumer<Player, LinkedList<String>> ModModeScoreGetter
+            BiConsumer<Player, LinkedList<String>> eventScoreGetter//,
+            //BiConsumer<Player, LinkedList<String>> ModModeScoreGetter
     ) {
         this.lobbyScoreGetter = lobbyScoreGetter;
         this.fightingScoreGetter = fightingScoreGetter;
         this.eventScoreGetter = eventScoreGetter;
-        this.ModModeScoreGetter = ModModeScoreGetter;
+        //this.ModModeScoreGetter = ModModeScoreGetter;
     }
 
     @Override

@@ -1,18 +1,16 @@
 package rip.mine.brawl.profile.stats;
 
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
 import lombok.AllArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
-//import rip.mine.falcon.Falcon;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.util.CC;
+import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.rank.Rank;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.spartan.util.UUIDUtils;
-import rip.mine.bridge.bukkit.BukkitAPI;
-import rip.mine.bridge.shared.profile.Profile;
-import rip.mine.bridge.shared.ranks.Rank;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -40,11 +38,10 @@ public class StatsMenu extends Menu {
     @Override
     public Map<Integer, Button> getButtons(Player player) {
         Map<Integer, Button> buttons = new HashMap<>();
-        Profile profile = BukkitAPI.getProfile(player.getPlayer());
-        Rank r = BukkitAPI.getPlayerRank(player.getPlayer());
+        Rank r = PlayerData.getByUuid(player.getUniqueId()).getDisplayRank();
 
         buttons.put(4, Button.fromItem(ItemBuilder.of(Material.SKULL_ITEM).data((short) 3).name(CC.translate(r.getColor() + UUIDUtils.name(profileStats.getUuid()) + "'s &7Stats")).addToLore(
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &6Rank: &f" + r.getDisplayName(),
+                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &6Rank: &f" + r.getColor() + r.getName(),
                 "",
                 " &7" + CC.getUNICODE_ARROW_RIGHT() + " &aKills: &f" + profileStats.getKills(),
                 " &7" + CC.getUNICODE_ARROW_RIGHT() + " &cDeaths: &f" + profileStats.getDeaths(),

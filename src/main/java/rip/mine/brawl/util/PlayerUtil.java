@@ -1,6 +1,6 @@
 package rip.mine.brawl.util;
 
-import org.bukkit.craftbukkit.v1_7_R4.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.metadata.FixedMetadataValue;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.timer.Timer;

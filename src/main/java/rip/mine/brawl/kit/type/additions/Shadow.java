@@ -10,8 +10,6 @@ import com.google.common.collect.Maps;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.AllArgsConstructor;
-import net.minecraft.server.v1_7_R4.EntityEnderman;
-import net.minecraft.server.v1_7_R4.PacketPlayOutNamedSoundEffect;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -41,7 +39,10 @@ import rip.mine.brawl.util.DurationFormatter;
 import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class Shadow extends Kit {

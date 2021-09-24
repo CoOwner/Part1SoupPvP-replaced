@@ -8,7 +8,7 @@ import rip.mine.brawl.deathmessage.objects.PlayerDamage;
 import rip.mine.brawl.deathmessage.util.UnknownDamage;
 import rip.mine.brawl.profile.KitPvPProfile;
 import org.bukkit.Bukkit;
-import org.bukkit.craftbukkit.v1_7_R4.entity.CraftPlayer;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

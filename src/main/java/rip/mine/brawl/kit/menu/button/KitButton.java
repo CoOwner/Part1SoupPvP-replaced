@@ -1,24 +1,18 @@
 package rip.mine.brawl.kit.menu.button;
 
-import rip.mine.brawl.kit.Kit;
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.KitStats;
-import rip.mine.brawl.util.CC;
-import lombok.AllArgsConstructor;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
-//import rip.mine.falcon.Falcon;
-//import rip.mine.falcon.profile.Profile;
+import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.KitStats;
+import rip.mine.brawl.util.CC;
 import rip.mine.spartan.menu.Button;
-import rip.mine.bridge.bukkit.BukkitAPI;
-import rip.mine.bridge.shared.profile.Profile;
-import rip.mine.bridge.shared.ranks.Rank;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Function;
 
 public class KitButton extends Button {
 
@@ -110,9 +104,6 @@ public class KitButton extends Button {
 
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
 
-        Profile profile = BukkitAPI.getProfile(player.getPlayer());
-        Rank r = BukkitAPI.getPlayerRank(player.getPlayer());
-
         if (player.hasPermission("kit." + kit.getName())) {
             kit.applyKit(player);
             player.closeInventory();
@@ -128,12 +119,10 @@ public class KitButton extends Button {
             }
 
             if (kitPvPProfile.getCoins() >= kit.getCost()) {
-                if (profile != null) {
-                    profile.getPermissions().put("kit." + kit.getName(), String.valueOf(true));
+                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "addperm " + player.getName() + " kit." + kit.getName());
 
-                    player.sendMessage(ChatColor.GOLD + kit.getName() + ChatColor.YELLOW + " has successfully been purchased!");
-                    kitPvPProfile.setCoins(kitPvPProfile.getCoins() - kit.getCost());
-                }
+                player.sendMessage(ChatColor.GOLD + kit.getName() + ChatColor.YELLOW + " has successfully been purchased!");
+                kitPvPProfile.setCoins(kitPvPProfile.getCoins() - kit.getCost());
             }
         }
     }

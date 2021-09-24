@@ -32,6 +32,7 @@ import org.bukkit.potion.PotionEffectType;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 
@@ -131,7 +132,7 @@ public class Chemist extends Kit {
 
                 ThrownPotion thrownPotion = player.launchProjectile(ThrownPotion.class);
                 thrownPotion.setItem(bomb);
-                List<Block> lineOfSight = player.getLineOfSight(null, 5);
+                List<Block> lineOfSight = player.getLineOfSight((Set<Material>) null, 5);
                 for (Block block : lineOfSight) {
                     try {
                         ParticleEffect.SMOKE_LARGE.sendToPlayers(Bukkit.getOnlinePlayers(), block.getLocation(), 0, 0, 0, 0, 1);

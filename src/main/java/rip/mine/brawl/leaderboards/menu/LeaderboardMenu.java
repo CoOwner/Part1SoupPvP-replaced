@@ -1,11 +1,6 @@
 package rip.mine.brawl.leaderboards.menu;
 
 import com.mongodb.BasicDBObject;
-import rip.mine.brawl.Brawl;
-import rip.mine.brawl.leaderboards.LeaderboardType;
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.stats.StatsMenu;
-import rip.mine.brawl.util.CC;
 import lombok.AllArgsConstructor;
 import org.apache.commons.lang.WordUtils;
 import org.bson.Document;
@@ -15,13 +10,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-//import rip.mine.falcon.Falcon;
-//import rip.mine.falcon.profile.Profile;
+import rip.mine.brawl.Brawl;
+import rip.mine.brawl.leaderboards.LeaderboardType;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.stats.StatsMenu;
+import rip.mine.brawl.util.CC;
+import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.rank.Rank;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.pagination.PaginatedMenu;
 import rip.mine.spartan.util.UUIDUtils;
-import rip.mine.bridge.bukkit.BukkitAPI;
-import rip.mine.bridge.shared.ranks.Rank;
 
 import java.util.*;
 
@@ -69,7 +67,7 @@ public class LeaderboardMenu extends PaginatedMenu {
                 @Nullable
                 @Override
                 public String getName(@NotNull Player player) {
-                    Rank r = BukkitAPI.getPlayerRank(player.getPlayer());
+                    Rank r = PlayerData.getByUuid(player.getUniqueId()).getDisplayRank();
 
                     if (r == null) {
                         return ChatColor.GRAY + UUIDUtils.name(uuid);

@@ -17,7 +17,6 @@ import rip.mine.brawl.timer.utils.PlayerTimer;
 import rip.mine.brawl.util.CC;
 import rip.mine.brawl.util.PlayerUtil;
 import rip.mine.brawl.util.XPBarTimer;
-import rip.mine.piston.Piston;
 
 import java.time.Duration;
 
@@ -67,7 +66,7 @@ public class ConnectListener implements Listener {
             kill = true;
             ProfileData.addDeaths(p, 1);
             System.out.println(p.getName() + " has combat logged and killed.");
-        } else if (PlayerTimer.isOnCooldown("pvpTag", p) && e.getPlayer().hasMetadata("frozen") || Piston.getInstance().getServerManager().isFrozen()) { // If they're frozen or the server is
+        } else if (PlayerTimer.isOnCooldown("pvpTag", p) && e.getPlayer().hasMetadata("frozen")) { // If they're frozen or the server is
             System.out.println(p.getName() + " has combat logged but the server is frozen so player is still alive.");
         }
     }

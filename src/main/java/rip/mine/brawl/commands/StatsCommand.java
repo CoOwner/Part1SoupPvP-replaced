@@ -1,15 +1,14 @@
 package rip.mine.brawl.commands;
 
-import rip.mine.brawl.util.NumbersFormat;
-import rip.mine.bridge.BridgeConstants;
-import rip.mine.spartan.command.Command;
-import rip.mine.spartan.command.Flag;
-import rip.mine.spartan.command.Param;
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.stats.StatsMenu;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.stats.StatsMenu;
+import rip.mine.brawl.util.NumbersFormat;
+import rip.mine.spartan.command.Command;
+import rip.mine.spartan.command.Flag;
+import rip.mine.spartan.command.Param;
 
 import java.util.UUID;
 
@@ -34,9 +33,11 @@ public class StatsCommand {
             sender.sendMessage(ChatColor.YELLOW + "Opening Stats Display...");
         }
 
-        sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
+        //sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
+        sender.sendMessage("");
         sender.sendMessage(targetProfile.getName());
-        sender.sendMessage(ChatColor.BLUE + BridgeConstants.CHAT_BAR);
+        sender.sendMessage("");
+        //sender.sendMessage(ChatColor.BLUE + BridgeConstants.CHAT_BAR);
         sender.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Remember: " + ChatColor.YELLOW + "You can use our leaderboard GUI!");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.YELLOW + "Kills: " + ChatColor.WHITE + targetProfile.getKills());
@@ -48,7 +49,8 @@ public class StatsCommand {
         sender.sendMessage(ChatColor.YELLOW + "Coins: "  + ChatColor.WHITE + targetProfile.getCoins());
         sender.sendMessage(ChatColor.YELLOW + "Bounty: "  + ChatColor.WHITE + targetProfile.getBounty());
         sender.sendMessage(ChatColor.YELLOW + "Reputation: "  + ChatColor.WHITE + targetProfile.getElo()); // get the division maybe?
-        sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
+        sender.sendMessage("");
+        //sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
     }
 
     @Command(names = "stats reset", permission = "kitpvp.stats.reset")

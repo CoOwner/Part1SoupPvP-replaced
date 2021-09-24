@@ -40,8 +40,9 @@
             <artifactId>spigot-server</artifactId>
             <version>1.7.10-R0.1-SNAPSHOT</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/libs/spigot-server-1.7.10-R0.1-SNAPSHOT.jar</systemPath>
+            <systemPath>${project.basedir}/libs/patched.jar</systemPath>
         </dependency>
+        <!--
         <dependency>
             <groupId>net.mineaus.modsuite</groupId>
             <artifactId>ModSuite</artifactId>
@@ -49,6 +50,7 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/ModSuite-1.0-SNAPSHOT.jar</systemPath>
         </dependency>
+        !-->
         <dependency>
             <groupId>net.hylist</groupId>
             <artifactId>spigot-api</artifactId>
@@ -57,10 +59,10 @@
         </dependency>
         <dependency>
             <groupId>rip.mine</groupId>
-            <artifactId>bridge</artifactId>
+            <artifactId>pivot</artifactId>
             <version>0.1</version>
             <scope>system</scope>
-            <systemPath>${project.basedir}/libs/Bridge.jar</systemPath>
+            <systemPath>${project.basedir}/libs/Pivot.jar</systemPath>
         </dependency>
         <dependency>
             <groupId>rip.mine</groupId>
@@ -69,13 +71,14 @@
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/ProtocolLib.jar</systemPath>
         </dependency>
+        <!--
         <dependency>
             <groupId>rip.mine</groupId>
             <artifactId>piston</artifactId>
             <version>1.0-SNAPSHOT</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/libs/piston-1.0-SNAPSHOT.jar</systemPath>
-        </dependency>
+        </dependency>!-->
         <dependency>
             <groupId>com.lunarclient</groupId>
             <artifactId>bukkitapi</artifactId>

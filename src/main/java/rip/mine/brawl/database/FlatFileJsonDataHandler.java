@@ -4,7 +4,7 @@ import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.region.Region;
-import net.minecraft.util.org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FileUtils;
 import org.bson.json.JsonMode;
 import org.bson.json.JsonWriterSettings;
 

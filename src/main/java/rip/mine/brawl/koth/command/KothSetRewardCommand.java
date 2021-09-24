@@ -4,7 +4,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.spartan.command.Command;
 import rip.mine.spartan.command.Param;
 import rip.mine.brawl.koth.Koth;
-import net.minecraft.util.com.google.common.primitives.Ints;
+import com.google.common.primitives.Ints;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 

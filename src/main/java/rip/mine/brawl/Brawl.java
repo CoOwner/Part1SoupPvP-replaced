@@ -146,7 +146,7 @@ public class Brawl extends JavaPlugin {
                 alertIndex.incrementAndGet();
             } else if (alertIndex.get() == 4) {
                 message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Follow our twitter for server updates and giveaways ").color(ChatColor.YELLOW)
-                        .then("@MineRIPNET").color(ChatColor.GOLD).link("https://www.twitter.com/MineRIPNET").formattedTooltip(new FancyMessage("Click to view our twitter").color(ChatColor.YELLOW));
+                        .then("@MineRIPNET").color(ChatColor.GOLD).link("https://www.twitter.com/PlayMineRIP").formattedTooltip(new FancyMessage("Click to view our twitter").color(ChatColor.YELLOW));
 
                 alertIndex.incrementAndGet();
             } else if (alertIndex.get() == 5) {
@@ -155,98 +155,98 @@ public class Brawl extends JavaPlugin {
 
                 alertIndex.incrementAndGet();
 
-            } else if (alertIndex.get() == 6) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Learn to pot or disconnect!").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 7) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Useful commands: /shop, settings, /tpm, /ks, /stats, /top10, /report").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 8) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Join our discord for server announcements and giveaways: ").color(ChatColor.YELLOW)
-                        .then("https://discord.gg/8Bw8xMruYW").color(ChatColor.GOLD).link("https://discord.gg/8Bw8xMruYW").formattedTooltip(new FancyMessage("Click to join our discord").color(ChatColor.YELLOW));
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 9) {
-                message.then("TIP: ").color(ChatColor.GOLD).then("Use").color(ChatColor.YELLOW).then(" /warps ").color(ChatColor.WHITE).then("to see a list of warps").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 10) {
-                message.then("TIP: ").color(ChatColor.GOLD).then("Join our teamspeak:").color(ChatColor.YELLOW).then(" ts.mine.rip").color(ChatColor.WHITE);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 11) {
-                message.then("TIP: ").color(ChatColor.GOLD).then("PRO").color(ChatColor.YELLOW).then(" and ").color(ChatColor.WHITE).then("Epic ").color(ChatColor.WHITE).then(" rank have the ability to host events").color(ChatColor.WHITE);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 12) {
-                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" buy.mine.rip").color(ChatColor.GREEN);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 13) {
-                message.then("WARNING!").color(ChatColor.RED).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 14) {
-                message.then("TIP: ").color(ChatColor.GOLD).then("Vortex way too OP? Learn how to counter it or disconnect").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 15) {
-                message.then("TIP: ").color(ChatColor.GOLD).then("Learn how to stomp or disconnect.").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 16) {
-                message.then("NEW WARPS! ").color(ChatColor.GREEN).then("FPS, 1v1,").color(ChatColor.AQUA).then(" Come test!").color(ChatColor.GRAY);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 17) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Use ").color(ChatColor.YELLOW).then(" /kits ").color(ChatColor.GREEN).then("for a list of kits and their abilities").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 18) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Soups heal").color(ChatColor.YELLOW).then(" 3.5 ").color(ChatColor.RED).then("hearts").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 19) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("You can spend your credits in the").color(ChatColor.YELLOW).then(" /shop").color(ChatColor.LIGHT_PURPLE).color(ChatColor.ITALIC);
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 20) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Use").color(ChatColor.YELLOW).then(" /chest ").color(ChatColor.LIGHT_PURPLE).color(ChatColor.ITALIC).then("to store your killstreak and shop items!").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
-
-
-            } else if (alertIndex.get() == 21) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Tired of FFA? Join 1v1 warps by doing ").then(" /warp (name)").color(ChatColor.GRAY).color(ChatColor.ITALIC); //it's supposed to be "Tired of FFA? Join /1v1
-
-                alertIndex.incrementAndGet();
-
-            } else if (alertIndex.get() == 22) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Freezing your minecraft in or out of events is ").then("bannable").color(ChatColor.RED).then(".").color(ChatColor.GRAY);
-
-                alertIndex.incrementAndGet();
-
-
-            } else if (alertIndex.get() == 24) {
-                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Our forums are now up, type").color(ChatColor.YELLOW).then(" /register ").color(ChatColor.DARK_AQUA).then("to join!").color(ChatColor.YELLOW);
-
-                alertIndex.incrementAndGet();
+//            } else if (alertIndex.get() == 6) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Learn to pot or disconnect!").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 7) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Useful commands: /shop, settings, /tpm, /ks, /stats, /top10, /report").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 8) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Join our discord for server announcements and giveaways: ").color(ChatColor.YELLOW)
+//                        .then("https://discord.gg/8Bw8xMruYW").color(ChatColor.GOLD).link("https://discord.gg/8Bw8xMruYW").formattedTooltip(new FancyMessage("Click to join our discord").color(ChatColor.YELLOW));
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 9) {
+//                message.then("TIP: ").color(ChatColor.GOLD).then("Use").color(ChatColor.YELLOW).then(" /warps ").color(ChatColor.WHITE).then("to see a list of warps").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 10) {
+//                message.then("TIP: ").color(ChatColor.GOLD).then("Join our teamspeak:").color(ChatColor.YELLOW).then(" ts.mine.rip").color(ChatColor.WHITE);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 11) {
+//                message.then("TIP: ").color(ChatColor.GOLD).then("PRO").color(ChatColor.YELLOW).then(" and ").color(ChatColor.WHITE).then("Epic ").color(ChatColor.WHITE).then(" rank have the ability to host events").color(ChatColor.WHITE);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 12) {
+//                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" buy.mine.rip").color(ChatColor.GREEN);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 13) {
+//                message.then("WARNING!").color(ChatColor.RED).then(" Butterfly clicking is at ").color(ChatColor.YELLOW).then("YOUR OWN").color(ChatColor.RED).then(" risk. Punishments are a possibility").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 14) {
+//                message.then("TIP: ").color(ChatColor.GOLD).then("Vortex way too OP? Learn how to counter it or disconnect").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 15) {
+//                message.then("TIP: ").color(ChatColor.GOLD).then("Learn how to stomp or disconnect.").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 16) {
+//                message.then("NEW WARPS! ").color(ChatColor.GREEN).then("FPS, 1v1,").color(ChatColor.AQUA).then(" Come test!").color(ChatColor.GRAY);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 17) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Use ").color(ChatColor.YELLOW).then(" /kits ").color(ChatColor.GREEN).then("for a list of kits and their abilities").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 18) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Soups heal").color(ChatColor.YELLOW).then(" 3.5 ").color(ChatColor.RED).then("hearts").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 19) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("You can spend your credits in the").color(ChatColor.YELLOW).then(" /shop").color(ChatColor.LIGHT_PURPLE).color(ChatColor.ITALIC);
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 20) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Use").color(ChatColor.YELLOW).then(" /chest ").color(ChatColor.LIGHT_PURPLE).color(ChatColor.ITALIC).then("to store your killstreak and shop items!").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
+//
+//
+//            } else if (alertIndex.get() == 21) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Tired of FFA? Join 1v1 warps by doing ").then(" /warp (name)").color(ChatColor.GRAY).color(ChatColor.ITALIC); //it's supposed to be "Tired of FFA? Join /1v1
+//
+//                alertIndex.incrementAndGet();
+//
+//            } else if (alertIndex.get() == 22) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Freezing your minecraft in or out of events is ").then("bannable").color(ChatColor.RED).then(".").color(ChatColor.GRAY);
+//
+//                alertIndex.incrementAndGet();
+//
+//
+//            } else if (alertIndex.get() == 24) {
+//                message.then("[").color(ChatColor.GRAY).then("TIP").color(ChatColor.GOLD).then("] ").color(ChatColor.GRAY).then("Our forums are now up, type").color(ChatColor.YELLOW).then(" /register ").color(ChatColor.DARK_AQUA).then("to join!").color(ChatColor.YELLOW);
+//
+//                alertIndex.incrementAndGet();
 
 
 //            } else if (alertIndex.get() == 25) {

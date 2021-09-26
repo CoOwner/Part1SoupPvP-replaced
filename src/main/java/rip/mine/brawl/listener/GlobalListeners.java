@@ -23,7 +23,7 @@ import rip.mine.pivot.rank.Rank;
  */
 public class GlobalListeners implements Listener {
 
-    @EventHandler(priority = EventPriority.LOWEST)
+    /*@EventHandler(priority = EventPriority.LOWEST)
     public void onChat(AsyncPlayerChatEvent e) {
         e.setCancelled(true);
 
@@ -37,7 +37,7 @@ public class GlobalListeners implements Listener {
         if(punishment != null) {
             e.getPlayer().sendMessage(ChatColor.RED + "You are currently muted" + (punishment.isPermanent() ? "" : " for " + punishment.getNiceDuration()) + ".");
             return;
-        }
+        }*/
 
         /*
         Filter filter = BridgeShared.getFilterManager().isViolatingFilter(ChatColor.stripColor(e.getMessage()));
@@ -56,7 +56,7 @@ public class GlobalListeners implements Listener {
         }
          */
 
-        String leaderboardPrefix = KitPvPProfile.getByPlayer(e.getPlayer()).getLeaderboardPrefix(" ", "");
+        /*String leaderboardPrefix = KitPvPProfile.getByPlayer(e.getPlayer()).getLeaderboardPrefix(" ", "");
         Rank r = profile.getDisplayRank();
         String message = ChatColor.translateAlternateColorCodes('&', r.getPrefix() + r.getColor() + e.getPlayer().getName() + leaderboardPrefix + "§r: ") + (r.isAbove(Rank.BUILDER) ? ChatColor.translateAlternateColorCodes('&', e.getMessage()) : e.getMessage());
 
@@ -67,8 +67,8 @@ public class GlobalListeners implements Listener {
         /*
         e.setMessage(r.isStaff() ? ChatColor.translateAlternateColorCodes('&', e.getMessage()) : e.getMessage());
         e.setFormat(ChatColor.translateAlternateColorCodes('&', BukkitAPI.getPrefix(e.getPlayer()) + BukkitAPI.getColor(e.getPlayer()) + e.getPlayer().getName() + BukkitAPI.getSuffix(e.getPlayer()) + leaderboardPrefix + "§r: %2$s"));
-        */
-    }
+
+    }*/
 
     @EventHandler
     public void onFlow(BlockFromToEvent event) {

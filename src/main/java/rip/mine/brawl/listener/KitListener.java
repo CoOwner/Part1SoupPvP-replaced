@@ -124,7 +124,8 @@ public class KitListener implements Listener {
                         e.getItemDrop().remove();
                     }
                 }
-            }.runTaskLater(Brawl.getInstance(), 2L);
+//            }.runTaskLater(Brawl.getInstance(), 2L);
+            }.runTaskLater(Brawl.getInstance(), 10L);
         } else if (type == Material.MUSHROOM_SOUP) {
             new BukkitRunnable() {
                 @Override

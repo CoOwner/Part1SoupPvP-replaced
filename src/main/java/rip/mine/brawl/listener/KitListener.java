@@ -124,7 +124,8 @@ public class KitListener implements Listener {
                         e.getItemDrop().remove();
                     }
                 }
-            }.runTaskLater(Brawl.getInstance(), 2L);
+//            }.runTaskLater(Brawl.getInstance(), 2L);
+            }.runTaskLater(Brawl.getInstance(), 10L);
         } else if (type == Material.MUSHROOM_SOUP) {
             new BukkitRunnable() {
                 @Override
@@ -146,7 +147,7 @@ public class KitListener implements Listener {
         Material type = e.getItem().getItemStack().getType();
         KitPvPProfile pd = KitPvPProfile.getByPlayer(e.getPlayer());
 
-        if (pd.getCurrentKit().getName().equalsIgnoreCase("Barbarian") || pd.getCurrentKit().getName().equalsIgnoreCase("Tank") ) {
+        if (pd.getCurrentKit() != null && (pd.getCurrentKit().getName().equalsIgnoreCase("Barbarian") || pd.getCurrentKit().getName().equalsIgnoreCase("Tank"))) {
             if (type != Material.MUSHROOM_SOUP) {
                 e.setCancelled(true);
             }

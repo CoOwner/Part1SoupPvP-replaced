@@ -6,7 +6,7 @@ MONGO:
     USERNAME: ""
     PASSWORD: ""
 shop:
-  enabled: true
+  enabled: false
   location: '250,99,250'
 koths:
 warps:

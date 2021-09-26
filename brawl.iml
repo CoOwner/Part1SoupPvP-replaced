@@ -50,15 +50,6 @@
         <SOURCES />
       </library>
     </orderEntry>
-    <orderEntry type="module-library">
-      <library name="Maven: net.mineaus.modsuite:ModSuite:1.0-SNAPSHOT">
-        <CLASSES>
-          <root url="jar://$MODULE_DIR$/libs/ModSuite-1.0-SNAPSHOT.jar!/" />
-        </CLASSES>
-        <JAVADOC />
-        <SOURCES />
-      </library>
-    </orderEntry>
     <orderEntry type="library" scope="PROVIDED" name="Maven: net.hylist:spigot-api:1.7.10-R0.1-SNAPSHOT" level="project" />
     <orderEntry type="module-library">
       <library name="Maven: rip.mine:pivot:0.1">
@@ -73,15 +64,6 @@
       <library name="Maven: rip.mine:protocollib:0.1">
         <CLASSES>
           <root url="jar://$MODULE_DIR$/libs/ProtocolLib.jar!/" />
-        </CLASSES>
-        <JAVADOC />
-        <SOURCES />
-      </library>
-    </orderEntry>
-    <orderEntry type="module-library">
-      <library name="Maven: rip.mine:piston:1.0-SNAPSHOT">
-        <CLASSES>
-          <root url="jar://$MODULE_DIR$/libs/piston-1.0-SNAPSHOT.jar!/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES />

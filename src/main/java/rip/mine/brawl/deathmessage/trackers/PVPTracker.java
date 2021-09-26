@@ -11,6 +11,8 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
+import rip.mine.pivot.player.PlayerData;
+import rip.mine.spartan.util.UUIDUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -53,7 +55,15 @@ public class PVPTracker implements Listener {
 
         public String getDeathMessage() {
             String extension = " using " + ChatColor.RED + "[" + itemString + ChatColor.RED + "]";
-            String slainMessage = slainMessageList.get(ThreadLocalRandom.current().nextInt(slainMessageList.size()));
+            String slainMessage;
+            PlayerData data = PlayerData.getByUuid(UUIDUtils.uuid(getDamager()));
+
+            if(data.getDeathMessage() != null) {
+                slainMessage = data.getRandomDeathMessage();
+            } else {
+                slainMessage = slainMessageList.get(ThreadLocalRandom.current().nextInt(slainMessageList.size()));;
+            }
+
             return ChatColor.DARK_RED + ChatColor.BOLD.toString() + "RIP: " + ChatColor.RED + (wrapName(getDamager()) + " " + slainMessage + " " + wrapName(getDamaged()) + extension);
         }
     }

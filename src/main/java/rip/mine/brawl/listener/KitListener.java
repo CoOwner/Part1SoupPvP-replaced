@@ -146,7 +146,7 @@ public class KitListener implements Listener {
         Material type = e.getItem().getItemStack().getType();
         KitPvPProfile pd = KitPvPProfile.getByPlayer(e.getPlayer());
 
-        if (pd.getCurrentKit().getName().equalsIgnoreCase("Barbarian") || pd.getCurrentKit().getName().equalsIgnoreCase("Tank") ) {
+        if (pd.getCurrentKit() != null && (pd.getCurrentKit().getName().equalsIgnoreCase("Barbarian") || pd.getCurrentKit().getName().equalsIgnoreCase("Tank"))) {
             if (type != Material.MUSHROOM_SOUP) {
                 e.setCancelled(true);
             }

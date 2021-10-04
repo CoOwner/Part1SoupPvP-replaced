@@ -38,7 +38,7 @@ public class KitButton extends Button {
     @Override
     public List<String> getDescription(Player player) {
         List<String> lore = new ArrayList<>();
-        lore.add(CC.translate(CC.getSB_BARLONG()));
+        lore.add(CC.translate(ChatColor.BLUE + CC.getSB_BARLONG()));
 
         /*
         if (!player.hasPermission("kit." + kit.getName())) {
@@ -82,7 +82,7 @@ public class KitButton extends Button {
 
         lore.add("");
         lore.add(ChatColor.GRAY + "» " + (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN + (this.ownKitMsg != null ? this.ownKitMsg : "Click to select this kit") : ChatColor.RED + "You do not own this kit!") + ChatColor.GRAY + " «");
-        lore.add(CC.translate(CC.getSB_BARLONG()));
+        lore.add(CC.translate(ChatColor.BLUE + CC.getSB_BARLONG()));
         return lore;
     }
 

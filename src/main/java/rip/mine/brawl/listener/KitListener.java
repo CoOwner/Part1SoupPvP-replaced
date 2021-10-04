@@ -125,7 +125,7 @@ public class KitListener implements Listener {
                     }
                 }
 //            }.runTaskLater(Brawl.getInstance(), 2L);
-            }.runTaskLater(Brawl.getInstance(), 10L);
+            }.runTaskLater(Brawl.getInstance(), 2L);
         } else if (type == Material.MUSHROOM_SOUP) {
             new BukkitRunnable() {
                 @Override

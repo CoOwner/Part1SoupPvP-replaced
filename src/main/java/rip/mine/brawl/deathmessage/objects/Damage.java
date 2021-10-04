@@ -25,7 +25,7 @@ public abstract class Damage {
     public String wrapName(String player) {
         int kills = Brawl.getInstance().getProfileManager().getProfile(UUIDUtils.uuid(player)).getKills();
 
-        return (ChatColor.RED + player + ChatColor.GRAY + "(" + kills + ")" + ChatColor.RED);
+        return (player + ChatColor.GRAY + "[" + ChatColor.RESET + kills + ChatColor.GRAY + "]" + ChatColor.YELLOW);
     }
 
     public long getTimeDifference() {

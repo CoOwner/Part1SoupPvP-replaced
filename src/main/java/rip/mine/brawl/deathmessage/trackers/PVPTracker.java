@@ -12,6 +12,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.util.UUIDUtils;
 
 import java.util.Arrays;
@@ -54,7 +55,7 @@ public class PVPTracker implements Listener {
         }
 
         public String getDeathMessage() {
-            String extension = " using " + ChatColor.RED + "[" + itemString + ChatColor.RED + "]";
+            String extension = " using " + ChatColor.RED + "[" + itemString + ChatColor.RED + "]"; // + extention, no longer used cause :vomit: THIS IS NOT HCF
             String slainMessage;
             PlayerData data = PlayerData.getByUuid(UUIDUtils.uuid(getDamager()));
 
@@ -64,7 +65,7 @@ public class PVPTracker implements Listener {
                 slainMessage = slainMessageList.get(ThreadLocalRandom.current().nextInt(slainMessageList.size()));;
             }
 
-            return ChatColor.DARK_RED + ChatColor.BOLD.toString() + "RIP: " + ChatColor.RED + (wrapName(getDamager()) + " " + slainMessage + " " + wrapName(getDamaged()) + extension);
+            return ChatColor.RED + (wrapName(getDamaged()) + " " + slainMessage + " " + CC.GREEN + wrapName(getDamager()));
         }
     }
 }

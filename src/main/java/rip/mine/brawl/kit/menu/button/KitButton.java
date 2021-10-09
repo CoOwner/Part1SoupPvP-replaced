@@ -40,12 +40,12 @@ public class KitButton extends Button {
         List<String> lore = new ArrayList<>();
         lore.add(CC.translate(ChatColor.BLUE + CC.getSB_BARLONG()));
 
-        /*
+
         if (!player.hasPermission("kit." + kit.getName())) {
-            lore.add(ChatColor.RED + "Cost: " + ChatColor.WHITE + kit.getCost());
+            lore.add(ChatColor.AQUA + "PRICE: " + ChatColor.DARK_GREEN + "$" + ChatColor.GREEN + kit.getCost());
             lore.add(CC.getMENU_BAR());
 
-        }*/
+        }
 
         for (String descriptionLine : kit.getDescription()) {
             lore.add(ChatColor.GRAY + descriptionLine);
@@ -67,9 +67,9 @@ public class KitButton extends Button {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
 
         lore.add("");
-        lore.add(ChatColor.GRAY + " » " + "Kills: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getKills, kit));
-        lore.add(ChatColor.GRAY + " » " + "Deaths: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getDeaths, kit));
-        lore.add(ChatColor.GRAY + " » " + "Uses: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getUses, kit));
+        lore.add(ChatColor.GRAY + " » " + ChatColor.GREEN + "Kills: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getKills, kit));
+        lore.add(ChatColor.GRAY + " » " + ChatColor.RED + "Deaths: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getDeaths, kit));
+        lore.add(ChatColor.GRAY + " » " + ChatColor.DARK_GREEN + "Uses: " + ChatColor.RESET + kitPvPProfile.getStats(KitStats::getUses, kit));
 
 
         if (kit.isDisabled()) {

@@ -82,7 +82,7 @@ public class KitPvPProfile {
         this.customTab = true;
         this.clanNameTags = true;
         this.scoreboardVisible = true;
-        this.deathMessages = false;
+        this.deathMessages = true;
         this.timerOnScoreboard = true;
         //this.primaryColor = ChatColor.RED;
 

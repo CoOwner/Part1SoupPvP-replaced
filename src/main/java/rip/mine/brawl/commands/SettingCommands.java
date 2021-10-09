@@ -7,7 +7,7 @@ import rip.mine.spartan.command.Command;
 
 public class SettingCommands {
 
-    @Command(names = {"settings", "setting", "options", "option"}, permission = "")
+    @Command(names = {"settings", "setting", "option"}, permission = "")
     public static void settings(Player sender) {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(sender.getUniqueId());
         new SettingsMenu(kitPvPProfile).openMenu(sender);

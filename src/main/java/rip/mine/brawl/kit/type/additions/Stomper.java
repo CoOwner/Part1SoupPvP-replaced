@@ -36,7 +36,8 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-public class Stomper extends Kit {
+//disabled cause of double stomp
+/*public class Stomper extends Kit {
 
     private final List<UUID> usedStomper = Lists.newArrayList();
     private final List<UUID> usedShift = Lists.newArrayList();
@@ -195,4 +196,4 @@ public class Stomper extends Kit {
     }
 
 
-}
+}*/

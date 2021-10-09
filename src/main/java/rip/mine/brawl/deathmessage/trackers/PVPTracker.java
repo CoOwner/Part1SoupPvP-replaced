@@ -65,7 +65,7 @@ public class PVPTracker implements Listener {
                 slainMessage = slainMessageList.get(ThreadLocalRandom.current().nextInt(slainMessageList.size()));;
             }
 
-            return ChatColor.RED + (wrapName(getDamaged()) + " " + slainMessage + " " + CC.GREEN + wrapName(getDamager()));
+            return ChatColor.RED + (wrapName(getDamaged()) + " was " + slainMessage + " by " + CC.GREEN + wrapName(getDamager()));
         }
     }
 }

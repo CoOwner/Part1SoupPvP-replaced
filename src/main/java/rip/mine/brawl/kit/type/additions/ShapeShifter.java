@@ -34,7 +34,7 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-public class ShapeShifter extends Kit {
+/*public class ShapeShifter extends Kit {
 
     {
 
@@ -217,4 +217,4 @@ public class ShapeShifter extends Kit {
         Bukkit.getScheduler().runTaskTimer(Brawl.getInstance(), new ShapeShifterRunnable(), 0, 5);
     }
 
-}
+}*/

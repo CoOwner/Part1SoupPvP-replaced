@@ -48,6 +48,6 @@ public class Items {
     }
 
     public static ItemStack getMap(Player player) {
-        return ItemBuilder.of(Material.MAP).name(CC.translate("%MAP%")).build();
+        return ItemBuilder.of(Material.MAP).name(CC.translate("&9Map Viewer")).build();
     }
 }

@@ -36,8 +36,8 @@ public class ConnectListener implements Listener {
         e.setJoinMessage(null);
 
 //        p.sendMessage(CC.translate("&7&o*This is a beta, report bugs*"));
-        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE,CC.translate("&6&lMine.RIP &e&lBrawl"), Duration.ofMillis(5000));
-        LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE,CC.translate("&7&oAlpha Season"), Duration.ofMillis(5700));
+        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE,CC.translate("&6&lMine.RIP &e&lSouPvP"), Duration.ofMillis(5000));
+        LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE,CC.translate("&7&oSeason 1"), Duration.ofMillis(5700));
         LunarClientAPI.getInstance().setCompetitiveGame(p, true);
         LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
         LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));

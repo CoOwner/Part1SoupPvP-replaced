@@ -29,8 +29,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-
-public class Tank extends Kit {
+//disabled cause snail kit can be abused with this
+/*public class Tank extends Kit {
 
     @Override
     public Material getIcon() {
@@ -108,5 +108,4 @@ public class Tank extends Kit {
             }
         }
     }
-}
-
+}*/

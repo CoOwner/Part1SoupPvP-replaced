@@ -7,6 +7,7 @@ import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
@@ -120,6 +121,7 @@ public class Grappler extends Kit {
 
             hook.remove();
 
+            player.playSound(player.getLocation(), Sound.FIREWORK_BLAST2, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Grappler", TimeUnit.SECONDS.toMillis(15), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Grappler", 15L, TimeUnit.SECONDS, Material.FISHING_ROD));
             XPBarTimer.runXpBar(player, 15);

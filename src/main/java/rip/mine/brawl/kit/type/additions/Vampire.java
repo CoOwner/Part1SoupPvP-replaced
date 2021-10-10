@@ -172,6 +172,7 @@ public class Vampire extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
+            player.getLocation().getWorld().playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Bat Blast", TimeUnit.SECONDS.toMillis(35), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
             XPBarTimer.runXpBar(player, 35);

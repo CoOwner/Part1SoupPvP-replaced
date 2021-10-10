@@ -233,6 +233,7 @@ public class Spiderman extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
+                player.getLocation().getWorld().playSound(player.getLocation(), Sound.WITHER_SHOOT, 1F, 1F);
 	        	Timer.addTimer(player.getUniqueId(), "Spiderman", TimeUnit.SECONDS.toMillis(30), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Spiderman", 30L, TimeUnit.SECONDS, Material.WATER));
                 XPBarTimer.runXpBar(player, 30);

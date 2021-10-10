@@ -137,7 +137,7 @@ public class Ninja extends Kit {
                     if (droppedItem.isOnGround()) {
                         droppedItem.remove();
                         cancel();
-                        player.sendMessage("dead item rip");
+//                        player.sendMessage("dead item rip");
                         return;
                     }
 

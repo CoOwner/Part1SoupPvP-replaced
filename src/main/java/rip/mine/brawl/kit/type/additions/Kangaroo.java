@@ -5,6 +5,7 @@ import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -124,6 +125,7 @@ public class Kangaroo extends Kit {
                 player.setVelocity(player.getEyeLocation().getDirection().multiply(1.3).setY(1.3));
 
                 this.jumpingUsers.add(player.getUniqueId());
+                player.playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
                 Timer.addTimer(player.getUniqueId(), "Kangaroo", TimeUnit.SECONDS.toMillis(10), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Kangaroo", 10L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 10);

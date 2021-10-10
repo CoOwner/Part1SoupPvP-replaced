@@ -99,7 +99,7 @@ public class DeathListener implements Listener {
 
             e.getDrops().clear();
 
-            //below here 100%
+            //todo: check below here, 100% lag is being caused below this.
 
             if (player.getKiller() != null) {
                 Player killer = player.getKiller();

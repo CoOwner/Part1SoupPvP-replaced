@@ -131,6 +131,7 @@ public class Runner extends Kit {
 
                 player.sendMessage(ChatColor.BLUE + ChatColor.BOLD.toString() + "DASH!");
 
+                player.playSound(player.getLocation(), Sound.FIREWORK_BLAST, 1F, 1F);
                 Timer.addTimer(player.getUniqueId(), "Runner", TimeUnit.SECONDS.toMillis(15), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Runner", 15L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 15);

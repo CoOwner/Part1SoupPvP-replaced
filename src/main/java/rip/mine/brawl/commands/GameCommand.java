@@ -31,7 +31,7 @@ public class GameCommand {
         new GameMenu().openMenu(sender);
     }
 
-    @Command(names = { "game host"}, permission = "op", hidden = true)
+    @Command(names = { "game host"}, permission = "game.host", hidden = true)
     public static void gameHost(Player sender, @Param(name = "eventName") Game event) {
         GameHandler gameHandler = Brawl.getInstance().getGameHandler();
         if (gameHandler.getRunningGame() != null || gameHandler.getUpcomingGame() != null) {
@@ -301,8 +301,7 @@ public class GameCommand {
             gameHandler.getPlayers().clear();
             Bukkit.broadcastMessage(String.valueOf(GameHandler.getPrefix()) + ChatColor.YELLOW + "The event was cancelled!");
             gameHandler.destroy();
-        }
-        else if (gameHandler.getRunningGame() != null) {
+        } else if (gameHandler.getRunningGame() != null) {
             Game game = gameHandler.getRunningGame();
             Bukkit.broadcastMessage(String.valueOf(GameHandler.getPrefix()) + ChatColor.YELLOW + "The event was cancelled!");
             game.finish(null);

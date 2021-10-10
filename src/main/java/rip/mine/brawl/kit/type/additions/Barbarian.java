@@ -4,6 +4,7 @@ package rip.mine.brawl.kit.type.additions;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.Bukkit;
+import org.bukkit.Sound;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Silverfish;
@@ -153,6 +154,7 @@ public class Barbarian extends Kit {
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
                 //EntityTypes.spawnEntity(new SilverfishSwarmEntity(player.getWorld()), player.getLocation());
 
+                player.playSound(player.getLocation(), Sound.WITHER_SHOOT, 1F, 1F);
                 Timer.addTimer(player.getUniqueId(), "Silverfish Swarm", TimeUnit.SECONDS.toMillis(35), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Silverfish Swarm", 35L, TimeUnit.SECONDS, Material.EGG));
                 XPBarTimer.runXpBar(player, 35);

@@ -142,6 +142,8 @@ public class Mario extends Kit {
 
                 int remainingUses = fireballUses.get(player.getUniqueId()) - 1;
 
+                player.getLocation().getWorld().playSound(player.getLocation(), Sound.GHAST_FIREBALL, 1F, 1F);
+
                 player.sendMessage(ChatColor.RED.toString() + ChatColor.BOLD + "YAHOOO! " + ChatColor.YELLOW + "You have shot your fireball, you have " + remainingUses + " use" + (remainingUses == 1 ? "" : "s") + " left.");
                 fireballUses.replace(player.getUniqueId(), remainingUses);
 

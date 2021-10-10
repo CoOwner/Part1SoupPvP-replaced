@@ -133,6 +133,7 @@ public class Kidnapper extends Kit {
                 Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () ->
                         materials.forEach((loc, data) -> loc.getBlock().setTypeIdAndData(data.getItemTypeId(), data.getData(), false)), 20L * 5);
 
+
                 Timer.addTimer(player.getUniqueId(), "IceSpawner", TimeUnit.SECONDS.toMillis(30), true);
                 LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("IceSpawner", 30L, TimeUnit.SECONDS, Material.ICE));
                 XPBarTimer.runXpBar(player, 30);

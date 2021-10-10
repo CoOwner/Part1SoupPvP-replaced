@@ -260,7 +260,8 @@ public class Avatar extends Kit {
             Timer.addTimer(player.getUniqueId(), "Avatar Jump", TimeUnit.SECONDS.toMillis(15), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Avatar Jump", 15L, TimeUnit.SECONDS, Material.FEATHER));
             player.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(1.9));
-            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
+//            player.playSound(player.getLocation(), Sound.FIREWORK_LARGE_BLAST2, 5F, 1F);
+            player.playSound(player.getLocation(), Sound.GHAST_FIREBALL, 1F, 1F);
 
             new BukkitRunnable() {
                 @Override

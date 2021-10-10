@@ -47,7 +47,6 @@ public class ConnectListener implements Listener {
 //        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "New Killstreak items " + CC.D_AQUA + "(/killstreaks)");
         p.sendMessage("");
         p.sendMessage(CC.GRAY + "TIP: Like us on NameMC to receive a free death effect and receive a pretty prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
-        p.sendMessage(CC.GRAY + "prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
         p.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR);
         KitPvPProfile kitPvPProfile = new KitPvPProfile(e.getPlayer().getUniqueId());
 
@@ -55,7 +54,7 @@ public class ConnectListener implements Listener {
         kitPvPProfile.setPreviousKit(kitPvPProfile.getCurrentKit());
         PlayerUtil.reset(p);
 //        p.sendMessage(CC.translate("&7&o*This is a beta, report bugs*"));
-        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE, CC_SOUP.translate("&6&lMine.RIP &e&lSouPvP"), Duration.ofMillis(5000));
+        LunarClientAPI.getInstance().sendTitle(p, TitleType.TITLE, CC_SOUP.translate("&6&lMine.RIP &e&lSoupPvP"), Duration.ofMillis(5000));
         LunarClientAPI.getInstance().sendTitle(p, TitleType.SUBTITLE, CC_SOUP.translate("&7&oSeason 1"), Duration.ofMillis(5700));
         LunarClientAPI.getInstance().setCompetitiveGame(p, true);
         LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);

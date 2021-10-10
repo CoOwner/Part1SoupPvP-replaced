@@ -10,10 +10,7 @@ import com.google.common.collect.Maps;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.AllArgsConstructor;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Enderman;
 import org.bukkit.entity.Entity;
@@ -200,6 +197,7 @@ public class Shadow extends Kit {
                 }
             }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
 
+            player.playSound(player.getLocation(), Sound.ENDERDRAGON_GROWL, 1F, 1F);
             Timer.addTimer(player.getUniqueId(), "Shadow", TimeUnit.SECONDS.toMillis(60), true);
             LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Shadow", 60L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
             XPBarTimer.runXpBar(player, 60);

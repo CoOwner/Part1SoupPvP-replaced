@@ -2,6 +2,7 @@ package rip.mine.brawl.kit.type.additions;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,13 +31,14 @@ public class Copycat extends Kit {
 
     @Override
     public List<String> getDescription() {
-        return Arrays.asList("Start with the basic PvP Kit",
+        return Arrays.asList(
+                "Start with the basic PvP Kit",
                 "then after every kill you will",
                 "receive your victim’s kit");
     }
 
     public byte getIconData() {
-        return (byte) 16428;
+        return (byte) 98;
     }
 
     @Override
@@ -86,6 +88,7 @@ public class Copycat extends Kit {
 
         if(killer != null && killer.hasMetadata("CopyCat")) {
             KitPvPProfile profile = KitPvPProfile.getByUuid(player.getUniqueId());
+            player.playSound(player.getLocation(), Sound.CAT_MEOW, 1F, 1F);
 
             if(profile.getCurrentKit() != null) {
                 profile.getCurrentKit().applyKit(killer);

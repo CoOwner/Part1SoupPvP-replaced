@@ -37,7 +37,7 @@ public class KitSelectMenu extends PaginatedMenu {
 
         for (Kit kit : Brawl.getInstance().getKitHandler().getKits()) {
             if (kit.isDisabled()) {
-                if (!player.hasPermission("kit.*")) {
+                if (!player.hasPermission("kit.staff")) {
                     continue;
                 }
             }

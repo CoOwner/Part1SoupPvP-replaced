@@ -15,7 +15,7 @@ import rip.mine.spartan.command.Param;
 public class WarpCommands {
 
 
-    @Command(names = {"warps help", "warp help"}, permission = "soup.command.warp")
+    @Command(names = {"warps help", "warp help"}, permission = "kitpvp.warp")
     public static void warpHelp(Player sender) {
         sender.sendMessage("");
         sender.sendMessage(ChatColor.GOLD + "Warp Commands");

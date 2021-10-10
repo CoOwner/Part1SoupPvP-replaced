@@ -8,7 +8,7 @@ import org.bukkit.event.inventory.ClickType;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.menu.button.KitButton;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 
@@ -63,13 +63,12 @@ public class KitRandomizerMenu extends Menu {
             @Override
             public List<String> getDescription(Player player) {
                 return Arrays.asList(
-                        CC.translate(CC.getSB_BAR()),
-                        ChatColor.GRAY + "Not sure what to pick? Click to",
-                        ChatColor.GRAY + "choose a random kit that you have",
-                        ChatColor.GRAY + "access to.",
+                        CC_SOUP.translate(CC_SOUP.getSB_BAR()),
+                        ChatColor.GRAY + "Click to randomly choose a",
+                        ChatColor.GRAY + "kit from your selection",
                         "",
-                        ChatColor.GRAY + "» " + ChatColor.YELLOW + "Click to use a random kit" + ChatColor.GRAY + " «",
-                        CC.translate(CC.getSB_BAR())
+                        ChatColor.GRAY + "» " + ChatColor.YELLOW + "Click to use the rng kit selector" + ChatColor.GRAY + " «",
+                        CC_SOUP.translate(CC_SOUP.getSB_BAR())
                 );
             }
 

@@ -6,7 +6,7 @@ import org.bukkit.Material;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.spartan.command.Command;
 import rip.mine.brawl.timer.utils.PlayerTimer;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
@@ -24,37 +24,37 @@ public class SpawnCommand {
     public static void spawn(Player sender) {
 
         if (sender.getGameMode() == GameMode.CREATIVE && sender.hasPermission("spawn.admin")) {
-            sender.sendMessage(CC.translate("&eWarped to &dspawn&e."));
-            sender.sendMessage(CC.translate("&eClear your kit by using &d/clearkit&e."));
+            sender.sendMessage(CC_SOUP.translate("&eWarped to &dspawn&e."));
+            sender.sendMessage(CC_SOUP.translate("&eClear your kit by using &d/clearkit&e."));
             sender.teleport(Bukkit.getWorld("world").getSpawnLocation());
             Timer.timerPlayersMap.remove(sender.getUniqueId());
         } else {
 
             if (PlayerTimer.isOnCooldown("pvpTag", sender)) {
-                sender.sendMessage(CC.translate("&cYou can not warp while in combat."));
+                sender.sendMessage(CC_SOUP.translate("&cYou can not warp while in combat."));
                 return;
             }
 
             if(PlayerTimer.isOnCooldown("enderpearl", sender)) {
-                sender.sendMessage(CC.translate("&cYou can not warp while under enderpearl cooldown."));
+                sender.sendMessage(CC_SOUP.translate("&cYou can not warp while under enderpearl cooldown."));
                 return;
             }
 
 
             if (PlayerTimer.isOnCooldown("spawn", sender)) {
-                sender.sendMessage(CC.translate("&cYou are already awaiting a warp."));
+                sender.sendMessage(CC_SOUP.translate("&cYou are already awaiting a warp."));
                 return;
             }
 
             PlayerTimer.addCooldown("spawn", sender, 5);
-            sender.sendMessage(CC.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eDo not move or take damage."));
+            sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eDo not move or take damage."));
             LunarClientAPI.getInstance().sendCooldown(sender, new LCCooldown("spawn", PlayerTimer.getCooldownForPlayerInt("spawn", sender), TimeUnit.SECONDS, Material.WOOD_DOOR));
         }
 
         if (PlayerTimer.isOnCooldown("pvpTag", sender) && sender.getGameMode() == GameMode.CREATIVE && sender.hasPermission("spawn.admin")) {
-            sender.sendMessage(CC.translate("&4&lWARNING: &cThe abuse of this command in"));
-            sender.sendMessage(CC.translate("&ccombat will result in a demote, use it as"));
-            sender.sendMessage(CC.translate("&cyour own risk."));
+            sender.sendMessage(CC_SOUP.translate("&4&lWARNING: &cThe abuse of this command in"));
+            sender.sendMessage(CC_SOUP.translate("&ccombat will result in a demote, use it as"));
+            sender.sendMessage(CC_SOUP.translate("&cyour own risk."));
         }
     }
 

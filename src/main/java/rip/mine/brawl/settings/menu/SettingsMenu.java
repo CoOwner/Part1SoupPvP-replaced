@@ -2,7 +2,7 @@ package rip.mine.brawl.settings.menu;
 
 import com.google.common.collect.Lists;
 import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import lombok.AllArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -44,16 +44,16 @@ public class SettingsMenu extends Menu {
         buttons.put(0, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6&lNametags");
+                return CC_SOUP.translate("&6&lNametags");
             }
 
             @Override
             public List<String> getDescription(Player player) {
                 List<String> lore = Lists.newArrayList();
-                lore.add(CC.translate("&7Click to change your nametag preference."));
+                lore.add(CC_SOUP.translate("&7Click to change your nametag preference."));
                 lore.add("");
-                lore.add(CC.translate("&7 " + (kitPvPProfile.isClanNameTags() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Show Clan Relation"));
-                lore.add(CC.translate("&7 " + (!kitPvPProfile.isClanNameTags() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Show Rank Color"));
+                lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isClanNameTags() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Show Clan Relation"));
+                lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isClanNameTags() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Show Rank Color"));
                 return lore;
             }
 
@@ -72,16 +72,16 @@ public class SettingsMenu extends Menu {
         buttons.put(2, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6&lTablist");
+                return CC_SOUP.translate("&6&lTablist");
             }
 
             @Override
             public List<String> getDescription(Player player) {
                 List<String> lore = Lists.newArrayList();
-                lore.add(CC.translate("&7Click to change your tab preference."));
+                lore.add(CC_SOUP.translate("&7Click to change your tab preference."));
                 lore.add("");
-                lore.add(CC.translate("&7 " + (kitPvPProfile.isCustomTab() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Custom (Detailed)"));
-                lore.add(CC.translate("&7 " + (!kitPvPProfile.isCustomTab() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Default (Player Names)"));
+                lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isCustomTab() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Custom (Detailed)"));
+                lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isCustomTab() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Default (Player Names)"));
                 return lore;
             }
 
@@ -100,16 +100,16 @@ public class SettingsMenu extends Menu {
         buttons.put(4, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6&lScoreboard Visibility");
+                return CC_SOUP.translate("&6&lScoreboard Visibility");
             }
 
             @Override
             public List<String> getDescription(Player player) {
                 List<String> lore = Lists.newArrayList();
-                lore.add(CC.translate("&7Click to toggle your scoreboard visibility."));
+                lore.add(CC_SOUP.translate("&7Click to toggle your scoreboard visibility."));
                 lore.add("");
-                lore.add(CC.translate("&7 " + (kitPvPProfile.isScoreboardVisible() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
-                lore.add(CC.translate("&7 " + (!kitPvPProfile.isScoreboardVisible() ? CC.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isScoreboardVisible() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isScoreboardVisible() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
                 return lore;
             }
 
@@ -128,18 +128,18 @@ public class SettingsMenu extends Menu {
         buttons.put(6, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6&lDeath Messages");
+                return CC_SOUP.translate("&6&lDeath Messages");
             }
 
             @Override
             public List<String> getDescription(Player player) {
                 List<String> lore = Lists.newArrayList();
-                lore.add(CC.translate("&7Click to toggle death messages."));
+                lore.add(CC_SOUP.translate("&7Click to toggle death messages."));
                 lore.add("");
-                lore.add(CC.translate("&7 " + (kitPvPProfile.isDeathMessages() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
-                lore.add(CC.translate("&7 " + (!kitPvPProfile.isDeathMessages() ? CC.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isDeathMessages() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isDeathMessages() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
                 lore.add("");
-                lore.add(CC.translate("&c&lNOTE: &eThis setting includes the &lreputation &edeath messages."));
+                lore.add(CC_SOUP.translate("&c&lNOTE: &eThis setting includes the &lreputation &edeath messages."));
                 return lore;
             }
 
@@ -163,19 +163,19 @@ public class SettingsMenu extends Menu {
         buttons.put(8, new Button() {
             @Override
             public String getName(Player player) {
-                return CC.translate("&6&lTimer on Scoreboard");
+                return CC_SOUP.translate("&6&lTimer on Scoreboard");
             }
 
             @Override
             public List<String> getDescription(Player player) {
                 List<String> lore = Lists.newArrayList();
-                lore.add(CC.translate("&7Click to toggle timers on the scoreboard."));
+                lore.add(CC_SOUP.translate("&7Click to toggle timers on the scoreboard."));
                 lore.add("");
-                lore.add(CC.translate("&7 " + (kitPvPProfile.isTimerOnScoreboard() ? CC.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
-                lore.add(CC.translate("&7 " + (!kitPvPProfile.isTimerOnScoreboard() ? CC.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isTimerOnScoreboard() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
+                lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isTimerOnScoreboard() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
                 lore.add("");
-                lore.add(CC.translate("&c&lNOTE: &eThis setting excludes the LunarClient \"Cooldowns\" mod."));
-                lore.add(CC.translate("&7It will still appear."));
+                lore.add(CC_SOUP.translate("&c&lNOTE: &eThis setting excludes the LunarClient \"Cooldowns\" mod."));
+                lore.add(CC_SOUP.translate("&7It will still appear."));
                 return lore;
             }
 

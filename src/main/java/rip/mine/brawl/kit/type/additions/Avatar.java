@@ -176,6 +176,7 @@ public class Avatar extends Kit {
 				FallingBlock block = event.getPlayer().getWorld().spawnFallingBlock(player.getEyeLocation(), Material.STAINED_GLASS, (byte) 3);
 	        	block.setMetadata("avatar", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId()));
 	        	block.setDropItem(false);
+                player.getLocation().getWorld().playSound(player.getLocation(), Sound.WITHER_SHOOT, 1F, 1F);
 
 	        	block.setVelocity(event.getPlayer().getEyeLocation().getDirection().multiply(2.3).add(new Vector(0, 0.3, 0)));
 
@@ -183,9 +184,8 @@ public class Avatar extends Kit {
 
 	        	    @Override
                     public void run() {
-                        if (block.isDead() || !block.isValid()) {
+                        if (block.isDead() || !block.isValid() || !player.isOnline()) {
                             cancel();
-                            player.sendMessage("dead block rip");
                             return;
                         }
 
@@ -274,6 +274,7 @@ public class Avatar extends Kit {
 
                     player.getNearbyEntities(1.0, 1.0, 1.0).stream()
                             .filter(entity -> entity instanceof Player)
+                            .filter(entity -> entity.getFireTicks() <= 0)
                             .forEach(entity -> entity.setFireTicks(20 * 5));
                 }
             }.runTaskTimer(Brawl.getInstance(), 0L, 1L);

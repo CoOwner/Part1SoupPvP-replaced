@@ -8,7 +8,7 @@ import org.bukkit.event.inventory.ClickType;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.KitStats;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.menu.Button;
 
 import java.util.ArrayList;
@@ -38,12 +38,12 @@ public class KitButton extends Button {
     @Override
     public List<String> getDescription(Player player) {
         List<String> lore = new ArrayList<>();
-        lore.add(CC.translate(ChatColor.BLUE + CC.getSB_BARLONG()));
+        lore.add(CC_SOUP.translate(ChatColor.BLUE + CC_SOUP.getSB_BARLONG()));
 
 
         if (!player.hasPermission("kit." + kit.getName())) {
             lore.add(ChatColor.AQUA + "PRICE: " + ChatColor.DARK_GREEN + "$" + ChatColor.GREEN + kit.getCost());
-            lore.add(CC.getMENU_BAR());
+            lore.add(CC_SOUP.getMENU_BAR());
 
         }
 
@@ -82,7 +82,7 @@ public class KitButton extends Button {
 
         lore.add("");
         lore.add(ChatColor.GRAY + "» " + (player.hasPermission("kit." + kit.getName()) ? ChatColor.GREEN + (this.ownKitMsg != null ? this.ownKitMsg : "Click to select this kit") : ChatColor.RED + "You do not own this kit!") + ChatColor.GRAY + " «");
-        lore.add(CC.translate(ChatColor.BLUE + CC.getSB_BARLONG()));
+        lore.add(CC_SOUP.translate(ChatColor.BLUE + CC_SOUP.getSB_BARLONG()));
         return lore;
     }
 

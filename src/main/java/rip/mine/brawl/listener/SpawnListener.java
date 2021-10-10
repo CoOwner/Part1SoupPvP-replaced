@@ -1,17 +1,15 @@
 package rip.mine.brawl.listener;
 
-import org.bukkit.event.player.PlayerTeleportEvent;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.commands.GameCommand;
 import rip.mine.brawl.kit.Kit;
-import rip.mine.brawl.kit.menu.KitSelectMenu;
 import rip.mine.brawl.kit.randomizer.KitRandomizerMenu;
 import rip.mine.brawl.leaderboards.menu.LeaderboardCategories;
 import rip.mine.brawl.shop.menu.InitialShopMenu;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.stats.StatsMenu;
 import rip.mine.brawl.region.RegionUtil;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.Items;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -75,7 +73,7 @@ public class SpawnListener implements Listener {
         if (e.getAction() == Action.RIGHT_CLICK_BLOCK && e.getClickedBlock().getType() == Material.ENDER_CHEST) {
             if (!p.hasPermission("kitpvp.enderchest")) {
                 e.setCancelled(true);
-                p.sendMessage(CC.translate("&cPurchase the enderchest perk via /shop."));
+                p.sendMessage(CC_SOUP.translate("&cPurchase the enderchest perk via /shop."));
             }
         }
     }

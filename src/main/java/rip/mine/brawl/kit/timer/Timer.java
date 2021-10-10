@@ -3,7 +3,7 @@ package rip.mine.brawl.kit.timer;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -147,9 +147,9 @@ public class Timer {
             if (timerType.isAnnounce()) {
                 Player player = Bukkit.getPlayer(uuid);
                 if (player != null) {
-                    player.sendMessage(CC.getMENU_BAR());
+                    player.sendMessage(CC_SOUP.getMENU_BAR());
                     player.sendMessage(ChatColor.GREEN + "You can now use " + ChatColor.BOLD + ability + ChatColor.GREEN + " again.");
-                    player.sendMessage(CC.getMENU_BAR());
+                    player.sendMessage(CC_SOUP.getMENU_BAR());
                 }
             }
         }
@@ -170,9 +170,9 @@ public class Timer {
         if (!timerType.getAbility().equalsIgnoreCase("Invincibility")) {
             if (timerType.isAnnounce()) {
                 if (player != null) {
-                    player.sendMessage(CC.getMENU_BAR());
+                    player.sendMessage(CC_SOUP.getMENU_BAR());
                     player.sendMessage(ChatColor.GREEN + "You can now use " + ChatColor.BOLD + ability + ChatColor.GREEN + " again.");
-                    player.sendMessage(CC.getMENU_BAR());
+                    player.sendMessage(CC_SOUP.getMENU_BAR());
                 }
             }
         }
@@ -187,9 +187,17 @@ public class Timer {
         Map<String, TimerType> timerTypes = new HashMap<>();
         if(timerPlayersMap.get(uuid) == null || timerPlayersMap.get(uuid).timerMap.isEmpty()) return timerTypes;
 
-        timerPlayersMap.get(uuid).timerMap.forEach((ability, timerType) -> {
+        Iterator<Map.Entry<String, TimerType>> iterator = timerPlayersMap.get(uuid).timerMap.entrySet().iterator();
+
+        iterator.forEachRemaining(entry -> {
+            if(hasTimer(uuid, entry.getKey())) timerTypes.put(entry.getKey(), entry.getValue());
+        });
+
+        /*
+        forEach((ability, timerType) -> {
             if(hasTimer(uuid, ability)) timerTypes.put(ability, timerType);
         });
+         */
 
         return timerTypes;
     }

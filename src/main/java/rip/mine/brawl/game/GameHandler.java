@@ -12,7 +12,7 @@ import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.region.Region;
 import rip.mine.brawl.region.Tag;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.PlayerUtil;
 import lombok.Data;
 import lombok.Getter;
@@ -267,7 +267,7 @@ public class GameHandler {
             destroy();
             return;
         }
-        Bukkit.broadcastMessage(CC.translate("&6The event &9" + runningGame.getName() + " &6has started. &e(" + getPlayers().size() + '/' + runningGame.getMaxPlayers() + ')'));
+        Bukkit.broadcastMessage(CC_SOUP.translate("&6The event &9" + runningGame.getName() + " &6has started. &e(" + getPlayers().size() + '/' + runningGame.getMaxPlayers() + ')'));
         Bukkit.getPluginManager().callEvent(new GameStartEvent(runningGame, players));
         getPlayers().clear();
     }

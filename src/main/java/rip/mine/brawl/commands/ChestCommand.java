@@ -1,7 +1,7 @@
 package rip.mine.brawl.commands;
 
 import rip.mine.brawl.region.RegionUtil;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.command.Command;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -28,8 +28,8 @@ public class ChestCommand {
             sender.openInventory(sender.getEnderChest());
             sender.sendMessage(ChatColor.YELLOW + "Opening EnderChest...");
         } else {
-            sender.sendMessage(CC.translate("&cIn order to get a private vault,"));
-            sender.sendMessage(CC.translate("&cyou need to have a donator rank."));//todo: change this
+            sender.sendMessage(CC_SOUP.translate("&cIn order to get a private vault,"));
+            sender.sendMessage(CC_SOUP.translate("&cyou need to have a donator rank."));//todo: change this
         }
     }
 }

@@ -6,6 +6,7 @@ import org.bukkit.entity.Player;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.stats.StatsMenu;
 import rip.mine.brawl.util.NumbersFormat;
+import rip.mine.pivot.PivotConstants;
 import rip.mine.spartan.command.Command;
 import rip.mine.spartan.command.Flag;
 import rip.mine.spartan.command.Param;
@@ -21,6 +22,10 @@ public class StatsCommand {
 
     @Command(names = {"stats", "statistics"}, permission = "")
     public static void stats(Player sender, @Param(name = "target", defaultValue = "self") UUID target, @Flag(value = "g") boolean GUI) {
+        sender.sendMessage("your uuid is same like the uuid -> " + (target.equals(sender.getUniqueId()) + " uuid -> "));
+        sender.sendMessage("your uuid -> " + sender.getUniqueId().toString());
+        sender.sendMessage("target uuid -> " + target.toString());
+
         KitPvPProfile targetProfile = KitPvPProfile.getByUuid(target);
 
         if (targetProfile.getName() == null) {
@@ -33,11 +38,11 @@ public class StatsCommand {
             sender.sendMessage(ChatColor.YELLOW + "Opening Stats Display...");
         }
 
-        //sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
+        sender.sendMessage(ChatColor.GOLD + PivotConstants.CHAT_BAR);
         sender.sendMessage("");
         sender.sendMessage(targetProfile.getName());
         sender.sendMessage("");
-        //sender.sendMessage(ChatColor.BLUE + BridgeConstants.CHAT_BAR);
+        sender.sendMessage(ChatColor.BLUE + PivotConstants.CHAT_BAR);
         sender.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Remember: " + ChatColor.YELLOW + "You can use our leaderboard GUI!");
         sender.sendMessage("");
         sender.sendMessage(ChatColor.YELLOW + "Kills: " + ChatColor.WHITE + targetProfile.getKills());
@@ -50,7 +55,7 @@ public class StatsCommand {
         sender.sendMessage(ChatColor.YELLOW + "Bounty: "  + ChatColor.WHITE + targetProfile.getBounty());
         sender.sendMessage(ChatColor.YELLOW + "Reputation: "  + ChatColor.WHITE + targetProfile.getElo()); // get the division maybe?
         sender.sendMessage("");
-        //sender.sendMessage(ChatColor.GOLD + BridgeConstants.CHAT_BAR);
+        sender.sendMessage(ChatColor.GOLD + PivotConstants.CHAT_BAR);
     }
 
     @Command(names = "stats reset", permission = "kitpvp.stats.reset")

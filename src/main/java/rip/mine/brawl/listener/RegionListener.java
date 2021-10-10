@@ -1,7 +1,7 @@
 package rip.mine.brawl.listener;
 
 import org.bukkit.metadata.FixedMetadataValue;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.profile.KitPvPProfile;
@@ -22,7 +22,6 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.metadata.MetadataValue;
 
 public class RegionListener implements Listener {
 
@@ -43,7 +42,7 @@ public class RegionListener implements Listener {
             if (RegionUtil.inSpawn(e.getTo()) && !RegionUtil.inSpawn(e.getFrom())) {
                 if (PlayerTimer.isOnCooldown("pvpTag", player)) {
                     player.teleport(e.getFrom());
-                    player.sendMessage(CC.translate("&cYou cannot enter spawn while pvp-tagged."));
+                    player.sendMessage(CC_SOUP.translate("&cYou cannot enter spawn while pvp-tagged."));
                     return;
                 }
 

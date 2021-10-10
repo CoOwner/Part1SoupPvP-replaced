@@ -7,7 +7,7 @@ import rip.mine.brawl.util.NumberUtil;
 import rip.mine.brawl.util.NumbersFormat;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.scoreboard.ScoreFunction;
 import rip.mine.spartan.util.LinkedList;
 
@@ -48,23 +48,23 @@ public class KitPvPSpawnScoreAdapter implements BiConsumer<Player, LinkedList<St
 
 
         //scores.add(" " + CC.getUNICODE_ARROW_RIGHT() + " &cRank&7: &f" + kitPvPProfile.getGlobalRanking().displayerName);
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&2Reputation&7: &f" + dc.format(kitPvPProfile.getElo()));
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6Credits&7: &f" + dc.format(kitPvPProfile.getCoins()));
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&2Reputation&7: &f" + dc.format(kitPvPProfile.getElo()));
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6Credits&7: &f" + dc.format(kitPvPProfile.getCoins()));
         scores.add("");
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + dc.format(kitPvPProfile.getDeaths()));
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&bKills&7: &f" + dc.format(kitPvPProfile.getKills()) + " " + MongoUtils.getTop3(player.getUniqueId().toString(), "kills"));
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&cDeaths&7: &f" + dc.format(kitPvPProfile.getDeaths()));
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
 
         if (kitPvPProfile.getKillStreak() >= 3) {
-            scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
+            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
         }
 
         if (kitPvPProfile.getBounty() >= 50) {
-            scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
+            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
         }
 
 
-        scores.add(ChatColor.GRAY + CC.getUNICODE_ARROW_RIGHT() + "&3Events Won&7: &f" + kitPvPProfile.getEventWins());
+        scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&3Events Won&7: &f" + kitPvPProfile.getEventWins());
         /*
         Clan clan = Clans.instance.getClanHandler().getByPlayer(player.getUniqueId());
         if (clan != null) {

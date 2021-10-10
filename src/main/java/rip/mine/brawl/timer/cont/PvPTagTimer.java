@@ -21,7 +21,7 @@ import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.timer.utils.PlayerTimer;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 
 import java.util.Collection;
 import java.util.List;
@@ -71,10 +71,10 @@ public class PvPTagTimer implements Listener {
 
 
                     if (!PlayerTimer.isOnCooldown("pvpTag", p)) {
-                        p.sendMessage(CC.translate("&eYou have been PvP tagged by &c" + d.getName() + "!"));
+                        p.sendMessage(CC_SOUP.translate("&eYou have been PvP tagged by &6" + d.getName() + ChatColor.GRAY + ". " + ChatColor.RED + "Do not log out!"));
                     }
                     if (!PlayerTimer.isOnCooldown("pvpTag", d)) {
-                        p.sendMessage(CC.translate("&cYou are now in combat!"));
+                        p.sendMessage(CC_SOUP.translate("&cYou are now in combat!"));
                     }
                     PlayerTimer.addCooldown("pvpTag", p, BrawlConstants.SPAWN_TAG_TIMER);
                     LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
@@ -117,7 +117,7 @@ public class PvPTagTimer implements Listener {
             if (restricted != null) {
                 for (final String string : restricted) {
                     if (command.startsWith(string)) {
-                        event.getPlayer().sendMessage(CC.translate("&cYou cannot do this command while PvP Tagged!"));
+                        event.getPlayer().sendMessage(CC_SOUP.translate("&cYou cannot do this command while PvP Tagged!"));
                         event.setCancelled(true);
                     }
                 }

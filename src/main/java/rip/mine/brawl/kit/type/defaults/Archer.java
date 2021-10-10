@@ -137,18 +137,18 @@ public class Archer extends Kit {
             Player killer = player.getKiller();
             if (this.hasEquipped(killer)) {
                 killer.getInventory().addItem(new ItemStack(Material.ENDER_PEARL, 1));
-            }
-            if (killer.getInventory().getHelmet() != null) {
-                killer.getInventory().getHelmet().setDurability((short) (killer.getInventory().getHelmet().getDurability() + 10));
-            }
-            if (killer.getInventory().getChestplate() != null) {
-                killer.getInventory().getChestplate().setDurability((short) (killer.getInventory().getChestplate().getDurability() + 10));
-            }
-            if (killer.getInventory().getLeggings() != null) {
-                killer.getInventory().getLeggings().setDurability((short) (killer.getInventory().getLeggings().getDurability() + 10));
-            }
-            if (killer.getInventory().getBoots() != null) {
-                killer.getInventory().getBoots().setDurability((short) (killer.getInventory().getBoots().getDurability() + 10));
+                if (killer.getInventory().getHelmet() != null) {
+                    killer.getInventory().getHelmet().setDurability((short) (killer.getInventory().getHelmet().getDurability() - 10));
+                }
+                if (killer.getInventory().getChestplate() != null) {
+                    killer.getInventory().getChestplate().setDurability((short) (killer.getInventory().getChestplate().getDurability() - 10));
+                }
+                if (killer.getInventory().getLeggings() != null) {
+                    killer.getInventory().getLeggings().setDurability((short) (killer.getInventory().getLeggings().getDurability() - 10));
+                }
+                if (killer.getInventory().getBoots() != null) {
+                    killer.getInventory().getBoots().setDurability((short) (killer.getInventory().getBoots().getDurability() - 10));
+                }
             }
         }
 

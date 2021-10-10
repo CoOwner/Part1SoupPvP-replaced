@@ -14,7 +14,7 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.leaderboards.LeaderboardType;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.stats.StatsMenu;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.rank.Rank;
 import rip.mine.spartan.menu.Button;
@@ -87,10 +87,10 @@ public class LeaderboardMenu extends PaginatedMenu {
                 public List<String> getDescription(@NotNull Player player) {
                     return Arrays.asList(
                             " ",
-                            CC.translate(" &6» &7" + WordUtils.capitalize(niceName) + ": &6" + objectNumber),
-                            CC.translate(" &6» &7Position: &6#" + finalI),
+                            CC_SOUP.translate(" &6» &7" + WordUtils.capitalize(niceName) + ": &6" + objectNumber),
+                            CC_SOUP.translate(" &6» &7Position: &6#" + finalI),
                             " ",
-                            CC.translate("&7&oClick to view stats")
+                            CC_SOUP.translate("&7&oClick to view stats")
                     );
                 }
 

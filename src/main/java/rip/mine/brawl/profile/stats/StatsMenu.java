@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.rank.Rank;
 import rip.mine.spartan.menu.Button;
@@ -40,13 +40,13 @@ public class StatsMenu extends Menu {
         Map<Integer, Button> buttons = new HashMap<>();
         Rank r = PlayerData.getByUuid(player.getUniqueId()).getDisplayRank();
 
-        buttons.put(4, Button.fromItem(ItemBuilder.of(Material.SKULL_ITEM).data((short) 3).name(CC.translate(r.getColor() + UUIDUtils.name(profileStats.getUuid()) + "'s &7Stats")).addToLore(
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &6Rank: &f" + r.getColor() + r.getName(),
+        buttons.put(4, Button.fromItem(ItemBuilder.of(Material.SKULL_ITEM).data((short) 3).name(CC_SOUP.translate(r.getColor() + UUIDUtils.name(profileStats.getUuid()) + "'s &7Stats")).addToLore(
+                " &7" + CC_SOUP.getUNICODE_ARROW_RIGHT() + " &6Rank: &f" + r.getColor() + r.getName(),
                 "",
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &aKills: &f" + profileStats.getKills(),
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &cDeaths: &f" + profileStats.getDeaths(),
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + " &6Kill Streak: &f" + profileStats.getKillStreak(),
-                " &7" + CC.getUNICODE_ARROW_RIGHT() + "  &6&lTop Killstreak: &f" + profileStats.getHighestKillStreak()).build()));
+                " &7" + CC_SOUP.getUNICODE_ARROW_RIGHT() + " &aKills: &f" + profileStats.getKills(),
+                " &7" + CC_SOUP.getUNICODE_ARROW_RIGHT() + " &cDeaths: &f" + profileStats.getDeaths(),
+                " &7" + CC_SOUP.getUNICODE_ARROW_RIGHT() + " &6Kill Streak: &f" + profileStats.getKillStreak(),
+                " &7" + CC_SOUP.getUNICODE_ARROW_RIGHT() + "  &6&lTop Killstreak: &f" + profileStats.getHighestKillStreak()).build()));
 
         return buttons;
     }

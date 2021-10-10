@@ -4,7 +4,7 @@ import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.KitStats;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import lombok.Getter;
 import lombok.Setter;
 import org.bukkit.ChatColor;
@@ -42,14 +42,14 @@ public abstract class Kit implements Listener, Comparable {
 
         onSelect(player);
 
-        player.sendMessage(CC.getMENU_BAR());
+        player.sendMessage(CC_SOUP.getMENU_BAR());
         player.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Kit Applied");
         player.sendMessage("");
         player.sendMessage(ChatColor.YELLOW + " Kit: " + ChatColor.GRAY + this.getName());
         player.sendMessage("");
         player.sendMessage(ChatColor.YELLOW + " Description: ");
         player.sendMessage(ChatColor.GRAY.toString() + this.getDescription());
-        player.sendMessage(CC.getMENU_BAR());
+        player.sendMessage(CC_SOUP.getMENU_BAR());
 
         Armor armor = getArmor();
         Items items = getItems();

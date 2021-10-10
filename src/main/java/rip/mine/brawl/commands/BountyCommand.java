@@ -2,7 +2,7 @@ package rip.mine.brawl.commands;
 
 import rip.mine.brawl.bounties.menu.BountiesMenu;
 import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -29,12 +29,12 @@ public class BountyCommand {
     @Command(names = {"bounty help", "bh help" ,"bountyhunter help"}, permission = "")
     public static void bountyHelp(Player sender) {
         sender.sendMessage(" ");
-        sender.sendMessage(CC.translate("&6&lBounty &7- &fHelp & Info"));
+        sender.sendMessage(CC_SOUP.translate("&6&lBounty &7- &fHelp & Info"));
         sender.sendMessage(" ");
-        sender.sendMessage(CC.translate("&e/bounty &7- &fOpens the active bounties menu"));
-        sender.sendMessage(CC.translate("&e/bounty help &7- &fShows this help menu"));
-        sender.sendMessage(CC.translate("&e/bounty check <player> &7- &fCheck a player's bounty"));
-        sender.sendMessage(CC.translate("&e/bounty set <player> <amount> &7- &fUpdates player's bounty"));
+        sender.sendMessage(CC_SOUP.translate("&e/bounty &7- &fOpens the active bounties menu"));
+        sender.sendMessage(CC_SOUP.translate("&e/bounty help &7- &fShows this help menu"));
+        sender.sendMessage(CC_SOUP.translate("&e/bounty check <player> &7- &fCheck a player's bounty"));
+        sender.sendMessage(CC_SOUP.translate("&e/bounty set <player> <amount> &7- &fUpdates player's bounty"));
         sender.sendMessage(" ");
     }
 

@@ -9,7 +9,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.PlayerUtil;
 
 /**
@@ -42,8 +42,8 @@ public class ResetInventoryListener implements Listener {
     @EventHandler
     public void onSignChange(SignChangeEvent e) {
         if (e.getLine(1).equalsIgnoreCase("[Reset]")) {
-            e.setLine(0, CC.translate("&6Reset Inv"));
-            e.setLine(1, CC.translate("Click to reset"));
+            e.setLine(0, CC_SOUP.translate("&6Reset Inv"));
+            e.setLine(1, CC_SOUP.translate("Click to reset"));
         }
     }
 }

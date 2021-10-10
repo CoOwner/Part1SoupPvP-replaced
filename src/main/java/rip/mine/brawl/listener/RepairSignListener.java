@@ -1,7 +1,7 @@
 package rip.mine.brawl.listener;
 
 import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.ChatColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
@@ -83,9 +83,9 @@ public class RepairSignListener implements Listener {
     @EventHandler
     public void onSignChange(SignChangeEvent e) {
         if (e.getLine(1).equalsIgnoreCase("[Repair]")) {
-            e.setLine(0, CC.translate("&6Repair Armour"));
-            e.setLine(1, CC.translate("Click to repair"));
-            e.setLine(2, CC.translate("Coins: 500"));
+            e.setLine(0, CC_SOUP.translate("&6Repair Armour"));
+            e.setLine(1, CC_SOUP.translate("Click to repair"));
+            e.setLine(2, CC_SOUP.translate("Coins: 500"));
         }
     }
 }

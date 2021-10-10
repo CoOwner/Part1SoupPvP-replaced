@@ -2,7 +2,7 @@ package rip.mine.brawl.timer.cont;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.timer.utils.PlayerTimer;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -32,7 +32,7 @@ public class EnderpearlTimer implements Listener {
             }
             if (e.getAction() == Action.RIGHT_CLICK_AIR && p.getGameMode() != GameMode.CREATIVE) {
                 if (PlayerTimer.isOnCooldown("enderpearl", p)) {
-                    p.sendMessage(CC.translate("&cYou can do this in another &l" + PlayerTimer.getCooldownForPlayerInt("enderpearl", p) + "s&c."));
+                    p.sendMessage(CC_SOUP.translate("&cYou can do this in another &l" + PlayerTimer.getCooldownForPlayerInt("enderpearl", p) + "s&c."));
                     e.setCancelled(true);
                     return;
                 }

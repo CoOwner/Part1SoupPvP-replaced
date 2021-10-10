@@ -7,7 +7,7 @@ import org.bukkit.ChatColor;
  * Date: 18/03/2020
  * Time: 06:41
  */
-public class CC {
+public class CC_SOUP {
 
     public static String getSB_BAR() {
         return "&7&m----------------";

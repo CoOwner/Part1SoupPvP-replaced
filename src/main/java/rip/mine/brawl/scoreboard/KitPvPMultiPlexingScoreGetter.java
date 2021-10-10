@@ -4,7 +4,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.scoreboard.ScoreGetter;
 import rip.mine.spartan.util.LinkedList;
 
@@ -49,10 +49,10 @@ public class KitPvPMultiPlexingScoreGetter implements ScoreGetter {
             }
 
             if (!scores.isEmpty()) {
-                scores.addFirst(ChatColor.RED + CC.getSB_BAR());
+                scores.addFirst(ChatColor.RED + CC_SOUP.getSB_BAR());
                 scores.add("");
                 scores.add("&7&omine.rip");
-                scores.add(ChatColor.LIGHT_PURPLE + CC.getSB_BAR());
+                scores.add(ChatColor.LIGHT_PURPLE + CC_SOUP.getSB_BAR());
             }
         }
     }

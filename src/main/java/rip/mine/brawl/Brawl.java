@@ -28,12 +28,11 @@ import rip.mine.brawl.scoreboard.KitPvPScoreboardConfiguration;
 import rip.mine.brawl.shop.npc.ShopNPCHandler;
 import rip.mine.brawl.tab.TabProvider;
 import rip.mine.brawl.timer.TimerManager;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.PlayerUtil;
 import rip.mine.brawl.warps.Warp;
 import rip.mine.brawl.warps.WarpHandler;
 import lombok.Getter;
-import mkremins.fanciful.FancyMessage;
 import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Hanging;
@@ -278,7 +277,7 @@ public class Brawl extends JavaPlugin {
             });
 
             long finish = System.currentTimeMillis() - start;
-            Bukkit.broadcastMessage(CC.translate("&e&l[MineRIP] &eSaved &d" + KitPvPProfile.getProfiles().size() + " &estats to Mongo database in &d" + finish + "ms&e."));
+            Bukkit.broadcastMessage(CC_SOUP.translate("&e&l[MineRIP] &eSaved &d" + KitPvPProfile.getProfiles().size() + " &estats to Mongo database in &d" + finish + "ms&e."));
         }, 20 * 200L, 20 * 200L);
 
         if (getConfig().getBoolean("shop.enabled", false)) {

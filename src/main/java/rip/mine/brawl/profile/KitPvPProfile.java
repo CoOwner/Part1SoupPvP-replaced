@@ -13,14 +13,13 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
-import rip.mine.brawl.leaderboards.LeaderboardManager;
 import rip.mine.brawl.leaderboards.npc.NPCHandler;
 import rip.mine.brawl.profile.achievement.Achievement;
 import rip.mine.brawl.profile.achievement.AchievementType;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
+import rip.mine.spartan.util.UUIDUtils;
 
 import java.util.*;
-import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -91,6 +90,10 @@ public class KitPvPProfile {
         }
 
         load();
+
+        if(this.name == null) {
+            this.name = UUIDUtils.name(this.uuid);
+        }
 
         profiles.put(uuid, this);
     }
@@ -167,8 +170,11 @@ public class KitPvPProfile {
         Document document = (Document) collection.find(eq("uuid", uuid.toString())).first();
 
         if (document != null) {
+            Bukkit.broadcastMessage("found document for " + uuid.toString());
+
             if (document.containsKey("recentName")) {
                 this.name = document.getString("recentName");
+                Bukkit.broadcastMessage("found name for the uuid -> " + this.name);
             }
             /* Booleans */
             if (document.containsKey("safeLogout")) {
@@ -319,15 +325,15 @@ public class KitPvPProfile {
         NPCHandler npc = Brawl.getInstance().getNpcHandler();
 
         if(npc.getFirstKills() != null && npc.getFirstKills().equals(this.uuid)) {
-            return CC.translate(prefix + "&7[&6#1&7]" + suffix);
+            return CC_SOUP.translate(prefix + "&7[&6#1&7]" + suffix);
         }
 
         if(npc.getSecondKills() != null && npc.getSecondKills().equals(this.uuid)) {
-            return CC.translate(prefix + "&7[&e#2&7]" + suffix);
+            return CC_SOUP.translate(prefix + "&7[&e#2&7]" + suffix);
         }
 
         if(npc.getThirdKills() != null && npc.getThirdKills().equals(this.uuid)) {
-            return CC.translate(prefix + "&7[&c#3&7]" + suffix);
+            return CC_SOUP.translate(prefix + "&7[&c#3&7]" + suffix);
         }
 
         return "";

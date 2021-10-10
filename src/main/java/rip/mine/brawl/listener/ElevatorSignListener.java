@@ -1,6 +1,6 @@
 package rip.mine.brawl.listener;
 
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -91,15 +91,15 @@ public class ElevatorSignListener implements Listener {
         Player player = e.getPlayer();
         if (e.getLine(1).equalsIgnoreCase("Elevator")) {
             if (e.getLine(2).equalsIgnoreCase("Up")) {
-                e.setLine(1, CC.translate("&6[Elevator]"));
-                e.setLine(2, CC.translate("&0Up"));
+                e.setLine(1, CC_SOUP.translate("&6[Elevator]"));
+                e.setLine(2, CC_SOUP.translate("&0Up"));
 
                 player.sendMessage(ChatColor.GREEN + "New Elevator: " + ChatColor.WHITE + "Up");
                 return;
             }
             if (e.getLine(2).equalsIgnoreCase("Down")) {
-                e.setLine(1, CC.translate("&6[Elevator]"));
-                e.setLine(2, CC.translate("&0Down"));
+                e.setLine(1, CC_SOUP.translate("&6[Elevator]"));
+                e.setLine(2, CC_SOUP.translate("&0Down"));
 
                 player.sendMessage(ChatColor.GREEN + "New Elevator: " + ChatColor.WHITE + "Down");
             }

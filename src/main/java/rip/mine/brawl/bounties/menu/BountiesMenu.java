@@ -6,14 +6,13 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.database.MongoUtils;
-import rip.mine.brawl.util.CC;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.NumberUtil;
 import org.bson.Document;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.pagination.PaginatedMenu;
 import rip.mine.spartan.util.ItemBuilder;
@@ -77,7 +76,7 @@ public class BountiesMenu extends PaginatedMenu {
                                         " &6▪ &eWorth: &f" + NumberUtil.decimalFormat.format(amount) + " &6coins",
                                         " &6▪ &eBounty Rank: &b" + MongoUtils.getFormattedRanking(uuid.toString(), "bounty"),
                                         "",
-                                        CC.translate("&eStatus: ") + CC.translate(Bukkit.getPlayer(uuid).isOnline() ? "&a&lONLINE" : "&c&lOFFLINE")
+                                        CC_SOUP.translate("&eStatus: ") + CC_SOUP.translate(Bukkit.getPlayer(uuid).isOnline() ? "&a&lONLINE" : "&c&lOFFLINE")
                                 )).build();
                     }
                 });

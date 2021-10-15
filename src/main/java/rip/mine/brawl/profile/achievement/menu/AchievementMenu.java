@@ -1,6 +1,7 @@
 package rip.mine.brawl.profile.achievement.menu;
 
 import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.achievement.menu.buttons.AchievementButton;
 import rip.mine.spartan.menu.Button;
 import rip.mine.spartan.menu.Menu;
 import com.google.common.collect.Maps;
@@ -8,6 +9,7 @@ import rip.mine.brawl.profile.achievement.Achievement;
 import rip.mine.brawl.profile.achievement.AchievementType;
 import org.bukkit.entity.Player;
 
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -24,13 +26,19 @@ public class AchievementMenu extends Menu {
 
     @Override
     public Map<Integer, Button> getButtons(Player player) {
-        Map<Integer, Button> buttons = Maps.newHashMap();
+        Map<Integer, Button> buttons = new HashMap<>();
 
-        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
-
-        for (AchievementType type : AchievementType.values()) {
-            Achievement achievement = kitPvPProfile.getAchievementByType(type);
+        int i = 0;
+        KitPvPProfile profile = KitPvPProfile.getByUuid(player.getUniqueId());
+        for(Achievement achievement : profile.getAchievements()) {
+            buttons.put(i++, new AchievementButton(achievement.getType()));
         }
+        for(AchievementType achievement: AchievementType.values()) {
+            if(profile.getAchievementByType(achievement) == null) {
+                buttons.put(i++, new AchievementButton(achievement));
+            }
+        }
+
         return buttons;
     }
 }

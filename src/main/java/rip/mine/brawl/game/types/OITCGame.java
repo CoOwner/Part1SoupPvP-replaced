@@ -41,11 +41,11 @@ public class OITCGame extends Game {
     private HashMap<Player, Integer> killsMap;
     private HashMap<Player, Long> immunityMap;
     private int i;
-    
+
     public OITCGame() {
         super("OITC", "One In The Chamber");
     }
-    
+
     public void giveItems(Player player) {
         ItemStack item = new ItemStack(Material.BOW);
         ItemMeta meta = item.getItemMeta();
@@ -60,7 +60,7 @@ public class OITCGame extends Game {
         player.getInventory().addItem(new ItemStack(Material.ARROW, 1));
         player.updateInventory();
     }
-    
+
     @Override
     public void start() {
         this.gameState = GameState.STARTING;
@@ -103,11 +103,11 @@ public class OITCGame extends Game {
             }
         }.runTaskTimer(Brawl.getInstance(), 20L, 20L);
     }
-    
+
     public void startGame() {
         this.gameState = GameState.STARTED;
     }
-    
+
     public void checkForWinner() {
         for (Map.Entry<Player, Integer> entry : this.killsMap.entrySet()) {
             Player entryPlayer = entry.getKey();
@@ -117,7 +117,7 @@ public class OITCGame extends Game {
             }
         }
     }
-    
+
     public void respawn(Player player) {
         this.checkForWinner();
         if (this.gameState != GameState.STARTED) {
@@ -138,7 +138,7 @@ public class OITCGame extends Game {
             }
         }, 4L);
     }
-    
+
     @Override
     public void finish(Player player) {
         if (this.gameState == GameState.FINISHED) {
@@ -169,12 +169,12 @@ public class OITCGame extends Game {
         this.getPlayers().clear();
         Brawl.getInstance().getGameHandler().destroy();
     }
-    
+
     @Override
     public String getDescription() {
         return "One Shot, One Kill. Last man standing wins!";
     }
-    
+
     @Override
     public List<String> getScoreboardEntries(Player player) {
         List<String> lines = new ArrayList<>();
@@ -194,7 +194,7 @@ public class OITCGame extends Game {
         }
         return lines;
     }
-    
+
     private static LinkedHashMap<Player, Integer> sortByValues(HashMap<Player, Integer> map) {
         LinkedList<Map.Entry<Player, Integer>> list = new LinkedList<>(map.entrySet());
         list.sort((o1, o2) -> o2.getValue().compareTo(o1.getValue()));
@@ -204,7 +204,7 @@ public class OITCGame extends Game {
         }
         return sortedHashMap;
     }
-    
+
     @Override
     public Integer getMaxPlayers() {
         return 50;
@@ -214,7 +214,7 @@ public class OITCGame extends Game {
     public Material getIcon() {
         return Material.BOW;
     }
-    
+
     @Override
     public boolean hasPermission(Player player) {
         return player.hasPermission("command.host");
@@ -237,13 +237,13 @@ public class OITCGame extends Game {
         GameMap map = gm.getGameMap(this.getName().toUpperCase());
         return map.getLocations().get(Brawl.getInstance().getRandom().nextInt(map.getLocations().size()));
     }
-    
+
     @Override
     public void spectator(Player player) {
         player.teleport(this.getLocation().add(0.0, 1.0, 0.0));
         this.getPlayers().put(player, GamePlayerState.SPECTATING);
     }
-    
+
     @EventHandler
     public void onPlayerDamage(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Player) {
@@ -299,7 +299,7 @@ public class OITCGame extends Game {
             }
         }
     }
-    
+
     @EventHandler(priority = EventPriority.HIGH)
     public void onPlayerDeath(PlayerDeathEvent event) {
         Game game = Brawl.getInstance().getGameHandler().getRunningGame();
@@ -328,15 +328,15 @@ public class OITCGame extends Game {
             }
         }
     }
-    
+
     public void addKill(Player player) {
         this.killsMap.put(player, ((this.killsMap.get(player) != null) ? this.killsMap.get(player) : 0) + 1);
     }
-    
+
     public void removeKill(Player player) {
         this.killsMap.put(player, (this.killsMap.get(player) > 0) ? (this.killsMap.get(player) - 1) : 0);
     }
-    
+
     public int getKills(Player player) {
         return (this.killsMap.get(player) != null) ? this.killsMap.get(player) : 0;
     }
@@ -347,7 +347,7 @@ public class OITCGame extends Game {
             event.setRespawnLocation(this.getLocation().add(0.0, 1.0, 0.0));
         }
     }
-    
+
     @EventHandler
     public void onGameStart(GameStartEvent event) {
         if (event.getGame().getName() != this.getName()) {
@@ -361,12 +361,12 @@ public class OITCGame extends Game {
         }
         this.start();
     }
-    
+
     public boolean isWinner() {
         int players = this.getPlayers(GamePlayerState.ALIVE).size();
         return players <= 1;
     }
-    
+
     @Override
     public void eliminate(Player player) {
         if (this.getPlayers(GamePlayerState.DEAD).contains(player)) {

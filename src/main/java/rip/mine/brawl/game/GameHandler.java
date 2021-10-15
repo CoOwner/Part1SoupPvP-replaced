@@ -22,6 +22,9 @@ import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
+import rip.mine.pivot.util.StringUtil;
 import rip.mine.spartan.util.ClassUtils;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.spartan.util.PlayerUtils;
@@ -33,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 @Data
 public class GameHandler {
 
-    @Getter public static String prefix = ChatColor.GRAY + "[" + ChatColor.RED.toString() + ChatColor.BOLD + "EVENT" + ChatColor.GRAY + "] " + ChatColor.WHITE;
+    @Getter public static String prefix = CC.B_AQUA + "Event " + CC.D_GRAY +  PivotConstants.SPLITTER + ' ' + ChatColor.RESET;
 
     private Game runningGame, upcomingGame;
     private GameMapHandler mapHandler;

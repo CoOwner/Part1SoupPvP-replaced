@@ -43,12 +43,12 @@ public class ConnectListener implements Listener {
         p.sendMessage("");
         p.sendMessage(CC.B_AQUA + "NEW" + CC.YELLOW + " Features:");
         p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "1v1 Warps " + CC.GRAY + "(/warps)");
-        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "Chests" + CC.GRAY + "(/chest)");
+        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "Chests " + CC.GRAY + "(/chest)");
 //        p.sendMessage(CC.YELLOW + "• " + CC.AQUA + "New Killstreak items " + CC.D_AQUA + "(/killstreaks)");
         p.sendMessage("");
         p.sendMessage(CC.GRAY + "TIP: Like us on NameMC to receive a free death effect and receive a pretty prefix with aqua color! " + CC.AQUA + "https://namemc.com/server/mine.rip/");
         p.sendMessage(CC.GRAY + PivotConstants.CHAT_BAR);
-        KitPvPProfile kitPvPProfile = new KitPvPProfile(e.getPlayer().getUniqueId());
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(e.getPlayer().getUniqueId());
 
         p.getActivePotionEffects().clear();
         kitPvPProfile.setPreviousKit(kitPvPProfile.getCurrentKit());
@@ -63,9 +63,12 @@ public class ConnectListener implements Listener {
 
 
         if (kitPvPProfile.getBounty() >= 50) {
-            p.sendMessage(CC_SOUP.translate("&c&lCAUTION: &eYou have a bounty of " + kitPvPProfile.getBounty()));
+            p.sendMessage(CC_SOUP.translate("&c&lCAUTION! &eYou have a bounty of " + kitPvPProfile.getBounty()));
         }
 
+        if (kitPvPProfile.isCombatLogger()) {
+            kitPvPProfile.setCombatLogger(false);
+        }
     }
 
     @EventHandler
@@ -74,11 +77,14 @@ public class ConnectListener implements Listener {
         Player p = e.getPlayer();
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(p.getUniqueId());
 
+        PlayerUtil.reset(p);
+
         XPBarTimer.remove(p);
 
         if (PlayerTimer.isOnCooldown("pvpTag", p)) {
             p.setHealth(0);
             kitPvPProfile.setDeaths(kitPvPProfile.getDeaths() + 1);
+            kitPvPProfile.setCombatLogger(true);
 
             System.out.println(p.getName() + " has combat logged and killed.");
         } else if (PlayerTimer.isOnCooldown("pvpTag", p) && e.getPlayer().hasMetadata("frozen")) { // If they're frozen or the server is

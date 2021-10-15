@@ -78,7 +78,7 @@ public class ProfileManager implements Listener {
 
     @EventHandler
     public void onJoin(AsyncPlayerPreLoginEvent event, Player player) {
-        KitPvPProfile kitPvPProfile = new KitPvPProfile(event.getUniqueId());
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(event.getUniqueId());
 
         if (kitPvPProfile.getName() == null) {
             kitPvPProfile.setName(event.getName());

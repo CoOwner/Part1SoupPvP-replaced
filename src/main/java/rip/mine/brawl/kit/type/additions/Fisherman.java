@@ -91,7 +91,7 @@ public class Fisherman extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
+                ItemBuilder.of(Material.DIAMOND_SWORD).build(),
                 ItemBuilder.of(Material.FISHING_ROD).enchant(Enchantment.DURABILITY, 5).name(ChatColor.BLUE + "Fishing Rod" + ChatColor.GRAY + " (Right Click)").addToLore("Right Click players to pull them towards you.", ChatColor.GRAY.toString()).build());
     }
 

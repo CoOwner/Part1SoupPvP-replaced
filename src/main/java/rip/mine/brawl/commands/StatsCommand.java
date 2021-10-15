@@ -39,12 +39,9 @@ public class StatsCommand {
         }
 
         sender.sendMessage(ChatColor.GOLD + PivotConstants.CHAT_BAR);
-        sender.sendMessage("");
         sender.sendMessage(targetProfile.getName());
-        sender.sendMessage("");
         sender.sendMessage(ChatColor.BLUE + PivotConstants.CHAT_BAR);
         sender.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "Remember: " + ChatColor.YELLOW + "You can use our leaderboard GUI!");
-        sender.sendMessage("");
         sender.sendMessage(ChatColor.YELLOW + "Kills: " + ChatColor.WHITE + targetProfile.getKills());
         sender.sendMessage(ChatColor.YELLOW + "Deaths: "  + ChatColor.WHITE + targetProfile.getDeaths());
         sender.sendMessage(ChatColor.YELLOW + "K/D Ratio: "  + ChatColor.WHITE + (targetProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) targetProfile.getKills() / (double) targetProfile.getDeaths())));
@@ -53,8 +50,7 @@ public class StatsCommand {
         sender.sendMessage(ChatColor.YELLOW + "Events Won: "  + ChatColor.WHITE + targetProfile.getEventWins());
         sender.sendMessage(ChatColor.YELLOW + "Coins: "  + ChatColor.WHITE + targetProfile.getCoins());
         sender.sendMessage(ChatColor.YELLOW + "Bounty: "  + ChatColor.WHITE + targetProfile.getBounty());
-        sender.sendMessage(ChatColor.YELLOW + "Reputation: "  + ChatColor.WHITE + targetProfile.getElo()); // get the division maybe?
-        sender.sendMessage("");
+        sender.sendMessage(ChatColor.YELLOW + "Rating: "  + ChatColor.WHITE + targetProfile.getElo()); // get the division maybe?
         sender.sendMessage(ChatColor.GOLD + PivotConstants.CHAT_BAR);
     }
 

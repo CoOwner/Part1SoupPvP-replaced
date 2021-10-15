@@ -6,6 +6,10 @@ import rip.mine.brawl.util.CC_SOUP;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.Pivot;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.player.PlayerData;
+import rip.mine.pivot.util.CC;
 import rip.mine.spartan.command.Command;
 import rip.mine.spartan.command.Param;
 import rip.mine.spartan.util.UUIDUtils;
@@ -23,7 +27,7 @@ public class BountyCommand {
     public static void bounty(Player sender) {
         new BountiesMenu().openMenu(sender.getPlayer());
         sender.sendMessage(ChatColor.GOLD + "If you wish setting a bounty onto a player, use");
-        sender.sendMessage(ChatColor.GRAY + "'/bounty set (player) (amount)'");
+        sender.sendMessage(CC.I_GRAY + "/bounty set (player) (amount)");
     }
 
     @Command(names = {"bounty help", "bh help" ,"bountyhunter help"}, permission = "")
@@ -53,13 +57,15 @@ public class BountyCommand {
         KitPvPProfile profile = KitPvPProfile.getByUuid(sender.getUniqueId());
 
         if (amount > profile.getCoins()) {
-            sender.sendMessage(ChatColor.RED + "You don't have enough coins to do this!");
+            sender.sendMessage(ChatColor.RED + "You don't have enough gold to do this!");
             return;
         }
 
+        profile.setCoins(profile.getCoins() - amount);
         targetProfile.setBounty(targetProfile.getBounty() + amount);
         targetProfile.save();
-//        sender.sendMessage(CC.translate("&eYou have set a bounty of &6" + amount + " &ecoins on " + profile.getBestDisplayRank().getGameColor() + UUIDUtils.name(targetUUID) + "&e."));
+        sender.sendMessage(CC.YELLOW + ("You have set a bounty of " + CC.D_GREEN + "$" + CC.GREEN + amount + CC.YELLOW + " gold on " + UUIDUtils.name(targetUUID) + CC.YELLOW + "."));
+        Bukkit.broadcastMessage(profile.getName() + CC.YELLOW + " has placed a bounty worth " + CC.D_GREEN + "$" + CC.GREEN + amount + CC.YELLOW + " on " + targetProfile.getName() + CC.YELLOW + ".");
     }
 
     @Command(names = {"bounty check", "bounty info"}, permission = "")
@@ -67,7 +73,7 @@ public class BountyCommand {
         UUID targetUUID = UUIDUtils.uuid(name);
         KitPvPProfile targetProfile = KitPvPProfile.getByUuid(Bukkit.getOfflinePlayer(name).getUniqueId());
 
-        if (targetProfile.getName() == null) {
+        if (targetProfile.getName() == null || targetUUID == null) {
             sender.sendMessage(ChatColor.RED + "That player does not exist!");
             return;
         }
@@ -76,7 +82,7 @@ public class BountyCommand {
             sender.sendMessage(ChatColor.RED + "That player does not have a bounty!");
         }
 
-//        Profile targetStarkProfile = Bridge.getInstance().getProfileHandler().getProfile(targetUUID).orElse(null);
-//        sender.sendMessage(CC.translate((targetStarkProfile != null ? targetStarkProfile.getBestDisplayRank().getGameColor() : "") + UUIDUtils.name(targetUUID) + " &ehas a bounty of &d" + targetProfile.getBounty() + "&e."));
+        PlayerData data = PlayerData.getByUuid(targetUUID);
+            sender.sendMessage(((data != null ? data.getDisplayRank().getColor() : "") + UUIDUtils.name(targetUUID) + CC.YELLOW + " has a bounty of " + CC.LIGHT_PURPLE + targetProfile.getBounty() + CC.YELLOW + "."));
     }
 }

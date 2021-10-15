@@ -61,7 +61,7 @@ public class Mario extends Kit {
     @Override
     public void onSelect(Player player) {
         fireballUses.remove(player.getUniqueId());
-        fireballUses.put(player.getUniqueId(), 3);
+        fireballUses.put(player.getUniqueId(), 5);
     }
 
     @Override
@@ -91,7 +91,7 @@ public class Mario extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.DIAMOND_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
+                ItemBuilder.of(Material.DIAMOND_SWORD).build(),
                 ItemBuilder.of(Material.FIREBALL).name(ChatColor.RED + "Fireball" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.RED + "Shoot fireballs to cause damage to enemy players").addToLore(ChatColor.GRAY + "or boost yourself.").amount(3).build());
     }
 

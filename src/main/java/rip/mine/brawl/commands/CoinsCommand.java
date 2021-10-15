@@ -16,7 +16,7 @@ import org.bukkit.entity.Player;
  */
 public class CoinsCommand {
 
-    @Command(names = {"coins", "Balance", "Econ", "Bal", "$"}, permission = "")
+    @Command(names = {"coins", "Balance", "Econ", "Bal", "$", "gold"}, permission = "")
     public static void coinsCommand(Player sender) {
         KitPvPProfile profile = KitPvPProfile.getByUuid(sender.getUniqueId());
 

@@ -73,7 +73,7 @@ public class BountiesMenu extends PaginatedMenu {
                                 .name(name)
                                 .data((short) 3)
                                 .setLore(Arrays.asList(" ",
-                                        " &6▪ &eWorth: &f" + NumberUtil.decimalFormat.format(amount) + " &6coins",
+                                        " &6▪ &eWorth: &f" + NumberUtil.decimalFormat.format(amount) + " &6gold",
                                         " &6▪ &eBounty Rank: &b" + MongoUtils.getFormattedRanking(uuid.toString(), "bounty"),
                                         "",
                                         CC_SOUP.translate("&eStatus: ") + CC_SOUP.translate(Bukkit.getPlayer(uuid).isOnline() ? "&a&lONLINE" : "&c&lOFFLINE")

@@ -60,8 +60,7 @@ public class DeathListener implements Listener {
 
         kitPvPProfile.changeKitStats(KitStats::addDeath);
 
-        System.out.println("Player's EXP, level and dropped is set to 0 now, ");
-        System.out.println("Added death kit to " + kitPvPProfile);
+
 
         // Once death, you should have no kits & playerstate should be set to spawn.
         e.setDeathMessage(null);
@@ -131,23 +130,23 @@ public class DeathListener implements Listener {
                         .orElse(null);
 
                 //todo: Re-add this, removed so i can test the killing and lagging shit.
-//                if (deathData != null) {
-//                    if (++deathData.count >= 3) {
-//                        if (System.currentTimeMillis() < deathData.lastDeath) {
-//                            killer.sendMessage(CC_SOUP.translate("&c&lWarning! &eYou have killed &4" + player.getName() + " &e" + deathData.count + " times in a row. No statistics were changed."));
-//
-//                            System.out.println("Skipped kill! player:" + player.getName()
-//                                    + ", killer:" + killer.getName()
-//                                    + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
-//                            return;
-//                        }
-//
-//                        deathData.count = 1;
-//                        deathData.lastDeath = System.currentTimeMillis() + DeathData.TIME;
-//                    }
-//                } else {
-//                    deathDatas.add(new DeathData(player.getUniqueId()));
-//                }
+                if (deathData != null) {
+                    if (++deathData.count >= 3) {
+                        if (System.currentTimeMillis() < deathData.lastDeath) {
+                            killer.sendMessage(CC_SOUP.translate("&c&lWarning! &eYou have killed &4" + player.getName() + " &e" + deathData.count + " times in a row. No statistics were changed."));
+
+                            System.out.println("Skipped kill! player:" + player.getName()
+                                    + ", killer:" + killer.getName()
+                                    + ", time:" + DurationFormatUtils.formatDurationWords(deathData.lastDeath - System.currentTimeMillis(), true, true));
+                            return;
+                        }
+
+                        deathData.count = 1;
+                        deathData.lastDeath = System.currentTimeMillis() + DeathData.TIME;
+                    }
+                } else {
+                    deathDatas.add(new DeathData(player.getUniqueId()));
+                }
 
                 /*
                     This logic is used to prevent players in the same clan to boost their stats, since we allow friendly fire. - C0an.
@@ -260,8 +259,8 @@ public class DeathListener implements Listener {
                         case 35:
 
 
-                            killer.sendMessage(CC_SOUP.translate("&eYou have received &aSlime &efor a streak of 30!"));
-                            Bukkit.broadcastMessage(CC_SOUP.translate(PREFIX + "&ehas gotten a killstreak of &d30 &eand received &aSlime&e."));
+                            killer.sendMessage(CC_SOUP.translate("&eYou have received &aSlime &efor a streak of 35!"));
+                            Bukkit.broadcastMessage(CC_SOUP.translate(PREFIX + "&ehas gotten a killstreak of &d35 &eand received &aSlime&e."));
                             break;
                         case 40:
                             killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 250);

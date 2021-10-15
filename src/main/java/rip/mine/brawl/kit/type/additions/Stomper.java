@@ -15,6 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -37,7 +38,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 //disabled cause of double stomp
-/*public class Stomper extends Kit {
+public class Stomper extends Kit {
 
     private final List<UUID> usedStomper = Lists.newArrayList();
     private final List<UUID> usedShift = Lists.newArrayList();
@@ -72,6 +73,15 @@ import java.util.concurrent.TimeUnit;
                 "yourself down, dealing massive damage",
                 "to whoever is on the ground below",
                 "you.");
+    }
+
+    @EventHandler
+    public void onWater(PlayerMoveEvent event) {
+        Player player = event.getPlayer();
+
+        if (event.getTo().getBlock().isLiquid() && this.hasEquipped(player)) {
+            this.usedStomper.remove(player.getUniqueId());
+        }
     }
 
     @EventHandler
@@ -162,7 +172,7 @@ import java.util.concurrent.TimeUnit;
             if (RegionUtil.inSpawn(player))
                 return; // Prevents players getting a cooldown in Spawn monkaS
 
-            if (player.getLocation().getBlockY() >= 120) {
+            if (player.getLocation().getBlockY() >= 169) {
                 player.sendMessage(ChatColor.RED + "Stomper is blocked at this y level.");
                 return;
             }
@@ -196,4 +206,4 @@ import java.util.concurrent.TimeUnit;
     }
 
 
-}*/
+}

@@ -11,6 +11,8 @@ import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.vehicle.VehicleExitEvent;
 import org.bukkit.inventory.ItemStack;
+import rip.mine.pivot.PivotConstants;
+import rip.mine.pivot.util.CC;
 
 
 /**
@@ -47,22 +49,29 @@ public class PreventionListener implements Listener {
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event) {
-        if (!event.getPlayer().isOp() || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+        Player player = event.getPlayer();
+
+        if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             event.setCancelled(true);
+            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't break that block here.");
         }
     }
 
     @EventHandler
     public void onBlockPlace(BlockPlaceEvent event) {
-        if (!event.getPlayer().isOp() || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+        Player player = event.getPlayer();
+
+        if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             event.setCancelled(true);
+//            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't use that here");
+            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't place that block here.");
         }
     }
 
-//    @EventHandler
-//    public void onBlockBurn(BlockBurnEvent event) {
-//        event.setCancelled(true);
-//    }
+    @EventHandler
+    public void onBlockBurn(BlockBurnEvent event) {
+        event.setCancelled(true);
+    }
 
     @EventHandler
     public void onEntityDamageByEntity(EntityDamageByEntityEvent event) {

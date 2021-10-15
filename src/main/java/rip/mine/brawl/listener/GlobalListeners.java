@@ -15,6 +15,7 @@ import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.player.punishment.Punishment;
 import rip.mine.pivot.player.punishment.PunishmentType;
 import rip.mine.pivot.rank.Rank;
+import rip.mine.pivot.util.CC;
 
 /**
  * Created by Chris
@@ -84,7 +85,7 @@ public class GlobalListeners implements Listener {
 
         if (RegionUtil.inSpawn(shooter.getLocation())) {
             shooter.updateInventory();
-            shooter.sendMessage(ChatColor.RED + "You cannot launch debuffs from inside spawn!");
+            shooter.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't use that here");
             event.setCancelled(true);
         }
     }

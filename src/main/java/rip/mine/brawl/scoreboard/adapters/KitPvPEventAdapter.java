@@ -9,8 +9,7 @@ import java.util.function.BiConsumer;
 /**
  * Created by ScoreBoardAPI devscoreboardapi@gmail.com on 10/16/2020.
  */
-public class
-KitPvPEventAdapter implements BiConsumer<Player, LinkedList<String>> {
+public class KitPvPEventAdapter implements BiConsumer<Player, LinkedList<String>> {
 
     @Override
     public void accept(Player player, LinkedList<String> scores) {

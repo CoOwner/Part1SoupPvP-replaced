@@ -139,7 +139,7 @@ public class SettingsMenu extends Menu {
                 lore.add(CC_SOUP.translate("&7 " + (kitPvPProfile.isDeathMessages() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&a " : "") + "Visible"));
                 lore.add(CC_SOUP.translate("&7 " + (!kitPvPProfile.isDeathMessages() ? CC_SOUP.getUNICODE_ARROW_RIGHT() + "&c " : "") + "Not Visible"));
                 lore.add("");
-                lore.add(CC_SOUP.translate("&c&lNOTE: &eThis setting includes the &lreputation &edeath messages."));
+//                lore.add(CC_SOUP.translate("&c&lNOTE: &eThis setting includes the &lrating &edeath messages."));
                 return lore;
             }
 

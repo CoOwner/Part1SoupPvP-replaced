@@ -54,9 +54,6 @@ public class Tamer extends Kit {
         return Material.DIAMOND_BARDING;
     }
 
-//    public byte getIconData() {
-//        return (byte) NUMBER_HERE;
-//    }
 
     @Override
     public List<String> getDescription() {
@@ -116,10 +113,10 @@ public class Tamer extends Kit {
         ItemStack item = event.getItem();
 
         if (this.hasEquipped(player) && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null) {
-            if (RegionUtil.inSpawn(player)) {
-                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
-                return;
-            }
+//            if (RegionUtil.inSpawn(player)) {
+//                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+//                return;
+//            }
 
             if(item.getType() == Material.MONSTER_EGG && event.getAction() == Action.RIGHT_CLICK_BLOCK) {
                 event.setCancelled(true);

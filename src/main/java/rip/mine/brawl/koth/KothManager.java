@@ -19,7 +19,7 @@ public class KothManager {
         this.runningKoths = new ArrayList<Koth>();
     }
 
-    public Koth getKoth(final String name) {
+    public Koth getKoth(String name) {
         for (final Koth koth : this.koths) {
             if (koth.getName().equalsIgnoreCase("name")) {
                 return koth;

@@ -46,8 +46,8 @@ public class TabProvider implements LayoutProvider {
             layout.set(0, 4, "&6&lYour Stats");
             layout.set(0, 5, "&bKills: &f" + dc.format(profile.getKills()));
             layout.set(0, 6, "&cDeaths: &f" + dc.format(profile.getDeaths()));
-            layout.set(0, 7, "&eCoins: &f" + dc.format(profile.getCoins()));
-            layout.set(0, 8, "&2Reputation: &f" + dc.format(profile.getElo()));
+            layout.set(0, 7, "&6Gold: &f" + dc.format(profile.getCoins()));
+            layout.set(0, 8, "&2Rating: &f" + dc.format(profile.getElo()));
 
             /* Middle Column */
             /*

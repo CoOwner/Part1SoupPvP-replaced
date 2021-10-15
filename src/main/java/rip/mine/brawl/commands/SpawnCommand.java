@@ -24,8 +24,8 @@ public class SpawnCommand {
     public static void spawn(Player sender) {
 
         if (sender.getGameMode() == GameMode.CREATIVE && sender.hasPermission("spawn.admin")) {
-            sender.sendMessage(CC_SOUP.translate("&eWarped to &dspawn&e."));
-            sender.sendMessage(CC_SOUP.translate("&eClear your kit by using &d/clearkit&e."));
+//            sender.sendMessage(CC_SOUP.translate("&eWarped to &dspawn&e."));
+//            sender.sendMessage(CC_SOUP.translate("&eClear your active kit by using &d/clearkit&e."));
             sender.teleport(Bukkit.getWorld("world").getSpawnLocation());
             Timer.timerPlayersMap.remove(sender.getUniqueId());
         } else {
@@ -47,7 +47,8 @@ public class SpawnCommand {
             }
 
             PlayerTimer.addCooldown("spawn", sender, 5);
-            sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eDo not move or take damage."));
+//            sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eDo not move or take damage."));
+            sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eStay still and do not take damage."));
             LunarClientAPI.getInstance().sendCooldown(sender, new LCCooldown("spawn", PlayerTimer.getCooldownForPlayerInt("spawn", sender), TimeUnit.SECONDS, Material.WOOD_DOOR));
         }
 

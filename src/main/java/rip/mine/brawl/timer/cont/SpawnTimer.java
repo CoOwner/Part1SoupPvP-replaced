@@ -48,7 +48,9 @@ public class SpawnTimer implements Listener {
             public void run() {
                 for (Player online : Bukkit.getOnlinePlayers()) {
                     if (PlayerTimer.isOnCooldown("spawn", online) && PlayerTimer.getCooldownForPlayerInt("spawn", online) <= 0) {
-                        online.sendMessage(CC_SOUP.translate("&fEntering &aSpawn"));
+//                        online.sendMessage(CC_SOUP.translate("&fEntering &aSpawn"));
+                        online.sendMessage(CC_SOUP.translate("&eWarped to &dspawn&e."));
+                        online.sendMessage(CC_SOUP.translate("&eClear your active kit by using &d/clearkit&e."));
                         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(online.getUniqueId());
                         kitPvPProfile.setPlayerState(PlayerState.SPAWN);
                         online.teleport(Bukkit.getWorld("world").getSpawnLocation());

@@ -46,11 +46,13 @@ public class RegionListener implements Listener {
                     return;
                 }
 
-                player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.GREEN + "The Safezone");
+//                player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.GREEN + "The Safezone");
+                player.sendMessage((ChatColor.YELLOW + "Leaving:" + ChatColor.DARK_RED + " The Warzone" + ChatColor.YELLOW + ',' + ChatColor.YELLOW + " Entering: " + ChatColor.DARK_GREEN + "Safezone"));
                 player.setMetadata("JumpDamage", new FixedMetadataValue(Brawl.getInstance(), null));
                 kitPvPProfile.setPlayerState(PlayerState.SPAWN);
             } else if (RegionUtil.inSpawn(e.getFrom()) && !RegionUtil.inSpawn(e.getTo())) {
-                player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.DARK_RED + "The Warzone");
+//                player.sendMessage(ChatColor.GOLD + "Entering: " + ChatColor.DARK_RED + "The Warzone");
+                player.sendMessage(ChatColor.YELLOW + "Leaving:" + ChatColor.DARK_GREEN + " Safezone" + ChatColor.YELLOW + ',' + ChatColor.YELLOW + " Entering: " + ChatColor.DARK_RED + "The Warzone");
                 kitPvPProfile.setPlayerState(PlayerState.FIGHTING);
 
 

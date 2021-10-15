@@ -2,6 +2,8 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import rip.mine.brawl.profile.KitPvPProfile;
@@ -63,7 +65,7 @@ public class Avatar extends Kit {
     @Override
     public PotionEffect[] getPotionEffects() {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 0)};
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.WATER_BREATHING, Integer.MAX_VALUE, 2), new PotionEffect(PotionEffectType.FIRE_RESISTANCE, Integer.MAX_VALUE, 0)};
     }
 
     @Override
@@ -78,10 +80,11 @@ public class Avatar extends Kit {
 
     @Override
     public Armor getArmor() {
-        return Armor.of(ItemBuilder.of(Material.DIAMOND_HELMET).build(),
-                ItemBuilder.of(Material.IRON_CHESTPLATE).build(),
-                ItemBuilder.of(Material.CHAINMAIL_LEGGINGS).build(),
-                ItemBuilder.of(Material.DIAMOND_BOOTS).build());
+        return Armor.of(
+                ItemBuilder.of(Material.LEATHER_HELMET).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLUE).build(),
+                ItemBuilder.of(Material.LEATHER_CHESTPLATE).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLUE).build(),
+                ItemBuilder.of(Material.LEATHER_LEGGINGS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLUE).build(),
+                ItemBuilder.of(Material.LEATHER_BOOTS).enchant(Enchantment.PROTECTION_ENVIRONMENTAL, 2).enchant(Enchantment.DURABILITY, 20).color(Color.BLUE).build());
     }
 
 
@@ -155,6 +158,19 @@ public class Avatar extends Kit {
     }
 
     @EventHandler
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        Player killer = event.getEntity().getKiller();
+
+        if(killer != null && this.hasEquipped(killer)) {
+            for(ItemStack item : killer.getInventory().getArmorContents()) {
+                if(item != null) {
+                    item.setDurability((short) (Math.min(item.getType().getMaxDurability(), item.getDurability() - 15)));
+                }
+            }
+        }
+    }
+
+    @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
@@ -201,7 +217,7 @@ public class Avatar extends Kit {
                                 cancel();
 
                                 Player found = (Player) entity;
-                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 100, 4));
+                                found.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 60, 4));
 
                                 Location location = found.getLocation();
                                 ArrayList<BlockState> blockList = new ArrayList<>();

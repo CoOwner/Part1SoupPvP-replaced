@@ -104,7 +104,7 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
     private void removeDogs(Player player) {
         MushroomCow cow = this.cows.remove(player.getUniqueId());
 
-        if(cow.isValid()) {
+        if(cow != null && cow.isValid()) {
             cow.remove();
         }
     }

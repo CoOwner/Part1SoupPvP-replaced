@@ -155,7 +155,10 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
 
     private void removeDogs(Player player) {
         List<Wolf> wolfs = this.wolfs.remove(player.getUniqueId());
-        wolfs.stream().filter(Wolf::isValid).forEach(Wolf::remove);
+
+        if(wolfs != null) {
+            wolfs.stream().filter(Wolf::isValid).forEach(Wolf::remove);
+        }
     }
 
     @Override

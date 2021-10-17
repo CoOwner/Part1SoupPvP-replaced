@@ -122,6 +122,7 @@ public class DeathListener implements Listener {
 
                 this.killDatas.putIfAbsent(killer.getUniqueId(), Lists.newArrayList());
 
+                /*
                 List<DeathData> deathDatas = this.killDatas.get(killer.getUniqueId());
 
                 DeathData deathData = deathDatas.stream()
@@ -147,6 +148,7 @@ public class DeathListener implements Listener {
                 } else {
                     deathDatas.add(new DeathData(player.getUniqueId()));
                 }
+                 */
 
                 /*
                     This logic is used to prevent players in the same clan to boost their stats, since we allow friendly fire. - C0an.
@@ -226,7 +228,7 @@ public class DeathListener implements Listener {
                     KillStreak killStreak = Brawl.getInstance().getKillStreakManager().getKillStreak(killerKitPvPProfile.getKillStreak());
 
                     if(killStreak != null) {
-                        killStreak.onActivate(player);
+                        killStreak.onActivate(killer);
 
                         killer.sendMessage(CC_SOUP.translate("&eYou have received &7" + killStreak.getDisplayMessage() + " &efor a streak of " + killStreak.getStreak() + "!"));
                         Bukkit.broadcastMessage(CC_SOUP.translate(PREFIX + "&ehas gotten a killstreak of &d" + killStreak.getStreak() + " &eand received &7" + killStreak.getDisplayMessage() + "&e."));

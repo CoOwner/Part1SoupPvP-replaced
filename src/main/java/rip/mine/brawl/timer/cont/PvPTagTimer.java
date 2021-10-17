@@ -92,7 +92,7 @@ public class PvPTagTimer implements Listener {
             LunarClientAPI.getInstance().clearCooldown(e.getEntity(), new LCCooldown("pvpTag", 0L, TimeUnit.MICROSECONDS, Material.DIAMOND_SWORD));
             KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(e.getEntity().getUniqueId());
             kitPvPProfile.setKillStreak(0);
-            kitPvPProfile.setCurrentKit(null);
+            //kitPvPProfile.setCurrentKit(null);
         }
     }
 

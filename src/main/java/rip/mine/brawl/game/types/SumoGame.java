@@ -4,6 +4,8 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.game.Game;
 import rip.mine.brawl.game.GameHandler;
 import rip.mine.brawl.game.events.GameStartEvent;
+import rip.mine.brawl.game.map.GameMap;
+import rip.mine.brawl.game.map.GameMapHandler;
 import rip.mine.brawl.game.states.GamePlayerState;
 import rip.mine.brawl.game.states.GameState;
 import rip.mine.brawl.region.Region;
@@ -213,10 +215,15 @@ public class SumoGame extends Game
             entry.getKey().showPlayer(this.player2);
             entry.getKey().playSound(entry.getKey().getLocation(), Sound.NOTE_PIANO, 1.0f, 20.0f);
         }
-        Location loc1 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getFirstTeamLocation();
-        Location loc2 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getSecondTeamLocation();
-        this.player1.teleport(loc1);
-        this.player2.teleport(loc2);
+
+        GameMapHandler gm = Brawl.getInstance().getGameHandler().getMapHandler();
+        GameMap map = gm.getGameMap(this.getName().toUpperCase());
+
+        Location loc1 = map.getLocations().get(0);
+        Location loc2 = map.getLocations().get(1);
+
+        this.player1.teleport(loc1 == null ? this.getLocation() : loc1);
+        this.player2.teleport(loc2 == null ? this.getLocation() : loc2);
         this.broadcast(GameHandler.getPrefix() + ChatColor.YELLOW + this.player1.getDisplayName() + ChatColor.YELLOW + " vs " +  this.player2.getDisplayName());
     }
     

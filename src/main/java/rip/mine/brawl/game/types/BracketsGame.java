@@ -4,6 +4,8 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.game.Game;
 import rip.mine.brawl.game.GameHandler;
 import rip.mine.brawl.game.events.GameStartEvent;
+import rip.mine.brawl.game.map.GameMap;
+import rip.mine.brawl.game.map.GameMapHandler;
 import rip.mine.brawl.game.states.GamePlayerState;
 import rip.mine.brawl.game.states.GameState;
 import rip.mine.brawl.kit.Kit;
@@ -199,10 +201,21 @@ public class BracketsGame extends Game {
             entry.getKey().showPlayer(this.player2);
             entry.getKey().playSound(entry.getKey().getLocation(), Sound.NOTE_PIANO, 1.0f, 20.0f);
         }
-        final Location loc1 = Brawl.getInstance().getArenaHandler().getArena("Brackets").getFirstTeamLocation();
-        final Location loc2 = Brawl.getInstance().getArenaHandler().getArena("Brackets").getSecondTeamLocation();
-        this.player1.teleport(loc1);
-        this.player2.teleport(loc2);
+
+        GameMapHandler gm = Brawl.getInstance().getGameHandler().getMapHandler();
+        GameMap map = gm.getGameMap(this.getName().toUpperCase());
+
+        Location loc1 = map.getLocations().get(0);
+        Location loc2 = map.getLocations().get(1);
+
+        this.player1.teleport(loc1 == null ? this.getLocation() : loc1);
+        this.player2.teleport(loc2 == null ? this.getLocation() : loc2);
+
+        //final Location loc1 = Brawl.getInstance().getArenaHandler().getArena("Brackets").getFirstTeamLocation();
+        //final Location loc2 = Brawl.getInstance().getArenaHandler().getArena("Brackets").getSecondTeamLocation();
+        //this.player1.teleport(loc1);
+        //this.player2.teleport(loc2);
+
         kitType.applyKit(player1);
         kitType.applyKit(player2);
         for (final Map.Entry<Player, GamePlayerState> entry2 : this.getPlayers().entrySet()) {

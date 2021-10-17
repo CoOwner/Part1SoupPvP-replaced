@@ -5,9 +5,12 @@ import lombok.Getter;
 import lombok.Setter;
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.npc.NPC;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.leaderboards.LeaderboardType;
+import rip.mine.spartan.nametag.FrozenNametagHandler;
 import rip.mine.spartan.util.UUIDUtils;
 
 import java.util.ArrayList;
@@ -70,6 +73,10 @@ public class NPCHandler {
             }
             case HIGHEST_KILLSTREAK: this.firstStreak = uuid;
             case ELO: this.firstElo = uuid;
+        }
+
+        for(Player player : Bukkit.getOnlinePlayers()) {
+            FrozenNametagHandler.reloadPlayer(player);
         }
     }
 }

@@ -2,6 +2,7 @@ package rip.mine.brawl.scoreboard;
 
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import rip.mine.brawl.Brawl;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.util.CC_SOUP;
@@ -51,7 +52,7 @@ public class KitPvPMultiPlexingScoreGetter implements ScoreGetter {
             if (!scores.isEmpty()) {
                 scores.addFirst(ChatColor.RED + CC_SOUP.getSB_BAR());
                 scores.add("");
-                scores.add("&7&omine.rip");
+                scores.add("&7&o" + Brawl.getInstance().getScoreboardAnimation().getMediaShow());
                 scores.add(ChatColor.LIGHT_PURPLE + CC_SOUP.getSB_BAR());
             }
         }

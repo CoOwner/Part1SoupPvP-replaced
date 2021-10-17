@@ -5,6 +5,8 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.game.Game;
 import rip.mine.brawl.game.GameHandler;
 import rip.mine.brawl.game.events.GameStartEvent;
+import rip.mine.brawl.game.map.GameMap;
+import rip.mine.brawl.game.map.GameMapHandler;
 import rip.mine.brawl.game.states.GamePlayerState;
 import rip.mine.brawl.game.states.GameState;
 import rip.mine.brawl.game.team.GameTeam;
@@ -264,8 +266,15 @@ public class SumoDuoGame extends Game {
                 }
             }
         }
-        final Location loc1 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getFirstTeamLocation();
-        final Location loc2 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getSecondTeamLocation();
+
+        GameMapHandler gm = Brawl.getInstance().getGameHandler().getMapHandler();
+        GameMap map = gm.getGameMap(this.getName().toUpperCase());
+
+        Location loc1 = map.getLocations().get(0);
+        Location loc2 = map.getLocations().get(1);
+
+        //final Location loc1 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getFirstTeamLocation();
+        //final Location loc2 = Brawl.getInstance().getArenaHandler().getArena("Sumo").getSecondTeamLocation();
         for (final Player p1 : this.team1.getPlayers().keySet()) {
             if (this.team1.getPlayers().get(p1) == GamePlayerState.LEFT) {
                 continue;
@@ -278,8 +287,12 @@ public class SumoDuoGame extends Game {
             }
             this.team2.getPlayers().put(p1, GamePlayerState.ALIVE);
         }
-        this.team1.teleport(loc1);
-        this.team2.teleport(loc2);
+
+        this.team1.teleport(loc1 == null ? this.getLocation() : loc1);
+        this.team2.teleport(loc2 == null ? this.getLocation() : loc2);
+
+        //this.team1.teleport(loc1);
+        //this.team2.teleport(loc2);
         this.broadcast(String.valueOf(GameHandler.getPrefix()) + ChatColor.LIGHT_PURPLE + this.team1.formatTeam() + ChatColor.YELLOW + " vs " + ChatColor.LIGHT_PURPLE + this.team2.formatTeam());
     }
     

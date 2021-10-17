@@ -34,7 +34,7 @@ public class ElevatorSignListener implements Listener {
                 double xdif = Math.abs(e.getPlayer().getLocation().getX() - block.getLocation().getX());
                 String lineOne = sign.getLine(1);
                 String lineTwo = sign.getLine(2);
-                if (ChatColor.stripColor(lineOne).equalsIgnoreCase("Elevator")) {
+                if (ChatColor.stripColor(lineOne).equalsIgnoreCase("[Elevator]")) {
                     if (zdif < 3.0D && xdif < 3.0D) {
                         if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Up")) {
                             e.getPlayer().teleport(this.teleportSpotUp(block.getLocation(), block.getLocation().getBlockY(), 254));

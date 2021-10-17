@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
  * Created by ScoreBoardAPI devscoreboardapi@gmail.com on 10/16/2020.
  */
 public final class TimeUtils {
+
     private static final String HOUR_FORMAT = "%02d:%02d:%02d";
     private static final String MINUTE_FORMAT = "%02d:%02d";
 

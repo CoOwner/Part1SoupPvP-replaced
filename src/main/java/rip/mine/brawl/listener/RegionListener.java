@@ -60,11 +60,16 @@ public class RegionListener implements Listener {
                 if (player.getGameMode() == GameMode.SURVIVAL) { //jump down & get kit if on survival
                     if (kitPvPProfile.getCurrentKit() == null) {
                         Kit kit;
+
+                        player.sendMessage("previous kit -> " + (kitPvPProfile.getPreviousKit() == null ? "none" : kitPvPProfile.getPreviousKit().getName()));
+
                         if (kitPvPProfile.getPreviousKit() == null) {
                             kit = Brawl.getInstance().getKitHandler().getDefault();
+                            player.sendMessage("using default kit lol");
                         } else {
                             kit = kitPvPProfile.getPreviousKit();
 //                            kit = Brawl.getInstance().getKitHandler().getKitByName(kitPvPProfile.getPreviousKit().getName());
+                            player.sendMessage("using good kit " + kit.getName());
                         }
                         kit.applyKit(player);
                         player.updateInventory();

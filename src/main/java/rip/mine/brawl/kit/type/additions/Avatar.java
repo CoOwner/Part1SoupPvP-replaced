@@ -282,7 +282,7 @@ public class Avatar extends Kit {
             new BukkitRunnable() {
                 @Override
                 public void run() {
-                    if(player.isOnGround()) {
+                    if(!player.isOnline() || player.isOnGround()) {
                         cancel();
                         return;
                     }

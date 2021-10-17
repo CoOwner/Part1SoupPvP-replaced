@@ -12,6 +12,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
+import rip.mine.pivot.commands.impl.staff.inventory.RepairCommand;
 
 /**
  * Created by DaddyDombo daddydombo@gmail.com on 9/23/2020.
@@ -55,21 +56,22 @@ public class RepairSignListener implements Listener {
                             }
 
                             if (helmet != null) {
-                                helmet.setDurability(helmet.getType().getMaxDurability());
+                                helmet.setDurability((short) 0);
                             }
 
                             if (chest != null) {
-                                chest.setDurability(chest.getType().getMaxDurability());
+                                chest.setDurability((short) 0);
                             }
 
                             if (legs != null) {
-                                legs.setDurability(legs.getType().getMaxDurability());
+                                legs.setDurability((short) 0);
                             }
 
                             if (boots != null) {
-                                boots.setDurability(boots.getType().getMaxDurability());
+                                boots.setDurability((short) 0);
                             }
 
+                            e.getPlayer().updateInventory();
                             e.getPlayer().sendMessage(ChatColor.GREEN + "All equipped amour has been repaired.");
 
                         }

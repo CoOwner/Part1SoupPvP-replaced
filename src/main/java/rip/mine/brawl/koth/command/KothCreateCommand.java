@@ -10,14 +10,14 @@ import org.bukkit.entity.Player;
 
 public class KothCreateCommand {
     @Command(names = {"koth create"}, permission = "op")
-    public static void create(Player sender, @Param(name = "name") String name, @Param(name = "capTime") String captimeValue) {
+    public static void create(Player sender, @Param(name = "name") String name, @Param(name = "capTime") int captimeValue) {
         if (Brawl.getInstance().getKothManager().getKoth(name) != null) {
             sender.sendMessage(ChatColor.RED + "A koth with that name already exists!");
             return;
         }
-        long captime = Longs.tryParse(captimeValue);
+
         Koth koth = new Koth(name);
-        koth.setCapTime(captime * 1000L);
+        koth.setCapTime(captimeValue * 1000L);
         sender.sendMessage(ChatColor.GREEN + "Koth created: " + koth.getName() + ". Please complete the koth setup by filling in the following categories:");
         sender.sendMessage(ChatColor.GRAY + " - Region");
         sender.sendMessage(ChatColor.GRAY + " - Capzone Region");

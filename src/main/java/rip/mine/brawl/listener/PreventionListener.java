@@ -1,36 +1,43 @@
 package rip.mine.brawl.listener;
 
-import com.lunarclient.bukkitapi.LunarClientAPI;
-import com.lunarclient.bukkitapi.object.LCCooldown;
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
-import org.bukkit.entity.*;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Horse;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
-import org.bukkit.event.entity.*;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.ExplosionPrimeEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleExitEvent;
 import org.bukkit.inventory.ItemStack;
-import rip.mine.brawl.Brawl;
-import rip.mine.brawl.kit.objects.VortexObject;
-import rip.mine.brawl.kit.timer.Timer;
-import rip.mine.brawl.region.RegionUtil;
-import rip.mine.brawl.util.DurationFormatter;
-import rip.mine.brawl.util.XPBarTimer;
-import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
 
-import java.util.concurrent.TimeUnit;
+import java.util.EnumSet;
 
 
 /**
  * Created by DaddyDombo daddydombo@gmail.com on 9/18/2020.
  */
 public class PreventionListener implements Listener {
+
+    private static final EnumSet<Material> DISALLOWED_MATERIALS = EnumSet.of(
+            Material.WHEAT, Material.SOIL, Material.MELON_SEEDS
+    );
+
+    @EventHandler
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if(event.getAction() == Action.PHYSICAL && DISALLOWED_MATERIALS.contains(event.getClickedBlock().getType())) {
+            event.setCancelled(true);
+        }
+    }
 
     @EventHandler
     public void onVehicleExitEvent(VehicleExitEvent event) {
@@ -81,12 +88,6 @@ public class PreventionListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerInteract(PlayerInteractEvent event) {
-        Action action = event.getAction();
-        Player player = event.getPlayer();
-    }
-
-    @EventHandler
     public void onBlockBurn(BlockBurnEvent event) {
         event.setCancelled(true);
     }
@@ -130,6 +131,10 @@ public class PreventionListener implements Listener {
         }
     }
 
+    @EventHandler
+    public void onBlockForm(BlockFormEvent event) {
+        event.setCancelled(true);
+    }
 
     @EventHandler
     public void onExplosionPrime(ExplosionPrimeEvent event) {

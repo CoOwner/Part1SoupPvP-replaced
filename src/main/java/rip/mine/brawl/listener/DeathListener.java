@@ -16,6 +16,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import rip.mine.brawl.Brawl;
+import rip.mine.brawl.killstreak.KillStreak;
+import rip.mine.brawl.killstreak.KillStreakManager;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.KitStats;
@@ -221,6 +223,16 @@ public class DeathListener implements Listener {
                         killer.sendMessage(CC_SOUP.translate("&a&lNew record! &eYou're on a killstreak of &d" + killerKitPvPProfile.getKillStreak() + "&e!"));
                     }
 
+                    KillStreak killStreak = Brawl.getInstance().getKillStreakManager().getKillStreak(killerKitPvPProfile.getKillStreak());
+
+                    if(killStreak != null) {
+                        killStreak.onActivate(player);
+
+                        killer.sendMessage(CC_SOUP.translate("&eYou have received &7" + killStreak.getDisplayMessage() + " &efor a streak of " + killStreak.getStreak() + "!"));
+                        Bukkit.broadcastMessage(CC_SOUP.translate(PREFIX + "&ehas gotten a killstreak of &d" + killStreak.getStreak() + " &eand received &7" + killStreak.getDisplayMessage() + "&e."));
+                    }
+
+                    /*
                     switch (killerKitPvPProfile.getKillStreak()) { //redo soon
                         case 5:
                             killer.getInventory().setItem(8, ItemBuilder.of(Material.IRON_INGOT).name(ChatColor.GOLD + "Full Repair" + ChatColor.GRAY + " (Right Click)").build());
@@ -281,7 +293,7 @@ public class DeathListener implements Listener {
 //                            killer.sendMessage(CC.translate("&eYou have received &7Wither Bow &efor a streak of 60!"));
 //                            Bukkit.broadcastMessage(CC.translate(PREFIX + "has gotten a killstreak of &d60 &eand received &0Wither Bow&e."));
                             break;
-                    }
+                    }*/
                 }
 
                 //todo: Have a conversation with a bunch of people about "PRO KIT" receiving double the elo (and maybe stealing double the elo from the dead player?)

@@ -114,9 +114,9 @@ public class KitCommand {
 
 
 
-        PlayerUtil.reset(sender);
         sender.getActivePotionEffects().clear();
         kitPvPProfile.setPreviousKit(kitPvPProfile.getCurrentKit());
+        PlayerUtil.reset(sender);
         sender.sendMessage(ChatColor.GREEN + "Your kit has been cleared.");
     }
 }

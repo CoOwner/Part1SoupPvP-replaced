@@ -9,6 +9,7 @@ import rip.mine.brawl.util.NumberUtil;
 import rip.mine.brawl.util.NumbersFormat;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
+import rip.mine.pivot.util.TimeUtil;
 import rip.mine.spartan.util.LinkedList;
 
 import java.text.DecimalFormat;
@@ -46,23 +47,22 @@ public class KitPvPFightingAdapter implements BiConsumer<Player, LinkedList<Stri
             scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aBounty&7: &f" + dc.format(kitPvPProfile.getBounty()));
 
         }
-        if(kitPvPProfile.isTimerOnScoreboard()) {
+        if (kitPvPProfile.isTimerOnScoreboard()) {
             Timer.getActiveTimers(player.getUniqueId()).forEach((ability, timerType) -> {
-                scores.add("&6" + ability + ": &f" + ((int) (timerType.getTime() - System.currentTimeMillis()) / 1000) + "s");
+                scores.add("&6" + ability + ": &f" + TimeUtil.niceTime(timerType.getTime() - System.currentTimeMillis(), true, false));
             });
-        if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
-            scores.add("&3&7&m" + CC_SOUP.getSB_BAR());
-            if (PlayerTimer.isOnCooldown("pvpTag", player)) {
-                scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&c&lCombat: &f" + PlayerTimer.getCooldownForPlayerInt("pvpTag", player) + "s"));
-            }
-            if (PlayerTimer.isOnCooldown("enderpearl", player)) {
-                scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&dEnderpearl: &f" + PlayerTimer.getCooldownForPlayerInt("enderpearl", player) + "s"));
-            }
-            if (PlayerTimer.isOnCooldown("spawn", player)) {
-                scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aSpawn: &f" + PlayerTimer.getCooldownForPlayerInt("spawn", player) + "s");
+            if (PlayerTimer.isOnCooldown("pvpTag", player) || PlayerTimer.isOnCooldown("enderpearl", player) || PlayerTimer.isOnCooldown("spawn", player)) {
+                scores.add("&3&7&m" + CC_SOUP.getSB_BAR());
+                if (PlayerTimer.isOnCooldown("pvpTag", player)) {
+                    scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&c&lCombat: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("pvpTag", player), true, false)));
+                }
+                if (PlayerTimer.isOnCooldown("enderpearl", player)) {
+                    scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + CC_SOUP.translate("&dEnderpearl: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("enderpearl", player), true, false)));
+                }
+                if (PlayerTimer.isOnCooldown("spawn", player)) {
+                    scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&aSpawn: &f" + TimeUtil.niceTime(PlayerTimer.getCooldownForPlayerLong("spawn", player), true, false));
+                }
             }
         }
-        }
-
     }
 }

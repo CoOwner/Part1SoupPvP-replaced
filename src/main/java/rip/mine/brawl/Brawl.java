@@ -5,14 +5,24 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoCredential;
 import com.mongodb.ServerAddress;
 import com.mongodb.client.MongoDatabase;
+import lombok.Getter;
+import org.bukkit.Bukkit;
+import org.bukkit.Difficulty;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Hanging;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.PluginManager;
+import org.bukkit.plugin.java.JavaPlugin;
 import rip.mine.brawl.bounties.BountyManager;
 import rip.mine.brawl.commands.params.WarpParameterType;
 import rip.mine.brawl.database.FlatFileJsonDataHandler;
 import rip.mine.brawl.deathmessage.DeathMessageHandler;
 import rip.mine.brawl.game.Game;
 import rip.mine.brawl.game.GameHandler;
-import rip.mine.brawl.game.arena.ArenaHandler;
 import rip.mine.brawl.game.parameter.GameParameter;
+import rip.mine.brawl.killstreak.KillStreakManager;
 import rip.mine.brawl.kit.KitHandler;
 import rip.mine.brawl.koth.KothManager;
 import rip.mine.brawl.leaderboards.LeaderboardManager;
@@ -25,6 +35,7 @@ import rip.mine.brawl.profile.ProfileManager;
 import rip.mine.brawl.rating.Elo;
 import rip.mine.brawl.region.RegionHandler;
 import rip.mine.brawl.scoreboard.KitPvPScoreboardConfiguration;
+import rip.mine.brawl.scoreboard.ScoreboardAnimation;
 import rip.mine.brawl.shop.npc.ShopNPCHandler;
 import rip.mine.brawl.tab.TabProvider;
 import rip.mine.brawl.timer.TimerManager;
@@ -32,13 +43,6 @@ import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.PlayerUtil;
 import rip.mine.brawl.warps.Warp;
 import rip.mine.brawl.warps.WarpHandler;
-import lombok.Getter;
-import org.bukkit.*;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Hanging;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.PluginManager;
-import org.bukkit.plugin.java.JavaPlugin;
 import rip.mine.spartan.command.FrozenCommandHandler;
 import rip.mine.spartan.nametag.FrozenNametagHandler;
 import rip.mine.spartan.scoreboard.FrozenScoreboardHandler;
@@ -68,9 +72,10 @@ public class Brawl extends JavaPlugin {
     private KitHandler kitHandler;
     private Random random;
     private ShopNPCHandler shopNPCHandler;
-    private ArenaHandler arenaHandler;
     private GameHandler gameHandler;
     private WarpHandler warpHandler;
+    private KillStreakManager killStreakManager;
+    private ScoreboardAnimation scoreboardAnimation;
 
     @Override
     public void onEnable() {
@@ -91,12 +96,18 @@ public class Brawl extends JavaPlugin {
         this.regionHandler = new RegionHandler();
         this.kothManager = new KothManager(this);
         this.kitHandler = new KitHandler();
+        this.killStreakManager = new KillStreakManager(this);
         this.kothManager.loadKoths();
         this.npcHandler = new NPCHandler(this);
-        this.arenaHandler = new ArenaHandler();
         this.gameHandler = new GameHandler();
         this.random = new Random();
         this.warpHandler = new WarpHandler(this);
+
+        System.out.println("Loading!");
+
+        this.scoreboardAnimation = new ScoreboardAnimation(this, 5L);
+
+        System.out.println("Loaded animation!");
 
         Brawl.flatFileJsonDataHandler.loadRegions();
 

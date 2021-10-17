@@ -4,11 +4,13 @@ import org.bukkit.ChatColor;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Sign;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.PlayerUtil;
 
@@ -19,6 +21,10 @@ public class ResetInventoryListener implements Listener {
 
     @EventHandler
     public void onSignRefill(PlayerInteractEvent e) {
+
+        Player player = e.getPlayer();
+
+        KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
         if (e.getClickedBlock() == null) {
             return;
         }
@@ -27,11 +33,14 @@ public class ResetInventoryListener implements Listener {
         if (state instanceof Sign) {
             if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
                 Sign sign = (Sign) state;
-                String lineOne = sign.getLine(1);
-                String lineTwo = sign.getLine(2);
+                String lineOne = sign.getLine(0);
+                String lineTwo = sign.getLine(1);
                 if (ChatColor.stripColor(lineOne).equalsIgnoreCase("Reset Inv")) {
                     if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Click to reset")) {
-                        PlayerUtil.resetItems(e.getPlayer());
+
+                        PlayerUtil.reset(e.getPlayer());
+                        e.getPlayer().getActivePotionEffects().clear();
+                        kitPvPProfile.setPreviousKit(kitPvPProfile.getCurrentKit());
                     }
                 }
                 e.setCancelled(true);

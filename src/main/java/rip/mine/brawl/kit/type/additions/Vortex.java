@@ -2,6 +2,7 @@ package rip.mine.brawl.kit.type.additions;
 
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
+import org.bukkit.metadata.FixedMetadataValue;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.objects.VortexObject;
@@ -68,8 +69,9 @@ public class Vortex extends Kit {
 
     @Override
     public void onSelect(Player player) {
-
+        player.setMetadata("requireLand", new FixedMetadataValue(Brawl.getInstance(), true));
     }
+
 
     @Override
     public Armor getArmor() {
@@ -103,6 +105,13 @@ public class Vortex extends Kit {
                         player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
                         return;
                     }
+
+                    // We have this check in order to prevent people glitching back into Spawn in mid air - C0an.
+                    if (player.hasMetadata("requireLand")) {
+                        player.sendMessage(ChatColor.RED + "You must land on the ground once you leave Spawn to use this!");
+                        return;
+                    }
+
 
                     if (Timer.hasTimer(player, "Singularity")) {
                         player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Singularity"), true) + ChatColor.RED + " before using this again!");

@@ -13,15 +13,15 @@ public class KothManager {
     private final List<Koth> runningKoths;
     public static final String prefix;
 
-    public KothManager(final JavaPlugin main) {
+    public KothManager(JavaPlugin main) {
         this.plugin = main;
         this.koths = new ArrayList<Koth>();
         this.runningKoths = new ArrayList<Koth>();
     }
 
     public Koth getKoth(String name) {
-        for (final Koth koth : this.koths) {
-            if (koth.getName().equalsIgnoreCase("name")) {
+        for (Koth koth : this.koths) {
+            if (koth.getName().equalsIgnoreCase(name)) {
                 return koth;
             }
         }

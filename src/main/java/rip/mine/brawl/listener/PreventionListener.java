@@ -1,5 +1,8 @@
 package rip.mine.brawl.listener;
 
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.LCCooldown;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
@@ -9,10 +12,19 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleExitEvent;
 import org.bukkit.inventory.ItemStack;
+import rip.mine.brawl.Brawl;
+import rip.mine.brawl.kit.objects.VortexObject;
+import rip.mine.brawl.kit.timer.Timer;
+import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.DurationFormatter;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
+
+import java.util.concurrent.TimeUnit;
 
 
 /**
@@ -66,6 +78,12 @@ public class PreventionListener implements Listener {
 //            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't use that here");
             player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't place that block here.");
         }
+    }
+
+    @EventHandler
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        Player player = event.getPlayer();
     }
 
     @EventHandler

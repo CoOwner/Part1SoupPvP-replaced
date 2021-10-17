@@ -121,8 +121,8 @@ public class Runner extends Kit {
             if(item != null && item.getType() == Material.SULPHUR) {
                 event.setCancelled(true);
 
-                if(Timer.hasTimer(player, "Runner")) {
-                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Runner"), true) + ChatColor.RED + " before using this again!");
+                if(Timer.hasTimer(player, "Sprinter")) {
+                    player.sendMessage(ChatColor.RED + "You must wait " + ChatColor.BOLD + DurationFormatter.getRemaining(Timer.getRemaining(player.getUniqueId(), "Sprinter"), true) + ChatColor.RED + " before using this again!");
                     return;
                 }
 
@@ -132,8 +132,8 @@ public class Runner extends Kit {
                 player.sendMessage(ChatColor.BLUE + ChatColor.BOLD.toString() + "DASH!");
 
                 player.playSound(player.getLocation(), Sound.FIREWORK_BLAST, 1F, 1F);
-                Timer.addTimer(player.getUniqueId(), "Runner", TimeUnit.SECONDS.toMillis(15), true);
-                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Runner", 15L, TimeUnit.SECONDS, Material.FIREWORK));
+                Timer.addTimer(player.getUniqueId(), "Sprinter", TimeUnit.SECONDS.toMillis(15), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Sprinter", 15L, TimeUnit.SECONDS, Material.FIREWORK));
                 XPBarTimer.runXpBar(player, 15);
             }
         }

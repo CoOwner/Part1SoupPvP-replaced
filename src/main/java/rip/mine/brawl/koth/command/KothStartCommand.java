@@ -19,12 +19,10 @@ public class KothStartCommand {
             return;
         }
         Brawl.getInstance().getKothManager().getRunningKoths().add(koth);
-        final FancyMessage fancyMessage = null;
-        Bukkit.getOnlinePlayers().forEach(online -> {
-            new FancyMessage(KothManager.prefix + ChatColor.YELLOW + ChatColor.BOLD.toString() + koth.getName().toUpperCase() + ChatColor.WHITE + " is now active!");
-            fancyMessage.tooltip(ChatColor.YELLOW + "Time: " + ChatColor.GRAY +
-                    (koth.getCapTime() - (System.currentTimeMillis() - koth.getStartTime())) / 1000L, ChatColor.YELLOW + "Location: "
-                    + ChatColor.GRAY + "(" + koth.getCapRegion().getUpperCorner().getX() + ", " + koth.getCapRegion().getUpperCorner().getZ() + ")").send(online);
-        });
+        final FancyMessage fancyMessage = new FancyMessage(KothManager.prefix + ChatColor.YELLOW + ChatColor.BOLD.toString() + koth.getName().toUpperCase() + ChatColor.WHITE + " is now active!");
+        fancyMessage.tooltip(ChatColor.YELLOW + "Time: " + ChatColor.GRAY +
+                (koth.getCapTime() - (System.currentTimeMillis() - koth.getStartTime())) / 1000L, ChatColor.YELLOW + "Location: "
+                + ChatColor.GRAY + "(" + koth.getCapRegion().getUpperCorner().getX() + ", " + koth.getCapRegion().getUpperCorner().getZ() + ")");
+        Bukkit.getOnlinePlayers().forEach(fancyMessage::send);
     }
 }

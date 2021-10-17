@@ -28,9 +28,9 @@ public class RepairSignListener implements Listener {
         if (state instanceof Sign) {
             if (e.getAction() == Action.RIGHT_CLICK_BLOCK) {
                 Sign sign = (Sign) state;
-                String lineOne = sign.getLine(1);
-                String lineTwo = sign.getLine(2);
-                String lineThree = sign.getLine(3);
+                String lineOne = sign.getLine(0);
+                String lineTwo = sign.getLine(1);
+                String lineThree = sign.getLine(2);
                 int cost = 500;
                 if (ChatColor.stripColor(lineOne).equalsIgnoreCase("Repair Armour")) {
                     if (ChatColor.stripColor(lineTwo).equalsIgnoreCase("Click to repair")) {
@@ -80,9 +80,11 @@ public class RepairSignListener implements Listener {
         }
     }
 
+
+
     @EventHandler
     public void onSignChange(SignChangeEvent e) {
-        if (e.getLine(1).equalsIgnoreCase("[Repair]")) {
+        if (e.getLine(0).equalsIgnoreCase("[Repair]")) {
             e.setLine(0, CC_SOUP.translate("&6Repair Armour"));
             e.setLine(1, CC_SOUP.translate("Click to repair"));
             e.setLine(2, CC_SOUP.translate("Coins: 500"));

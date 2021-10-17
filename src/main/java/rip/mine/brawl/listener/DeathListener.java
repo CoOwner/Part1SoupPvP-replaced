@@ -87,7 +87,7 @@ public class DeathListener implements Listener {
 
             // You shouldn't have a cooldown for any of your kits once you die. - C0an.
             Timer.timerPlayersMap.remove(player.getUniqueId());
-//            LunarClientAPI.getInstance().clearCooldown(player, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.WATER));
+            LunarClientAPI.getInstance().clearCooldown(player, new LCCooldown("enderpearl", 0L, TimeUnit.MICROSECONDS, Material.WATER));
 
 
             for (ItemStack it : e.getDrops()) {
@@ -98,18 +98,16 @@ public class DeathListener implements Listener {
 
             e.getDrops().clear();
 
-            //todo: check below here, 100% lag is being caused below this.
-
             if (player.getKiller() != null) {
                 Player killer = player.getKiller();
                 PlayerData data_killer = PlayerData.getByUuidWithoutLoad((killer.getUniqueId()));
 
-                if (killer.getAddress().getAddress().getHostName().equals(player.getAddress().getAddress().getHostName())) {
+                if (killer.getAddress().getAddress().getHostAddress().equals(player.getAddress().getAddress().getHostAddress())) {
                     killer.sendMessage(CC_SOUP.translate("&c&lBoosting! &eYour statistics aren't being updated since you've killed a player on the same &6IP address as you&e."));
 
                     System.out.println("Skipped kill! player:" + player.getName()
                             + ", killer:" + killer.getName()
-                            + ", same ip:" + player.getAddress().getAddress().getHostName());
+                            + ", same ip:" + player.getAddress().getAddress().getHostAddress());
 
                     for (Player player2 : Bukkit.getOnlinePlayers()) {
                         if (player2.hasPermission(PivotConstants.STAFF_PERMISSION)) {
@@ -289,7 +287,7 @@ public class DeathListener implements Listener {
                 //todo: Have a conversation with a bunch of people about "PRO KIT" receiving double the elo (and maybe stealing double the elo from the dead player?)
                 int winnerElo = killerKitPvPProfile.getElo();
 
-//                killerKitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(killerKitPvPProfile.getElo(), kitPvPProfile.getElo(), 1.0));
+                killerKitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(killerKitPvPProfile.getElo(), kitPvPProfile.getElo(), 1.0));
 
                 //KILLER MESSAGE
                 killer.sendMessage(CC_SOUP.translate("&a+&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &arating " + "&7(Killed " + player.getDisplayName() + "&7)"));
@@ -301,7 +299,7 @@ public class DeathListener implements Listener {
 
                 //KILLED MESSAGE
                 player.sendMessage(CC_SOUP.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + killerKitPvPProfile.getCurrentKit().getName() + "&c kit."));
-//                kitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(kitPvPProfile.getElo(), killerKitPvPProfile.getElo(), 0.0));
+                kitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(kitPvPProfile.getElo(), killerKitPvPProfile.getElo(), 0.0));
                 player.sendMessage(CC_SOUP.translate("&c-&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &crating " + "&7(Died to " + killer.getDisplayName() + "&7)"));
 
                 Bukkit.getScheduler().runTaskAsynchronously(Brawl.getInstance(), () -> {

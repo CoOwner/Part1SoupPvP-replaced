@@ -63,7 +63,8 @@ public class RegionListener implements Listener {
                         if (kitPvPProfile.getPreviousKit() == null) {
                             kit = Brawl.getInstance().getKitHandler().getDefault();
                         } else {
-                            kit = Brawl.getInstance().getKitHandler().getKitByName(kitPvPProfile.getPreviousKit().getName());
+                            kit = kitPvPProfile.getPreviousKit();
+//                            kit = Brawl.getInstance().getKitHandler().getKitByName(kitPvPProfile.getPreviousKit().getName());
                         }
                         kit.applyKit(player);
                         player.updateInventory();

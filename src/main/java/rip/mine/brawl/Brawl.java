@@ -291,19 +291,17 @@ public class Brawl extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        for (KitPvPProfile kitPvPProfile : KitPvPProfile.getProfiles()) {
-            kitPvPProfile.save();
-        }
-
         this.kothManager.saveKoths();
 
         Brawl.flatFileJsonDataHandler.saveRegions();
 
-        this.kothManager.saveKoths();
-
         instance = null;
         warpHandler.save();
         clearEntities();
+
+        for (KitPvPProfile kitPvPProfile : KitPvPProfile.getProfiles()) {
+            kitPvPProfile.save();
+        }
     }
 
     private void registerManagersAndBasics() {

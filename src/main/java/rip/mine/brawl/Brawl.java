@@ -279,16 +279,16 @@ public class Brawl extends JavaPlugin {
 //        }, 2 * 60 * 20L, 2 * 60 * 20L);
 
         Bukkit.getScheduler().scheduleAsyncRepeatingTask(Brawl.getInstance(), () -> {
-            long start = System.currentTimeMillis();
+            //long start = System.currentTimeMillis();
 
             PlayerUtil.getOnlinePlayers().forEach(player -> {
-                profileManager.getProfile(player.getUniqueId()).save();
+                //profileManager.getProfile(player.getUniqueId()).save();
                 KitPvPProfile.getByPlayer(player).save();
 
             });
 
-            long finish = System.currentTimeMillis() - start;
-            Bukkit.broadcastMessage(CC_SOUP.translate("&e&l[MineRIP] &eSaved &d" + KitPvPProfile.getProfiles().size() + " &estats to Mongo database in &d" + finish + "ms&e."));
+            //long finish = System.currentTimeMillis() - start;
+            //Bukkit.broadcastMessage(CC_SOUP.translate("&e&l[MineRIP] &eSaved &d" + KitPvPProfile.getProfiles().size() + " &estats to database in &d" + finish + "ms&e."));
         }, 20 * 200L, 20 * 200L);
 
         if (getConfig().getBoolean("shop.enabled", false)) {

@@ -170,11 +170,8 @@ public class KitPvPProfile {
         Document document = (Document) collection.find(eq("uuid", uuid.toString())).first();
 
         if (document != null) {
-            Bukkit.broadcastMessage("found document for " + uuid.toString());
-
             if (document.containsKey("recentName")) {
                 this.name = document.getString("recentName");
-                Bukkit.broadcastMessage("found name for the uuid -> " + this.name);
             }
             /* Booleans */
             if (document.containsKey("safeLogout")) {

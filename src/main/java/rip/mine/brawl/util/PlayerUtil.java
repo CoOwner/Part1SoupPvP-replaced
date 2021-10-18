@@ -41,8 +41,8 @@ public class PlayerUtil {
         resetItems(player);
     }
 
-        public static Collection<Player> getOnlinePlayers() {
-            return new ArrayList<>(Bukkit.getServer().getOnlinePlayers());
+        public static Collection<? extends Player> getOnlinePlayers() {
+            return Bukkit.getOnlinePlayers();
         }
 
         public static int getPing(Player player) {

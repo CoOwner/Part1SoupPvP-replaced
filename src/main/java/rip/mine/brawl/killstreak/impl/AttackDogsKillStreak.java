@@ -20,6 +20,8 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
 import rip.mine.pivot.util.CC;
@@ -82,6 +84,8 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
                     Entity entity = player.getWorld().spawnEntity(player.getLocation(), EntityType.WOLF);
                     entity.setMetadata("owner", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId().toString()));
                     entity.setCustomName(CC.BLUE + player.getName() + "'s Dog");
+                    ((Wolf) entity).addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2));
+                    ((Wolf) entity).addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 3));
 
                     if(closest != null) {
                         ((Wolf) entity).setTarget(closest);

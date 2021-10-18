@@ -4,6 +4,7 @@ import rip.mine.brawl.Brawl;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
+import rip.mine.brawl.commands.GameCommand;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,17 +23,22 @@ public class XPBarTimer {
 
             runnables.put(player, new BukkitRunnable() {
 
-                int cd = cooldown - 1;
-                long change = System.currentTimeMillis() + 1000L;
+                final long time = System.currentTimeMillis() + cooldown * 1000L;
 
+                @Override
                 public void run() {
-                    player.setExp((float) (int) Math.round((double) cd / 1000.0D) / cooldown * 1000F);
+                    if(System.currentTimeMillis() > this.time) {
+                        cancel();
 
-                    if (System.currentTimeMillis() > change) {
-                        player.setLevel(cd);
-                        change = System.currentTimeMillis() + 1000L;
-                        cd--;
+                        player.setLevel(0);
+                        player.setExp(0);
+                        return;
                     }
+
+                    long remaining = this.time - System.currentTimeMillis();
+
+                    player.setLevel(Math.round(remaining) / 1000);
+                    player.setExp(remaining / (cooldown * 1000F));
                 }
 
             }.runTaskTimerAsynchronously(Brawl.getInstance(), 1L, 1L));

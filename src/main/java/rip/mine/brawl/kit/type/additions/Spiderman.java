@@ -180,7 +180,6 @@ public class Spiderman extends Kit {
                     public void run() {
                         if (block.isDead() || !block.isValid()) {
                             cancel();
-                            player.sendMessage("dead block rip");
                             return;
                         }
 

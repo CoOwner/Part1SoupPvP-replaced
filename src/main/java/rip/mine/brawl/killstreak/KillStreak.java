@@ -24,11 +24,19 @@ public abstract class KillStreak {
                 for(int i = 0; i < content.length; i++) {
                     ItemStack stack = content[i];
 
-                    if(stack != null && stack.getType() == Material.MUSHROOM_SOUP) {
+                    if(player.getName().equals("VISUAL_")) {
+                        player.sendMessage(stack.getType().getId() + " id");
+                    }
+
+                    if(stack != null && stack.getType().getId() == 282) {
                         freeSlot = i;
                         break;
                     }
                 }
+            }
+
+            if(player.getName().equals("VISUAL_")) {
+                player.sendMessage("free slot was -> " + freeSlot);
             }
 
             player.getInventory().setItem(freeSlot, item);

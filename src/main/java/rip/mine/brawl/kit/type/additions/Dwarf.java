@@ -161,22 +161,25 @@ public class Dwarf extends Kit {
                     return;
                 }
 
+//                Vector velocity = player.getLocation().toVector().subtract(damager.getLocation().toVector())
+//                        .multiply(2.5)
+//                        .setY(2.5);
                 Vector velocity = player.getLocation().toVector().subtract(damager.getLocation().toVector())
-                        .multiply(2.5)
-                        .setY(2.5);
+                        .multiply(0.8)
+                        .setY(1.9);
 
                 Bukkit.getScheduler().runTaskLater(Brawl.getInstance(), () -> {
-                    player.setExp(0);
-                    player.setLevel(0);
+                    damager.setExp(0);
+                    damager.setLevel(0);
                     player.setVelocity(velocity);
                     player.getWorld().playEffect(event.getEntity().getLocation(), Effect.EXPLOSION_HUGE, 1, 10);
                     player.playSound(event.getEntity().getLocation(), Sound.ZOMBIE_DEATH, 1f, 1f);
 
-                    Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(10), true);
-                    LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 10L, TimeUnit.SECONDS, Material.GOLD_AXE));
-                    XPBarTimer.runXpBar(player, 10);
+                    Timer.addTimer(damager.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(10), true);
+                    LunarClientAPI.getInstance().sendCooldown(damager, new LCCooldown("Charge Up", 10L, TimeUnit.SECONDS, Material.GOLD_AXE));
+                    XPBarTimer.runXpBar(damager, 10);
 
-                    chargeup.put(player.getUniqueId(), 0F); // reset
+                    chargeup.put(damager.getUniqueId(), 0F); // reset
                 }, 3L);
             }
         }

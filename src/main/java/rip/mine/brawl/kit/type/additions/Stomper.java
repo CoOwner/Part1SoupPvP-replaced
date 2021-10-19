@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-//disabled cause of double stomp
+
 public class Stomper extends Kit {
 
     private final List<UUID> usedStomper = Lists.newArrayList();
@@ -172,7 +172,7 @@ public class Stomper extends Kit {
             if (RegionUtil.inSpawn(player))
                 return; // Prevents players getting a cooldown in Spawn monkaS
 
-            if (player.getLocation().getBlockY() >= 169) {
+            if (player.getLocation().getBlockY() >= 176) {
                 player.sendMessage(ChatColor.RED + "Stomper is blocked at this y level.");
                 return;
             }

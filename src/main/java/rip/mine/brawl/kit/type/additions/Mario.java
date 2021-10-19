@@ -1,12 +1,16 @@
 package rip.mine.brawl.kit.type.additions;
 
+import com.lunarclient.bukkitapi.LunarClientAPI;
+import com.lunarclient.bukkitapi.object.LCCooldown;
 import org.bukkit.*;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.commands.KitCommand;
 import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.util.XPBarTimer;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -31,6 +35,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class Mario extends Kit {
@@ -61,7 +66,7 @@ public class Mario extends Kit {
     @Override
     public void onSelect(Player player) {
         fireballUses.remove(player.getUniqueId());
-        fireballUses.put(player.getUniqueId(), 5);
+        fireballUses.put(player.getUniqueId(), 3);
     }
 
     @Override
@@ -191,6 +196,9 @@ public class Mario extends Kit {
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
             }
+            Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(2), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 2L, TimeUnit.SECONDS, Material.FIREBALL));
+            XPBarTimer.runXpBar(player, 2);
         }
     }
 

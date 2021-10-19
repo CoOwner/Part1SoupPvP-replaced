@@ -39,7 +39,8 @@ public class Archer extends Kit {
                 "deals scaling damage",
                 "based on distance!",
                 "",
-                "Gain +10 armor durability per kill!");
+                "Gain +10 armor durability per kill!"
+        );
     }
 
     @Override
@@ -54,8 +55,8 @@ public class Archer extends Kit {
     public Items getItems() {
         return new Items(
                 ItemBuilder.of(Material.WOOD_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 10).build(),
-                ItemBuilder.of(Material.BOW).enchant(Enchantment.ARROW_INFINITE, 1).enchant(Enchantment.ARROW_DAMAGE, 3).build(),
-                new ItemStack(Material.ENDER_PEARL, 2),
+                ItemBuilder.of(Material.BOW).enchant(Enchantment.ARROW_INFINITE, 1).enchant(Enchantment.ARROW_DAMAGE, 1).build(),
+                new ItemStack(Material.ENDER_PEARL, 1),
                 new ItemStack(Material.ARROW)
         );
     }
@@ -68,7 +69,8 @@ public class Archer extends Kit {
     @Override
     public PotionEffect[] getPotionEffects() {
         return new PotionEffect[]{
-                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1), new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)};
+                new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 1),
+                new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 0)};
     }
 
     @Override
@@ -123,7 +125,7 @@ public class Archer extends Kit {
                     Location hit = arrow.getLocation();
                     double distance = Math.sqrt(launched.distanceSquared(hit));
 
-                    event.setDamage(event.getDamage() + (distance / 5));
+                    event.setDamage(event.getDamage() + (distance / 7));
                     shooter.sendMessage(ChatColor.WHITE + target.getDisplayName() + ChatColor.YELLOW + " was hit from " + ChatColor.GOLD + Math.round(distance) + " blocks" + ChatColor.YELLOW + "." + ChatColor.GRAY + " (" + ChatColor.WHITE + Math.round(event.getDamage() / 2) + ChatColor.RED + "\u2764" + ChatColor.GRAY + ")");
                 }
             }

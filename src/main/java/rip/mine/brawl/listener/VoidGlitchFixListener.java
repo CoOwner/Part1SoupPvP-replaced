@@ -34,7 +34,7 @@ public class VoidGlitchFixListener implements Listener {
                 return;
             }
 
-            entity.setHealth(0);
+            entity.damage(10000);
         }
     }
 }

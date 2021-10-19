@@ -49,7 +49,7 @@ public class SpawnCommand {
             PlayerTimer.addCooldown("spawn", sender, 5);
 //            sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eDo not move or take damage."));
             sender.sendMessage(CC_SOUP.translate("&eWarping to spawn in &d&l" + PlayerTimer.getCooldownForPlayerInt("spawn", sender) + "&d seconds&e. &eStay still and do not take damage."));
-            LunarClientAPI.getInstance().sendCooldown(sender, new LCCooldown("spawn", PlayerTimer.getCooldownForPlayerInt("spawn", sender), TimeUnit.SECONDS, Material.WOOD_DOOR));
+            LunarClientAPI.getInstance().sendCooldown(sender, new LCCooldown("spawn", 5L, TimeUnit.SECONDS, Material.WOOD_DOOR));
         }
 
         if (PlayerTimer.isOnCooldown("pvpTag", sender) && sender.getGameMode() == GameMode.CREATIVE && sender.hasPermission("spawn.admin")) {

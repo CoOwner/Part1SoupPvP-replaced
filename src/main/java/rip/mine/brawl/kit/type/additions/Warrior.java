@@ -143,7 +143,7 @@ public class Warrior extends Kit {
             lightning.setFireTicks(0);
 
             //end
-            target.damage(2, player);
+            target.damage(3, player);
             target.addPotionEffect(new PotionEffect(PotionEffectType.CONFUSION, 20 * 2, 3));
 
             Location loc = player.getLocation().clone();
@@ -152,8 +152,8 @@ public class Warrior extends Kit {
             Vector vector = loc.getDirection();
 
             Vector velocity = vector/*.subtract(target.getLocation().toVector())*/
-                    .multiply(2.0)
-                    .setY(2.5);
+                    .multiply(0.8)
+                    .setY(1.7);
 
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> target.setVelocity(velocity));
 

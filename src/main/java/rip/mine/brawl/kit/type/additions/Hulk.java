@@ -146,7 +146,7 @@ public class Hulk extends Kit {
 
                     Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> passengerPlayer.setVelocity(player.getEyeLocation().getDirection()
                             .multiply(3.0)
-                            .setY(2.5)));
+                            .setY(1.8)));
                 }
             }
         }

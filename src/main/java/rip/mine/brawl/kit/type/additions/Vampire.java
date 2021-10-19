@@ -130,8 +130,8 @@ public class Vampire extends Kit {
 
             new BukkitRunnable() {
 
-                final long stayTime = System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(2L);
-                final long boostTime = System.currentTimeMillis() + 300L;
+                final long stayTime = System.currentTimeMillis() + TimeUnit.MILLISECONDS.toMillis(1000L);
+                final long boostTime = System.currentTimeMillis() + 50L;
 
                 final Location location = player.getEyeLocation().clone();
 
@@ -165,7 +165,7 @@ public class Vampire extends Kit {
                                             found.setVelocity(bat.getVelocity().clone().add(new Vector(0, 0.07, 0)));
 
                                             if(MinecraftServer.currentTick % 3 == 0) {
-                                                found.damage(7, player);
+                                                found.damage(10, player);
                                             }
                                         });
                             });
@@ -173,9 +173,9 @@ public class Vampire extends Kit {
             }.runTaskTimer(Brawl.getInstance(), 1L, 1L);
 
             player.getLocation().getWorld().playSound(player.getLocation(), Sound.BAT_TAKEOFF, 1F, 1F);
-            Timer.addTimer(player.getUniqueId(), "Bat Blast", TimeUnit.SECONDS.toMillis(35), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 35L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
-            XPBarTimer.runXpBar(player, 35);
+            Timer.addTimer(player.getUniqueId(), "Bat Blast", TimeUnit.SECONDS.toMillis(45), true);
+            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Bat Blast", 45L, TimeUnit.SECONDS, Material.GLOWSTONE_DUST));
+            XPBarTimer.runXpBar(player, 45);
         }
     }
 

@@ -113,10 +113,10 @@ public class Tamer extends Kit {
         ItemStack item = event.getItem();
 
         if (this.hasEquipped(player) && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK) && item != null) {
-//            if (RegionUtil.inSpawn(player)) {
-//                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
-//                return;
-//            }
+            if (RegionUtil.inSpawn(player)) {
+                player.sendMessage(ChatColor.RED + "You cannot do this while in Spawn!");
+                return;
+            }
 
             if(item.getType() == Material.MONSTER_EGG && event.getAction() == Action.RIGHT_CLICK_BLOCK) {
                 event.setCancelled(true);
@@ -161,7 +161,7 @@ public class Tamer extends Kit {
 
                 Location standingLoc = player.getEyeLocation();
                 Item droppedItem = player.getWorld().dropItem(standingLoc, ItemBuilder.of(Material.HAY_BLOCK).name("1").build());
-                Vector vector = player.getEyeLocation().getDirection().multiply(1.20).add(new Vector(0, 0.2, 0));
+                Vector vector = player.getEyeLocation().getDirection().multiply(0.90).add(new Vector(0, 0.2, 0));
 
                 droppedItem.setPickupDelay(Integer.MAX_VALUE);
                 droppedItem.setVelocity(vector);

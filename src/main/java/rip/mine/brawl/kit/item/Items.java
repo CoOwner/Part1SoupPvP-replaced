@@ -12,7 +12,7 @@ public class Items {
         for(int i = 0; i < items.length; i++) {
             ItemStack item = items[i];
 
-            if(item != null && item.getType().name().endsWith("_SWORD")) {
+            if(item != null && item.getType().name().endsWith("_SWORD") || (item != null && item.getType().name().endsWith("_AXE"))) {
                 items[i] = ItemBuilder.copyOf(item)
                         .setUnbreakable(true)
                         .build();

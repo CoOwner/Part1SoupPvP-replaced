@@ -1,6 +1,5 @@
 package rip.mine.brawl.killstreak;
 
-import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -11,6 +10,10 @@ public abstract class KillStreak {
     public abstract String getDisplayMessage();
 
     public abstract int getStreak();
+
+    public void onEnable() {
+
+    }
 
     public void onActivate(Player player) {
         ItemStack item = this.getItem();
@@ -24,19 +27,11 @@ public abstract class KillStreak {
                 for(int i = 0; i < content.length; i++) {
                     ItemStack stack = content[i];
 
-                    if(player.getName().equals("VISUAL_")) {
-                        player.sendMessage(stack.getType().getId() + " id");
-                    }
-
                     if(stack != null && stack.getType().getId() == 282) {
                         freeSlot = i;
                         break;
                     }
                 }
-            }
-
-            if(player.getName().equals("VISUAL_")) {
-                player.sendMessage("free slot was -> " + freeSlot);
             }
 
             player.getInventory().setItem(freeSlot, item);

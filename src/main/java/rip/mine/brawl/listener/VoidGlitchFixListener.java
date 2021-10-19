@@ -19,6 +19,11 @@ public class VoidGlitchFixListener implements Listener {
     @EventHandler
     public void onMove(PlayerMoveEvent e) {
         Player entity = e.getPlayer();
+
+        if(entity.isDead()) {
+            return;
+        }
+
 //        if (e.getTo().getBlockY() < -2) {
         if (e.getTo().getBlockY() < 20) {
             if (entity.getWorld().getEnvironment() == World.Environment.THE_END || entity.getGameMode() == GameMode.CREATIVE || entity.hasMetadata("build")) {

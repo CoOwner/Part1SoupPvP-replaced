@@ -30,10 +30,17 @@ public class KitListener implements Listener {
     @EventHandler
     public void onPlayerInteract(PlayerInteractEvent e) {
         Player player = e.getPlayer();
-        Material mat = player.getItemInHand().getType();
+        ItemStack item = player.getItemInHand();
+        Material mat = item.getType();
         if ((e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK) || mat != Material.MUSHROOM_SOUP) {
             return;
         }
+
+        if(item.hasItemMeta() && item.getItemMeta().hasDisplayName()) {
+            // Disallow eating soups with display names
+            return;
+        }
+
         ItemStack bowl = new ItemStack(Material.BOWL, 1);
         double health = player.getHealth();
 

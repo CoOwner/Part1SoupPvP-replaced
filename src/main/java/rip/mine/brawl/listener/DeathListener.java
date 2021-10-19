@@ -5,7 +5,6 @@ import com.google.common.collect.Maps;
 import com.lunarclient.bukkitapi.LunarClientAPI;
 import com.lunarclient.bukkitapi.object.LCCooldown;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang.time.DurationFormatUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -17,7 +16,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
-import rip.mine.brawl.killstreak.KillStreakManager;
+import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.KitStats;
@@ -32,7 +31,6 @@ import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.player.PlayerData;
 import rip.mine.pivot.util.CC;
 import rip.mine.spartan.Spartan;
-import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.List;
 import java.util.Map;
@@ -62,8 +60,6 @@ public class DeathListener implements Listener {
 
         kitPvPProfile.changeKitStats(KitStats::addDeath);
 
-
-
         // Once death, you should have no kits & playerstate should be set to spawn.
         e.setDeathMessage(null);
         if (kitPvPProfile.getPlayerState() != PlayerState.EVENT) {
@@ -72,6 +68,9 @@ public class DeathListener implements Listener {
             AutoRespawn.autoRespawn(e); // No need since mSpigot got the "autorespawn" option.
 
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> PlayerUtil.reset(player));
+
+            Kit current = kitPvPProfile.getCurrentKit();
+
             kitPvPProfile.setCurrentKit(null);
 
             //Remove timers on player after death.
@@ -102,6 +101,12 @@ public class DeathListener implements Listener {
 
             if (player.getKiller() != null) {
                 Player killer = player.getKiller();
+
+                if(killer.getPassenger() != null && killer.getPassenger().getUniqueId().equals(player.getUniqueId())) {
+                    killer.setPassenger(null);
+                    killer.eject();
+                }
+
                 PlayerData data_killer = PlayerData.getByUuidWithoutLoad((killer.getUniqueId()));
 
                 if (killer.getAddress().getAddress().getHostAddress().equals(player.getAddress().getAddress().getHostAddress())) {
@@ -167,24 +172,26 @@ public class DeathListener implements Listener {
                 KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); // moved here.
 
 
-//                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
-//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
-//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + pro_coins);
-//
-//                    /*
-//                    ProfileData.addCoins(killer, coins);
-//                    ProfileData.addCoins(killer, pro_coins);
-//                     */
-//
-//                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
-//                } else if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
-//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
-//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 35);
-//                    ProfileData.addCoins(killer, coins);
-//                    ProfileData.addCoins(killer, 35); //cancer but aight
-//                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
-//                }
-//
+                if(current != null) {
+                    if (current.getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
+                        killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
+                        killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + pro_coins);
+
+                    /*
+                    ProfileData.addCoins(killer, coins);
+                    ProfileData.addCoins(killer, pro_coins);
+                     */
+
+                        killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+                    } else if (current.getName().equalsIgnoreCase("PRO")) {
+                        killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
+                        killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 35);
+                        ProfileData.addCoins(killer, coins);
+                        ProfileData.addCoins(killer, 35); //cancer but aight
+                        killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+                    }
+                }
+
                 killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
                 killerKitPvPProfile.setKills(killerKitPvPProfile.getKills() + 1);
 
@@ -308,7 +315,10 @@ public class DeathListener implements Listener {
 //                }
 
                 //KILLED MESSAGE
-                player.sendMessage(CC_SOUP.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + killerKitPvPProfile.getCurrentKit().getName() + "&c kit."));
+                if(current != null) {
+                    player.sendMessage(CC_SOUP.translate("&cYou have been killed by " + killer.getDisplayName() + " &c[" + NumbersFormat.HEALTH_FORMAT.format((killer).getHealth()) + "&c❤] using &f" + current.getName() + "&c kit."));
+                }
+
                 kitPvPProfile.setElo(Brawl.getInstance().getElo().getNewRating(kitPvPProfile.getElo(), killerKitPvPProfile.getElo(), 0.0));
                 player.sendMessage(CC_SOUP.translate("&c-&l" + (killerKitPvPProfile.getElo() - winnerElo) + " &crating " + "&7(Died to " + killer.getDisplayName() + "&7)"));
 

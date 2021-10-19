@@ -1,17 +1,16 @@
 package rip.mine.brawl.util;
 
+import org.bukkit.Bukkit;
 import org.bukkit.craftbukkit.v1_8_R3.entity.CraftPlayer;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.metadata.FixedMetadataValue;
+import org.bukkit.potion.PotionEffect;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.timer.Timer;
 import rip.mine.brawl.profile.KitPvPProfile;
 import rip.mine.brawl.profile.PlayerState;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.potion.PotionEffect;
 
-import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -29,6 +28,7 @@ public class PlayerUtil {
         player.setMaxHealth(20.0);
         player.setFoodLevel(20);
         player.setMetadata("JumpDamage", new FixedMetadataValue(Brawl.getInstance(), null));
+        player.eject();
 
         kitPvPProfile.setCurrentKit(null);
         kitPvPProfile.setPlayerState(PlayerState.SPAWN);

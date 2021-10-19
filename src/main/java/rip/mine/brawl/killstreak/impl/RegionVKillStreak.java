@@ -1,25 +1,28 @@
 package rip.mine.brawl.killstreak.impl;
 
-import org.bukkit.entity.Player;
+import org.bukkit.ChatColor;
+import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import rip.mine.brawl.killstreak.KillStreak;
-import rip.mine.pivot.util.CC;
+import rip.mine.pivot.util.ItemBuilder;
 
 public class RegionVKillStreak extends KillStreak {
 
-    private static final PotionEffect POTION_EFFECT = new PotionEffect(PotionEffectType.REGENERATION, 20 * 30, 5);
-
-    @Override
-    public void onActivate(Player player) {
-        player.addPotionEffect(POTION_EFFECT);
-        player.sendMessage(CC.SECONDARY + "You've received Regeneration V for 30 seconds.");
-    }
-
     @Override
     public ItemStack getItem() {
-        return null;
+        ItemStack potItem = new ItemBuilder(Material.POTION)
+                .setName(ChatColor.GOLD + "Regen 5" + ChatColor.GRAY + " (Drink)")
+                .get();
+
+        PotionMeta potionMeta = (PotionMeta) potItem.getItemMeta();
+        potionMeta.setMainEffect(PotionEffectType.REGENERATION);
+        potionMeta.addCustomEffect(new PotionEffect(PotionEffectType.REGENERATION, 20 * 30, 4), true);
+        potItem.setItemMeta(potionMeta);
+
+        return potItem;
     }
 
     @Override

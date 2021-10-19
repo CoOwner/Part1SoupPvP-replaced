@@ -1,5 +1,6 @@
 package rip.mine.brawl.killstreak.impl;
 
+import com.google.common.collect.Lists;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -20,12 +21,13 @@ import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
 import rip.mine.spartan.util.ItemBuilder;
 
+import java.util.List;
 import java.util.UUID;
 
 public class EggStrikeKillStreak extends KillStreak implements Listener {
 
-    private static final int[] CHUNK_OFFSET = {
-            -1, 0, 1
+    private static final int[] OFFSET = {
+            -3, -2, -1, 0, 1, 2, 3
     };
 
     @EventHandler
@@ -35,29 +37,7 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
             ItemStack item = player.getItemInHand();
 
             if(this.isSame(item, this.getItem())) {
-                event.setCancelled(true);
-
-                if(item.getAmount() <= 1) {
-                    player.setItemInHand(null);
-                } else {
-                    item.setAmount(item.getAmount() - 1);
-                }
-
-                player.updateInventory();
-
-                Location playerLoc = player.getLocation().clone().add(0, 40, 0);
-
-                for(int x : CHUNK_OFFSET) {
-                    for(int z : CHUNK_OFFSET) {
-                        Location loc = playerLoc.clone();
-                        loc.setX(playerLoc.getBlockX() + x);
-                        loc.setZ(playerLoc.getZ() + z);
-
-                        Entity entity = player.getWorld().spawnEntity(loc, EntityType.EGG);
-                        entity.setMetadata("owner", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId().toString()));
-                        entity.setVelocity(new Vector(0, 0.5, 0));
-                    }
-                }
+                player.setMetadata("egg_strike", new FixedMetadataValue(Brawl.getInstance(), null));
             }
         }
     }
@@ -69,16 +49,40 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
         if(projectile.hasMetadata("owner")) {
             UUID uuid = UUID.fromString(event.getEntity().getMetadata("owner").get(0).asString());
             Player hitter = Bukkit.getPlayer(uuid);
+            List<UUID> hit = Lists.newArrayList();
 
             for(Entity entity : projectile.getLocation().getWorld().getNearbyEntities(projectile.getLocation(), 2, 2, 2)) {
                 if(entity instanceof Player) {
                     Player player = (Player) entity;
 
-                    if(player.getUniqueId().equals(uuid)) {
+                    if(hit.contains(player.getUniqueId()) || player.getUniqueId().equals(uuid)) {
                         continue;
                     }
 
-                    player.damage(4.0, hitter);
+                    player.damage(0);
+                    player.setHealth(Math.min(player.getHealth() - 4.0, 0));
+
+                    hit.add(player.getUniqueId());
+                }
+            }
+        } else if(projectile.getShooter() != null && projectile.getShooter() instanceof Player) {
+            Player player = (Player) projectile.getShooter();
+
+            if(player.hasMetadata("egg_strike")) {
+                player.removeMetadata("egg_strike", Brawl.getInstance());
+
+                Location landLoc = projectile.getLocation().clone().add(0, 40, 0);
+
+                for(int x : OFFSET) {
+                    for(int z : OFFSET) {
+                        Location loc = landLoc.clone();
+                        loc.setX(landLoc.getBlockX() + x);
+                        loc.setZ(landLoc.getBlockZ() + z);
+
+                        Entity entity = projectile.getWorld().spawnEntity(loc, EntityType.EGG);
+                        entity.setMetadata("owner", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId().toString()));
+                        entity.setVelocity(new Vector(0, 0.5, 0));
+                    }
                 }
             }
         }
@@ -98,6 +102,6 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
 
     @Override
     public int getStreak() {
-        return 30;
+        return 35;
     }
 }

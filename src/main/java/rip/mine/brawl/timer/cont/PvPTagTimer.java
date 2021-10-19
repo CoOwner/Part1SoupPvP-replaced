@@ -59,6 +59,10 @@ public class PvPTagTimer implements Listener {
                 }
 
                 //Clan clan = Clans.instance.getClanHandler().getByPlayer(d.getUniqueId());
+                if(d == null) {
+                    return;
+                }
+
                 KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(d.getUniqueId());
 
                 if (kitPvPProfile.getPlayerState() != PlayerState.EVENT) {

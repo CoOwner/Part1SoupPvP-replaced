@@ -1,12 +1,16 @@
 package rip.mine.brawl.commands;
 
+import com.google.common.base.Joiner;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
-import rip.mine.brawl.leaderboards.menu.LeaderboardCategories;
+import rip.mine.brawl.Brawl;
+import rip.mine.brawl.killstreak.KillStreak;
 import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.pivot.PivotConstants;
 import rip.mine.pivot.util.CC;
 import rip.mine.spartan.command.Command;
+import rip.mine.spartan.command.Param;
 
 public class KillstreakCommand {
 
@@ -33,5 +37,18 @@ public class KillstreakCommand {
         player.sendMessage(CC.GRAY + "11. " + CC.RESET + "70" + CC.YELLOW + " kills " + CC.GRAY + " - " + CC.GRAY + "Wither Bow" + CC.GRAY + "[" + (kitPvPProfile.getKillStreak() >= 70 ? CC.GREEN + "✔️" : CC.RED + "✘") + CC.GRAY + "]");
         player.sendMessage(CC.GRAY + "12. " + CC.RESET + "100" + CC.YELLOW + " kills " + CC.GRAY + " - " + CC.DARK_RED + "Nuke" + CC.GRAY + " (clickable) " + CC.GRAY + "[" + (kitPvPProfile.getKillStreak() >= 100 ? CC.GREEN + "✔️" : CC.RED + "✘") + CC.GRAY + "]");
         player.sendMessage(ChatColor.GRAY + PivotConstants.CHAT_BAR);
+    }
+
+    @Command(names = {"ks give"}, permission = "ks.give")
+    public static void ksGive(Player player, @Param(name = "amount") int amount) {
+        KillStreak killStreak = Brawl.getInstance().getKillStreakManager().getKillStreak(amount);
+
+        if(killStreak == null) {
+            player.sendMessage(CC.RED + "Kill streak " + amount + " doesn't exist! Valid streaks are: " + Joiner.on(", ").join(Brawl.getInstance().getKillStreakManager().getKillStreaks().keySet()) + ".");
+            return;
+        }
+
+        killStreak.onActivate(player);
+        player.sendMessage(CC_SOUP.translate("&eYou have received &7" + killStreak.getDisplayMessage() + " &efor a streak of " + killStreak.getStreak() + "!"));
     }
 }

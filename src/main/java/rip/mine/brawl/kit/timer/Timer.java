@@ -185,19 +185,13 @@ public class Timer {
      */
     public static Map<String, TimerType> getActiveTimers(UUID uuid) {
         Map<String, TimerType> timerTypes = new HashMap<>();
-        if(timerPlayersMap.get(uuid) == null || timerPlayersMap.get(uuid).timerMap.isEmpty()) return timerTypes;
+        TimerType type = timerPlayersMap.get(uuid);
+        if(type == null || type.timerMap.isEmpty()) return timerTypes;
 
-        Iterator<Map.Entry<String, TimerType>> iterator = timerPlayersMap.get(uuid).timerMap.entrySet().iterator();
-
-        iterator.forEachRemaining(entry -> {
-            if(hasTimer(uuid, entry.getKey())) timerTypes.put(entry.getKey(), entry.getValue());
-        });
-
-        /*
-        forEach((ability, timerType) -> {
+        // Fixes ConcurrentModificationException
+        new HashMap<>(type.timerMap).forEach((ability, timerType) -> {
             if(hasTimer(uuid, ability)) timerTypes.put(ability, timerType);
         });
-         */
 
         return timerTypes;
     }

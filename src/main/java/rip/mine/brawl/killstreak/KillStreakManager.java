@@ -1,6 +1,7 @@
 package rip.mine.brawl.killstreak;
 
 import com.google.common.collect.Maps;
+import lombok.Getter;
 import org.bukkit.event.Listener;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.impl.*;
@@ -10,6 +11,8 @@ import java.util.Map;
 public class KillStreakManager {
 
     private final Brawl plugin;
+
+    @Getter
     private final Map<Integer, KillStreak> killStreaks;
 
     public KillStreakManager(Brawl plugin) {
@@ -19,7 +22,8 @@ public class KillStreakManager {
         this.registerKillStreaks(
                 new FullRepairKillStreak(), new RegionVKillStreak(), new GappleKillStreak(),
                 new AttackDogsKillStreak(), new MushroomCowKillStreak(), new EggStrikeKillStreak(),
-                new Speed3KillStreak()
+                new Speed3KillStreak(), new GrandmaStewKillStreak(), new SnowBombsKillStreak(),
+                new WitherBowKillStreak(), new NukeKillStreak()
         );
     }
 
@@ -30,6 +34,8 @@ public class KillStreakManager {
             if(streak instanceof Listener) {
                 this.plugin.getServer().getPluginManager().registerEvents((Listener) streak, this.plugin);
             }
+
+            streak.onEnable();
         }
     }
 

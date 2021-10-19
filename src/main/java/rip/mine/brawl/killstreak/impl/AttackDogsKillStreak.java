@@ -22,6 +22,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
 import rip.mine.pivot.util.CC;
@@ -84,6 +85,7 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
                     Entity entity = player.getWorld().spawnEntity(player.getLocation(), EntityType.WOLF);
                     entity.setMetadata("owner", new FixedMetadataValue(Brawl.getInstance(), player.getUniqueId().toString()));
                     entity.setCustomName(CC.BLUE + player.getName() + "'s Dog");
+
                     ((Wolf) entity).addPotionEffect(new PotionEffect(PotionEffectType.SPEED, Integer.MAX_VALUE, 2));
                     ((Wolf) entity).addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 3));
 
@@ -93,6 +95,55 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
 
                     this.wolfs.computeIfAbsent(player.getUniqueId(), key -> Lists.newArrayList()).add((Wolf) entity);
                 }
+
+                new BukkitRunnable() {
+
+                    @Override
+                    public void run() {
+                        List<Wolf> wolfList = wolfs.get(player.getUniqueId());
+
+                        if(wolfList == null || wolfList.isEmpty()) {
+                            cancel();
+                            return;
+                        }
+
+                        for(Wolf wolf : wolfList) {
+                            if(wolf.getTarget() == null) {
+                                Player closest = null;
+                                double lastDistance = 0;
+
+                                for(Entity entity : player.getNearbyEntities(10, 10, 10)) {
+                                    if(!(entity instanceof Player)) {
+                                        continue;
+                                    }
+
+                                    Player possiblePlayer = (Player) entity;
+
+                                    if(player.getUniqueId().equals(possiblePlayer.getUniqueId())) {
+                                        continue;
+                                    }
+
+                                    double possibleNewDistance = player.getLocation().distance(possiblePlayer.getLocation());
+
+                                    if(closest == null) {
+                                        closest = possiblePlayer;
+                                        lastDistance = possibleNewDistance;
+                                        continue;
+                                    }
+
+                                    if(possibleNewDistance < lastDistance) {
+                                        closest = possiblePlayer;
+                                        lastDistance = possibleNewDistance;
+                                    }
+                                }
+
+                                if(closest != null) {
+                                    wolf.setTarget(closest);
+                                }
+                            }
+                        }
+                    }
+                }.runTaskTimer(Brawl.getInstance(), 60L, 60L);
             }
         }
     }
@@ -142,6 +193,12 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
             Player killer = ((Wolf) entity).getKiller();
 
             if(player != null && killer != null) {
+                List<Wolf> wolfList = this.wolfs.get(player.getUniqueId());
+
+                if(wolfList != null) {
+                    wolfList.removeIf(wolf -> wolf.getEntityId() == event.getEntity().getEntityId());
+                }
+
                 player.sendMessage(CC.PRIMARY + killer.getName() + CC.SECONDARY + " has killed one of your dogs!");
             }
         }

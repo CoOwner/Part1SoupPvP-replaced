@@ -1,17 +1,7 @@
 package rip.mine.brawl.listener;
 
-import rip.mine.brawl.Brawl;
-import rip.mine.brawl.commands.GameCommand;
-import rip.mine.brawl.kit.Kit;
-import rip.mine.brawl.kit.randomizer.KitRandomizerMenu;
-import rip.mine.brawl.leaderboards.menu.LeaderboardCategories;
-import rip.mine.brawl.shop.menu.InitialShopMenu;
-import rip.mine.brawl.profile.KitPvPProfile;
-import rip.mine.brawl.profile.stats.StatsMenu;
-import rip.mine.brawl.region.RegionUtil;
-import rip.mine.brawl.util.CC_SOUP;
-import rip.mine.brawl.util.Items;
 import org.bukkit.ChatColor;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -22,7 +12,19 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
+import rip.mine.brawl.Brawl;
+import rip.mine.brawl.commands.GameCommand;
+import rip.mine.brawl.kit.Kit;
+import rip.mine.brawl.kit.randomizer.KitRandomizerMenu;
+import rip.mine.brawl.leaderboards.menu.LeaderboardCategories;
+import rip.mine.brawl.profile.KitPvPProfile;
+import rip.mine.brawl.profile.stats.StatsMenu;
+import rip.mine.brawl.region.RegionUtil;
+import rip.mine.brawl.shop.menu.InitialShopMenu;
+import rip.mine.brawl.util.CC_SOUP;
+import rip.mine.brawl.util.Items;
 
 /**
  * Created by Chris
@@ -80,6 +82,11 @@ public class SpawnListener implements Listener {
 
     @EventHandler
     public void onInvClick(InventoryClickEvent e) {
+        if(e.getWhoClicked().getGameMode() != GameMode.CREATIVE && e.getClickedInventory() instanceof CraftingInventory) {
+            e.setCancelled(true);
+            return;
+        }
+
         ItemStack item = e.getCurrentItem();
         boolean inSpawn = RegionUtil.inSpawn(e.getWhoClicked().getLocation());
         if (inSpawn) {

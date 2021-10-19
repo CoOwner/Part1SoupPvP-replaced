@@ -1,9 +1,13 @@
 package rip.mine.brawl.killstreak.impl;
 
 import com.google.common.collect.Maps;
+import net.minecraft.server.v1_8_R3.EntityInsentient;
+import net.minecraft.server.v1_8_R3.EntityLiving;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.craftbukkit.v1_8_R3.entity.CraftLivingEntity;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.MushroomCow;
@@ -20,6 +24,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitRunnable;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
 import rip.mine.pivot.util.CC;
@@ -56,8 +61,30 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
                 MushroomCow cow = (MushroomCow) entity;
 
                 cow.setTarget(player);
-                cow.setMaxHealth(20 * 100);
+                cow.setMaxHealth(20 * 3);
+                cow.setHealth(cow.getMaxHealth());
                 cow.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, Integer.MAX_VALUE, 2));
+
+                new BukkitRunnable() {
+
+                    @Override
+                    public void run() {
+                        if(cow.isDead() || !cow.isValid()) {
+                            cancel();
+                            return;
+                        }
+
+                        Location to = player.getLocation();
+
+                        if(entity.getLocation().distance(to) >= 20) {
+                            entity.teleport(to);
+                        } else {
+                            EntityLiving entityLiving = ((CraftLivingEntity) cow).getHandle();
+
+                            ((EntityInsentient) entityLiving).getNavigation().a(to.getX(), to.getY(), to.getZ(), 2.0D);
+                        }
+                    }
+                }.runTaskTimer(Brawl.getInstance(), 5L, 60L);
 
                 this.cows.put(player.getUniqueId(), cow);
             }
@@ -79,12 +106,12 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
-        this.removeDogs(event.getEntity());
+        this.removeCow(event.getEntity());
     }
 
     @EventHandler
     public void onPlayerQuit(PlayerQuitEvent event) {
-        this.removeDogs(event.getPlayer());
+        this.removeCow(event.getPlayer());
     }
 
     @EventHandler
@@ -92,6 +119,8 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
         Entity entity = event.getEntity();
 
         if(event.getEntity() instanceof MushroomCow && event.getEntity().hasMetadata("owner")) {
+            event.getDrops().clear();
+
             Player player = Bukkit.getPlayer(UUID.fromString(event.getEntity().getMetadata("owner").get(0).asString()));
             Player killer = ((MushroomCow) entity).getKiller();
 
@@ -101,7 +130,7 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
         }
     }
 
-    private void removeDogs(Player player) {
+    private void removeCow(Player player) {
         MushroomCow cow = this.cows.remove(player.getUniqueId());
 
         if(cow != null && cow.isValid()) {

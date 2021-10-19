@@ -195,10 +195,11 @@ public class Mario extends Kit {
                         cancel();
                     }
                 }.runTaskTimer(Brawl.getInstance(), 2L, 2L);
+
+                Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(2), true);
+                LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 2L, TimeUnit.SECONDS, Material.FIREBALL));
+                XPBarTimer.runXpBar(player, 2);
             }
-            Timer.addTimer(player.getUniqueId(), "Charge Up", TimeUnit.SECONDS.toMillis(2), true);
-            LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Charge Up", 2L, TimeUnit.SECONDS, Material.FIREBALL));
-            XPBarTimer.runXpBar(player, 2);
         }
     }
 

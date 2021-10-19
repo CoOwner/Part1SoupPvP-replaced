@@ -167,28 +167,24 @@ public class DeathListener implements Listener {
                 KitPvPProfile killerKitPvPProfile = KitPvPProfile.getByUuid(killer.getUniqueId()); // moved here.
 
 
-                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
-                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
-                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + pro_coins);
-
-                    /*
-                    ProfileData.addCoins(killer, coins);
-                    ProfileData.addCoins(killer, pro_coins);
-                     */
-
-                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
-                } else if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
-                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
-                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 35);
-                    ProfileData.addCoins(killer, coins);
-                    ProfileData.addCoins(killer, 35); //cancer but aight
-                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
-                }
-
-                if (player.hasPermission("kitpvp.worth")) {
-                    killerKitPvPProfile.setCoins((int) (killerKitPvPProfile.getCoins() + getWorth(player)));
-                }
-
+//                if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO") && killer.hasPermission("kitpvp.donator")) {
+//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
+//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + pro_coins);
+//
+//                    /*
+//                    ProfileData.addCoins(killer, coins);
+//                    ProfileData.addCoins(killer, pro_coins);
+//                     */
+//
+//                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + pro_coins + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+//                } else if (killerKitPvPProfile.getCurrentKit().getName().equalsIgnoreCase("PRO")) {
+//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
+//                    killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + 35);
+//                    ProfileData.addCoins(killer, coins);
+//                    ProfileData.addCoins(killer, 35); //cancer but aight
+//                    killer.sendMessage(ChatColor.GOLD + ChatColor.BOLD.toString() + "PRO SKILL! " + ChatColor.YELLOW + "You have received " + ChatColor.UNDERLINE + "35" + ChatColor.YELLOW + " extra coins for using the PRO kit.");
+//                }
+//
                 killerKitPvPProfile.setCoins(killerKitPvPProfile.getCoins() + coins);
                 killerKitPvPProfile.setKills(killerKitPvPProfile.getKills() + 1);
 

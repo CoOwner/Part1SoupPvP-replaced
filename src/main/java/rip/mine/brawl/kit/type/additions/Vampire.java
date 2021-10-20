@@ -83,7 +83,7 @@ public class Vampire extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).enchant(Enchantment.DURABILITY, 3).build(),
+                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).enchant(Enchantment.DURABILITY, 3).build(),
                 ItemBuilder.of(Material.MONSTER_EGG).data((short) 65).name(ChatColor.DARK_AQUA + "Bat Blast" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.BLUE + "Spawn bats to send the player flying").build()
         );
     }

@@ -75,7 +75,7 @@ public class Wither extends Kit {
 
     @Override
     public Items getItems () {
-        return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
+        return new Items(ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
                 ItemBuilder.of(Material.INK_SACK).data((short) 12).name(ChatColor.GOLD + "Spawn Withers" + ChatColor.GRAY + " (Right Click)").addToLore(ChatColor.GOLD + "Right-click to spawn wither skeletons").addToLore(ChatColor.GOLD + "that attacks other players.").build());
     }
 

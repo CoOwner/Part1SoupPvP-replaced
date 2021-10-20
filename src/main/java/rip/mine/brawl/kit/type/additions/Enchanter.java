@@ -55,7 +55,7 @@ import java.util.List;
 //    @Override
 //    public Items getItems() {
 //        return new Items(
-//                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build()
+//                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build()
 //        );
 //    }
 //

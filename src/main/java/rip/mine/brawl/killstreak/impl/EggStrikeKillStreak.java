@@ -1,10 +1,7 @@
 package rip.mine.brawl.killstreak.impl;
 
 import com.google.common.collect.Lists;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Location;
-import org.bukkit.Material;
+import org.bukkit.*;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -19,6 +16,7 @@ import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.util.Vector;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.killstreak.KillStreak;
+import rip.mine.brawl.region.RegionUtil;
 import rip.mine.spartan.util.ItemBuilder;
 
 import java.util.List;
@@ -36,7 +34,7 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
             Player player = event.getPlayer();
             ItemStack item = player.getItemInHand();
 
-            if(this.isSame(item, this.getItem())) {
+            if(this.isSame(item, this.getItem()) && !RegionUtil.inSpawn(player)) {
                 player.setMetadata("egg_strike", new FixedMetadataValue(Brawl.getInstance(), null));
             }
         }
@@ -54,6 +52,10 @@ public class EggStrikeKillStreak extends KillStreak implements Listener {
             for(Entity entity : projectile.getLocation().getWorld().getNearbyEntities(projectile.getLocation(), 2, 2, 2)) {
                 if(entity instanceof Player) {
                     Player player = (Player) entity;
+
+                    if (RegionUtil.inSpawn(hitter) || hitter.getGameMode() == GameMode.CREATIVE) {
+                        return;
+                    }
 
                     if(hit.contains(player.getUniqueId()) || player.getUniqueId().equals(uuid)) {
                         continue;

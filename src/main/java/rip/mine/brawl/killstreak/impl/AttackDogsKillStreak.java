@@ -199,7 +199,7 @@ public class AttackDogsKillStreak extends KillStreak implements Listener {
                     wolfList.removeIf(wolf -> wolf.getEntityId() == event.getEntity().getEntityId());
                 }
 
-                player.sendMessage(CC.PRIMARY + killer.getName() + CC.SECONDARY + " has killed one of your dogs!");
+                player.sendMessage(CC.RED + killer.getName() + " has killed one of your dogs!");
             }
         }
     }

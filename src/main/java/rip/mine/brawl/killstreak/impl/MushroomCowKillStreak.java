@@ -125,7 +125,7 @@ public class MushroomCowKillStreak extends KillStreak implements Listener {
             Player killer = ((MushroomCow) entity).getKiller();
 
             if(player != null && killer != null) {
-                player.sendMessage(CC.PRIMARY + killer.getName() + CC.SECONDARY + " has killed your mushroom cow!");
+                 player.sendMessage(CC.RED + killer.getName() + " has killed your mushroom cow!");
             }
         }
     }

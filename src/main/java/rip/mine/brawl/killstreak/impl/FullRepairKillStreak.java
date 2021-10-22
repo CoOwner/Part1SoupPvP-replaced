@@ -55,7 +55,7 @@ public class FullRepairKillStreak extends KillStreak implements Listener {
 
     @Override
     public String getDisplayMessage() {
-        return "Full Repair";
+        return "Full Repair I";
     }
 
     @Override

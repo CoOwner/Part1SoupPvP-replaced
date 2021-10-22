@@ -8,5 +8,6 @@ MONGO:
 shop:
   enabled: false
   location: '250,99,250'
+disabled-commands:
 koths:
 warps:

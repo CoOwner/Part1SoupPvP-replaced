@@ -92,7 +92,7 @@ public class Frostbite extends Kit {
     @Override
     public Items getItems() {
         return new Items(
-                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 2).build(),
+                ItemBuilder.of(Material.IRON_SWORD).enchant(Enchantment.DAMAGE_ALL, 1).build(),
                 ItemBuilder.of(Material.PACKED_ICE).enchant(Enchantment.DURABILITY, 5).name(ChatColor.AQUA + "Snow Storm" + ChatColor.GRAY + " (Right Click)").addToLore("Right Click to cause a snow storm and cause frostbite to the players around you!", ChatColor.GRAY.toString()).build());
     }
 

@@ -42,7 +42,7 @@ public class NukeKillStreak extends KillStreak implements Listener {
             Player player = event.getPlayer();
             ItemStack item = player.getItemInHand();
 
-            if(this.isSame(item, this.getItem()) && !this.users.contains(player.getUniqueId())) {
+            if(this.isSame(item, this.getItem()) && !this.users.contains(player.getUniqueId()) && !RegionUtil.inSpawn(player)) {
                 event.setCancelled(true);
 
                 item.setDurability((short) 10);

@@ -42,7 +42,7 @@ public class ScoreboardAnimation implements Runnable {
                 "mine.rip",
                 "mine.rip/discord",
                 "@PlayMineRIP",
-                "buy.mine.rip"
+                "store.mine.rip"
         };
 
         this.mediaShow = this.mediaUrls[0];

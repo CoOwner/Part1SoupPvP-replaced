@@ -15,6 +15,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.ExplosionPrimeEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.vehicle.VehicleExitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -72,8 +73,32 @@ public class PreventionListener implements Listener {
 
         if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             event.setCancelled(true);
-            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't break that block here.");
+//            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't break that block here.");
+            player.sendMessage(CC.D_RED + "Error: " + CC.RED + "You have build mode disabled, enable it with /build.");
         }
+    }
+
+    @EventHandler
+    public void onPlayerBucketEmpty(PlayerBucketEmptyEvent event) {
+        Player player = event.getPlayer();
+        Material bucket = event.getBucket();
+
+        if (bucket.toString().contains("LAVA")) {
+            if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+                event.setCancelled(true);
+//            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't break that block here.");
+                player.sendMessage(CC.D_RED + "Error: " + CC.RED + "You have build mode disabled, enable it with /build.");
+            }
+        }
+
+        if (bucket.toString().contains("WATER")) {
+            if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
+                event.setCancelled(true);
+//            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't break that block here.");
+                player.sendMessage(CC.D_RED + "Error: " + CC.RED + "You have build mode disabled, enable it with /build.");
+            }
+        }
+
     }
 
     @EventHandler
@@ -83,7 +108,8 @@ public class PreventionListener implements Listener {
         if (!event.getPlayer().hasPermission("build.access") || !event.getPlayer().hasMetadata("build") || event.getPlayer().getGameMode() != GameMode.CREATIVE) {
             event.setCancelled(true);
 //            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't use that here");
-            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't place that block here.");
+//            player.sendMessage(CC.B_RED + "Hey! " + CC.GRAY + "Sorry, but you can't place that block here.");
+            player.sendMessage(CC.D_RED + "Error: " + CC.RED + "You have build mode disabled, enable it with /build.");
         }
     }
 

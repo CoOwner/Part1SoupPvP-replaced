@@ -188,7 +188,7 @@ public class Mario extends Kit {
                         for(Player nearbyPlayer : nearbyEntities) {
                             nearbyPlayer.damage(8);
                             nearbyPlayer.setFireTicks(20 * 7);
-                            nearbyPlayer.playSound(nearbyPlayer.getLocation(), Sound.ANVIL_LAND, 1f, 1f);
+                            nearbyPlayer.playSound(nearbyPlayer.getLocation(), Sound.EXPLODE, 1f, 1f);
                         }
 
                         fireball.getLocation().getWorld().playEffect(fireball.getLocation(), Effect.LARGE_SMOKE, 5, 10);

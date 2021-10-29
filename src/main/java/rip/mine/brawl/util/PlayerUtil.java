@@ -48,6 +48,7 @@ public class PlayerUtil {
         public static int getPing(Player player) {
             return ((CraftPlayer) player).getHandle().ping+1;
         }
+
     public static void resetItems(Player p) {
         PlayerInventory inv = p.getInventory();
 

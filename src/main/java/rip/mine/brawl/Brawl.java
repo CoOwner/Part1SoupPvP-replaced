@@ -115,7 +115,7 @@ public class Brawl extends JavaPlugin {
         FrozenCommandHandler.registerAll(this);
         FrozenScoreboardHandler.setConfiguration(KitPvPScoreboardConfiguration.create());
         FrozenNametagHandler.registerProvider(new KitPvPNametagProvider());
-        FrozenTabHandler.setLayoutProvider(new TabProvider());
+//        FrozenTabHandler.setLayoutProvider(new TabProvider());
         FrozenCommandHandler.registerParameterType(Game.class, new GameParameter());
         FrozenCommandHandler.registerParameterType(Warp.class, new WarpParameterType());
 
@@ -197,7 +197,7 @@ public class Brawl extends JavaPlugin {
 ////                alertIndex.incrementAndGet();
 ////
 ////            } else if (alertIndex.get() == 12) {
-////                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" buy.mine.rip").color(ChatColor.GREEN);
+////                message.then("[").color(ChatColor.GRAY).then("$").color(ChatColor.GREEN).then("] ").color(ChatColor.GRAY).then("Donate for Private Warps, Kits, and more @").color(ChatColor.YELLOW).then(" store.mine.rip").color(ChatColor.GREEN);
 ////
 ////                alertIndex.incrementAndGet();
 ////
@@ -265,7 +265,7 @@ public class Brawl extends JavaPlugin {
 ////                alertIndex.incrementAndGet();
 //            } else {
 //                message.then("Want to support the server? Buy a rank and get cool perks on ").color(ChatColor.YELLOW)
-//                        .then("buy.mine.rip").color(ChatColor.GOLD).link("https://buy.mine.rip").formattedTooltip(new FancyMessage("Click to view our store").color(ChatColor.YELLOW))
+//                        .then("store.mine.rip").color(ChatColor.GOLD).link("https://store.mine.rip").formattedTooltip(new FancyMessage("Click to view our store").color(ChatColor.YELLOW))
 //                        .then("!").color(ChatColor.YELLOW);
 //
 //                alertIndex.set(0);

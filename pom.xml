@@ -32,15 +32,28 @@
             <url>http://repo.citizensnpcs.co/</url>
         </repository>
 
+        <!-- Imanity repo -->
+        <repository>
+            <id>imanity-repo</id>
+            <url>https://maven.imanity.dev/repository/imanity-libraries/</url>
+        </repository>
     </repositories>
 
     <dependencies>
+        <!-- ImanitySpigot API -->
         <dependency>
-            <groupId>net.hylist</groupId>
-            <artifactId>spigot-server</artifactId>
-            <version>1.7.10-R0.1-SNAPSHOT</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/libs/patched.jar</systemPath>
+            <groupId>org.imanity.imanityspigot</groupId>
+            <artifactId>api</artifactId>
+            <version>2021.09.2b5</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Original PaperSpigot -->
+        <dependency>
+            <groupId>org.imanity.paperspigot</groupId>
+            <artifactId>paper1.8.8</artifactId>
+            <version>1.8.8</version>
+            <scope>provided</scope>
         </dependency>
         <!--
         <dependency>

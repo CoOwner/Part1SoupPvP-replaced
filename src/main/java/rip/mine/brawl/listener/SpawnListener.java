@@ -61,7 +61,7 @@ public class SpawnListener implements Listener {
                 }
             } else if (item.equals(Items.getEventHost())) {
                 if (!p.hasPermission("command.host")) {
-                    p.sendMessage(ChatColor.RED + "You don't have access, purchase this at buy.mine.rip");
+                    p.sendMessage(ChatColor.RED + "You don't have access, purchase this at store.mine.rip");
                     return;
                 }
                 GameCommand.game(p);

@@ -9,6 +9,8 @@ import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.spartan.scoreboard.ScoreGetter;
 import rip.mine.spartan.util.LinkedList;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.function.BiConsumer;
 
 /**
@@ -38,6 +40,9 @@ public class KitPvPMultiPlexingScoreGetter implements ScoreGetter {
     public void getScores(LinkedList<String> scores, Player player) {
         KitPvPProfile kitPvPProfile = KitPvPProfile.getByUuid(player.getUniqueId());
 
+        SimpleDateFormat formatter = new SimpleDateFormat("&8MM/dd/yyyy &7HH:mm:ss");
+        Date date = new Date();
+
         if (kitPvPProfile.isScoreboardVisible()) {
             if (kitPvPProfile.getPlayerState() == PlayerState.FIGHTING) {
                 fightingScoreGetter.accept(player, scores);
@@ -49,7 +54,10 @@ public class KitPvPMultiPlexingScoreGetter implements ScoreGetter {
                 lobbyScoreGetter.accept(player, scores);
             }
 
+
             if (!scores.isEmpty()) {
+//                scores.addFirst("");
+//                scores.addFirst(formatter.format(date));
                 scores.addFirst(ChatColor.RED + CC_SOUP.getSB_BAR());
                 scores.add("");
                 scores.add("&7&o" + Brawl.getInstance().getScoreboardAnimation().getMediaShow());

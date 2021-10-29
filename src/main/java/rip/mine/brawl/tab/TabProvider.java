@@ -90,7 +90,7 @@ public class TabProvider implements LayoutProvider {
             /* Footer Row */
             layout.set(0, 19, "&7ts.mine.rip");
             layout.set(1, 19, "&7www.mine.rip");
-            layout.set(2, 19, "&7buy.mine.rip");
+            layout.set(2, 19, "&7store.mine.rip");
         } else {
             // none custom
             int x = 0;

@@ -114,9 +114,9 @@ public class Hades extends Kit {
                     if (!this.isAboveVoid(player.getLocation())) {
                         player.getWorld().playSound(player.getLocation(), Sound.BLAZE_HIT, 1.0f, 1.0f);
                         this.playHadesEffect(player);
-                        Timer.addTimer(player.getUniqueId(), "Hades", TimeUnit.SECONDS.toMillis(40), true);
-                        LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hades", 40L, TimeUnit.SECONDS, Material.BLAZE_POWDER));
-                        XPBarTimer.runXpBar(player, 40);
+                        Timer.addTimer(player.getUniqueId(), "Hades", TimeUnit.SECONDS.toMillis(25), true);
+                        LunarClientAPI.getInstance().sendCooldown(player, new LCCooldown("Hades", 25L, TimeUnit.SECONDS, Material.BLAZE_POWDER));
+                        XPBarTimer.runXpBar(player, 25);
                     } else {
                         player.sendMessage(ChatColor.RED + "You cannot use hades here!");
                     }

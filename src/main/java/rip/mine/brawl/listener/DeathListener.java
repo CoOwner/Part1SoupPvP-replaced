@@ -23,7 +23,6 @@ import rip.mine.brawl.profile.KitStats;
 import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.profile.ProfileData;
 import rip.mine.brawl.timer.utils.PlayerTimer;
-import rip.mine.brawl.util.AutoRespawn;
 import rip.mine.brawl.util.CC_SOUP;
 import rip.mine.brawl.util.NumbersFormat;
 import rip.mine.brawl.util.PlayerUtil;
@@ -65,7 +64,7 @@ public class DeathListener implements Listener {
         if (kitPvPProfile.getPlayerState() != PlayerState.EVENT) {
             kitPvPProfile.setPreviousKit(kitPvPProfile.getCurrentKit());
             kitPvPProfile.setPlayerState(PlayerState.SPAWN);
-            AutoRespawn.autoRespawn(e); // No need since mSpigot got the "autorespawn" option.
+//            AutoRespawn.autoRespawn(e); // No need since mSpigot got the "autorespawn" option.
 
             Bukkit.getScheduler().runTask(Brawl.getInstance(), () -> PlayerUtil.reset(player));
 

@@ -22,6 +22,7 @@ import rip.mine.brawl.profile.PlayerState;
 import rip.mine.brawl.region.RegionUtil;
 import rip.mine.brawl.timer.utils.PlayerTimer;
 import rip.mine.brawl.util.CC_SOUP;
+import rip.mine.pivot.util.CC;
 
 import java.util.Collection;
 import java.util.List;
@@ -53,7 +54,7 @@ public class PvPTagTimer implements Listener {
                 }
 
                 if (RegionUtil.inSpawn(p) && ((Player) e.getEntity()).getPlayer().getLocation().getBlockY() >= 23) {
-                    d.sendMessage(ChatColor.WHITE + p.getDisplayName() + ChatColor.RED + " has spawn protection!");
+                    d.sendMessage(ChatColor.WHITE + p.getDisplayName() + ChatColor.RED + " is inside of spawn!");
                     e.setCancelled(true);
                     return;
                 }
@@ -75,11 +76,12 @@ public class PvPTagTimer implements Listener {
 
 
                     if (!PlayerTimer.isOnCooldown("pvpTag", p)) {
-                        p.sendMessage(CC_SOUP.translate("&eYou have been PvP tagged by &6" + d.getName() + ChatColor.GRAY + ". " + ChatColor.RED + "Do not log out!"));
+                        p.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &6You cannot combat-log or enter any safe-zones for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
                     }
                     if (!PlayerTimer.isOnCooldown("pvpTag", d)) {
-                        p.sendMessage(CC_SOUP.translate("&cYou are now in combat!"));
+                        d.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &6You cannot combat-log or enter any safe-zones for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
                     }
+
                     PlayerTimer.addCooldown("pvpTag", p, BrawlConstants.SPAWN_TAG_TIMER);
                     LunarClientAPI.getInstance().sendCooldown(p, new LCCooldown("pvpTag", 15L, TimeUnit.SECONDS, Material.DIAMOND_SWORD));
                     PlayerTimer.addCooldown("pvpTag", d, BrawlConstants.SPAWN_TAG_TIMER);

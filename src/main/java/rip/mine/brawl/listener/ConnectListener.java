@@ -62,7 +62,7 @@ public class ConnectListener implements Listener {
         LunarClientAPI.getInstance().setCompetitiveGame(p, true);
         LunarClientAPI.getInstance().setMinimapStatus(p, MinimapStatus.NEUTRAL);
         LunarClientAPI.getInstance().sendNotification(p, new LCNotification("Welcome to MineRIP", Duration.ofSeconds(3L)));
-        LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
+//        LunarClientAPI.getInstance().sendWaypoint(p, new LCWaypoint("Spawn", Bukkit.getWorld("world").getSpawnLocation(), 22000, true));
 
         if (kitPvPProfile.getBounty() >= 50) {
             p.sendMessage(CC_SOUP.translate("&c&lCAUTION! &eYou have a bounty of " + kitPvPProfile.getBounty()));
@@ -81,15 +81,14 @@ public class ConnectListener implements Listener {
         XPBarTimer.remove(p);
 
 
-//        if (!RegionUtil.inSpawn(p) || PlayerTimer.isOnCooldown("pvpTag", p.getUniqueId())) {
+//        if (!RegionUtil.inSpawn(p) || PlayerTimer.isOnCooldown("pvpTag", p)) {
 //            p.damage(10000);
 //            kitPvPProfile.setDeaths(kitPvPProfile.getDeaths() + 1);
 //        }
-        if (PlayerTimer.isOnCooldown("pvpTag", p.getUniqueId())) {
-//            p.damage(10000); //THIS IS CAUSING THE SPOOFED PLAYER TO APPEAR, HOW TO FIX
+        if (PlayerTimer.isOnCooldown("pvpTag", p)) {
+            p.damage(10000); //THIS IS CAUSING THE SPOOFED PLAYER TO APPEAR, HOW TO FIX
             kitPvPProfile.setDeaths(kitPvPProfile.getDeaths() + 1);
             kitPvPProfile.setCombatLogger(true);
-
             System.out.println(p.getName() + " has combat logged and killed.");
         }
     }

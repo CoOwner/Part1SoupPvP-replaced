@@ -13,6 +13,7 @@ import org.bukkit.*;
 import rip.mine.brawl.Brawl;
 import rip.mine.brawl.kit.Kit;
 import rip.mine.brawl.kit.timer.Timer;
+import rip.mine.pivot.util.TimeUtil;
 import rip.mine.spartan.util.ItemBuilder;
 import rip.mine.brawl.kit.item.Armor;
 import rip.mine.brawl.kit.item.Items;
@@ -295,6 +296,7 @@ public class Avatar extends Kit {
                             .forEach(entity -> entity.setFireTicks(20 * 5));
                 }
             }.runTaskTimer(Brawl.getInstance(), 0L, 1L);
+
         }
     }
 

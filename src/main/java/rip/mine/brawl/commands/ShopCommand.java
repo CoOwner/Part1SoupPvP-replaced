@@ -20,7 +20,7 @@ public class ShopCommand {
             new InitialShopMenu().openMenu(sender.getPlayer());
             sender.sendMessage(ChatColor.YELLOW + "Opening shop...");
         } else {
-            sender.sendMessage(ChatColor.YELLOW + "/shop is being worked for players that are outside of spawn.");
+            sender.sendMessage(ChatColor.RED + "Shop is disabled for players out of spawn.");
         }
 
 

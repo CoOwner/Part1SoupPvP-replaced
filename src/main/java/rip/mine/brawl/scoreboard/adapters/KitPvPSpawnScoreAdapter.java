@@ -56,7 +56,7 @@ public class KitPvPSpawnScoreAdapter implements BiConsumer<Player, LinkedList<St
         scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&6K/D&7: &f" + (kitPvPProfile.getDeaths() == 0 ? "NaN" : NumbersFormat.KDR_FORMAT.format((double) kitPvPProfile.getKills() / (double) kitPvPProfile.getDeaths())));
 
         if (kitPvPProfile.getKillStreak() >= 3) {
-            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (" + kitPvPProfile.getHighestKillStreak() + ")");
+            scores.add(ChatColor.GRAY + CC_SOUP.getUNICODE_ARROW_RIGHT() + "&eKill Streak&7: &f" + kitPvPProfile.getKillStreak() + ChatColor.GRAY + " (Best: " + kitPvPProfile.getHighestKillStreak() + ")");
         }
 
         if (kitPvPProfile.getBounty() >= 50) {

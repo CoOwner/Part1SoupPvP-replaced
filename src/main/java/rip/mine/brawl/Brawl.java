@@ -120,7 +120,6 @@ public class Brawl extends JavaPlugin {
         FrozenCommandHandler.registerParameterType(Warp.class, new WarpParameterType());
 
         DeathMessageHandler.init();
-        optimize();
 
 //        new WaterTask().runTaskTimer(this, 1L, 1L);
         AtomicInteger alertIndex = new AtomicInteger(0);
@@ -277,26 +276,6 @@ public class Brawl extends JavaPlugin {
 //                player.sendMessage("");
 //            }
 //        }, 2 * 60 * 20L, 2 * 60 * 20L);
-
-        Bukkit.getScheduler().scheduleAsyncRepeatingTask(Brawl.getInstance(), () -> {
-            //long start = System.currentTimeMillis();
-
-            PlayerUtil.getOnlinePlayers().forEach(player -> {
-                //profileManager.getProfile(player.getUniqueId()).save();
-                KitPvPProfile.getByPlayer(player).save();
-
-            });
-
-            //long finish = System.currentTimeMillis() - start;
-            //Bukkit.broadcastMessage(CC_SOUP.translate("&e&l[MineRIP] &eSaved &d" + KitPvPProfile.getProfiles().size() + " &estats to database in &d" + finish + "ms&e."));
-        }, 20 * 200L, 20 * 200L);
-
-        if (getConfig().getBoolean("shop.enabled", false)) {
-            this.shopNPCHandler = new ShopNPCHandler(this);
-            String[] location = getConfig().getString("shop.location").split(",");
-            Double[] locationNumbers = Arrays.stream(location).map(Double::parseDouble).toArray(Double[]::new);
-            this.shopNPCHandler.setLocation(new Location(getServer().getWorld("world"), locationNumbers[0], locationNumbers[1], locationNumbers[2]));
-        }
     }
 
 
@@ -316,7 +295,7 @@ public class Brawl extends JavaPlugin {
     }
 
     private void registerManagersAndBasics() {
-        new LeaderboardManager(this);
+//        new LeaderboardManager(this);
         new BountyManager(this);
         new TimerManager(this);
         registerListeners();
@@ -361,37 +340,6 @@ public class Brawl extends JavaPlugin {
         pm.registerEvents(new GameListener(), this);
         pm.registerEvents(new VoidGlitchFixListener(), this);
         pm.registerEvents(new ConnectListener(), this);
-    }
-
-    private void optimize() {
-        Bukkit.getWorlds().get(0).setDifficulty(Difficulty.EASY);
-//        Bukkit.getWorlds().get(0).setGameRuleValue("doMobSpawning", "false");
-
-//        Arrays.asList("sumo").forEach(name -> {
-//            if(Bukkit.getWorld(name) == null) {
-//                WorldCreator creator = new WorldCreator(name);
-//                creator.type(WorldType.FLAT);
-//                creator.generator("2;0;1;");
-//
-//                World world = creator.createWorld();
-//                world.setGameRuleValue("doMobSpawning", "false");
-//                world.setDifficulty(Difficulty.EASY);
-//            }
-//            else {
-//                Bukkit.unloadWorld(name, false);
-//                Bukkit.getScheduler().runTaskLater(this, () ->
-//                        {
-//                            try {
-//                                FileUtils.deleteDirectory(Bukkit.getWorld(name).getWorldFolder());
-//                            } catch (IOException e) {
-//                                e.printStackTrace();
-//                            }
-//                        }, 40L);
-//            }
-//        });
-
-        Bukkit.getWorlds().forEach(world -> world.getEntities().forEach(Entity::remove));
-
     }
 
     private void loadMongo() {

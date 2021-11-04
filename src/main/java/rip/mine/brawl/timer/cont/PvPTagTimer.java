@@ -76,10 +76,10 @@ public class PvPTagTimer implements Listener {
 
 
                     if (!PlayerTimer.isOnCooldown("pvpTag", p)) {
-                        p.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &6You cannot combat-log or enter any safe-zones for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
+                        p.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &eYou cannot combat-log or enter any safe-zone for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
                     }
                     if (!PlayerTimer.isOnCooldown("pvpTag", d)) {
-                        d.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &6You cannot combat-log or enter any safe-zones for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
+                        d.sendMessage(CC_SOUP.translate("&eYou have been engaged in &6Combat&e. &eYou cannot combat-log or enter any safe-zone for &6&l" + BrawlConstants.SPAWN_TAG_TIMER + "s&e."));
                     }
 
                     PlayerTimer.addCooldown("pvpTag", p, BrawlConstants.SPAWN_TAG_TIMER);
